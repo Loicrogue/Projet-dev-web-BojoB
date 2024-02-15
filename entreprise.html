@@ -4,30 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
     <title>JubiJob.fr</title>
+    <script src="assets/javascript.js"></script>
 </head>
 
 <body>
     <nav>
         <a href="index.html">
             <button type="button" id="homebtn">
-                <img src="images/home.png" height="50" width="50">
+                <img src="images/home.png" height="30" width="30">
             </button>
         </a>
         <a href="">
-            <button type="button" class="navbtnselected">Chercher une entreprise</button> 
+            <button type="button" class="navbtnselected">🔎 entreprise</button>
         </a>
-        <a href="">
-            <button type="button" class="navbtn">Chercher une offre</button>
+        <a href="offre.html">
+            <button type="button" class="navbtn">🔎 offre</button>
         </a>
-        <a href="">
-            <button type="button" class="navbtn">Chercher un compte</button>
+        <a href="compte.html">
+            <button type="button" class="navbtn">🔎 compte</button>
         </a>
-        <a href="">
-            <button type="button" class="navbtn">Offres enregistrées</button>
+        <a href="wishlist.html">
+            <button type="button" class="navbtn">Vos offres</button>
         </a>
     </nav>
+    <br>
+    <div>
+        <h1>Rechercher une offre</h1>
+        <br>
+        <input type="text" class="searchbar">
+    </div>
+    <br>
+    <div class="sectioncontainer">
+        <button aria-expanded="false" type="button" onclick="ShowHide('foo',this)">
+            Toggle
+        </button>
+    </div>
+
+
 </body>
 
 </html>
