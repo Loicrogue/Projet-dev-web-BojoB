@@ -8,39 +8,43 @@
     <script src="assets/script.js"></script>
 </head>
 <body>
-    <header class="navbar">
-        <img href="rechercher_etudiant.html" src="images/home.png" alt="home" width="30px" height="30px">
+    <header>
         <nav>
-            <a href="">Chercher une entreprise</a>
-            <a href="">Chercher un job</a>
-            <span><a href="">Gérer les pilotes / étudiant</a></span>
-            <a href="">Offres enregistrées</a>
+            <a href="#" class="home"><img src="images/home.png" alt="Home" width="30px" height="30px"></a>
+            <a href="#">Trouver une entreprise</a>
+            <span><a href="#">Trouver un job</a></span>
+            <a href="#">Gérer un profil</a>
+            <a href="#">Offres enregistrés</a>
+            <a href="#"><img src="images/settings.png" alt="Settings" width="30px" height="30px" class="rotating-image"></a>
         </nav>
-        <img src="images/settings.png" alt="setting" width="30px" height="30px">
     </header>
 
     <main>
+        <h2>Trouver un job</h2>
+
+        <form>
+            <div class="search-container">
+                <img src="images/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
+                <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
+                <img src="images/close.png" alt="Close" width="12px" height="12px" id="resetButton">
+            </div>
+        </form>
+
         <div class="cont1">
-            <h1>Rechercher un compte</h1>
-        </div>
-        <div class="cont2">
-            <img src="images/loupe.png" alt="loupe" width="20px" height="20px">
-            <input type="text" id="zone_texte" name="searchbar">
-            <img src="images/close.png" alt="close" width="15px" height="15px">
-        </div>
-        <div class="cont3">
             <button value="Secteur">Filtre Secteur</button>
             <button value="Localite">Filtre Localité</button>
             <button value="Promotion">Filtre Promotion</button>
             
         </div>
+
+        <button >Ajouter une offre</button>
+
         <div  href="creer_modif_suppr_etudiant.html" class="ajouter">
             <img src="images/close.png" alt="plus" width="15px" height="15px">
             <p>Ajouter un compte</p>
         </div>
         <div class="etudiant">
-            <img src="" alt="">
-            <h1>Nom, Prenom</h1>
+            
         </div>
     </main>
 

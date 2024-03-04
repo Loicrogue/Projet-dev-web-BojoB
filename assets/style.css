@@ -1,5 +1,4 @@
-html, body
-{
+html, body {
     height: 100%;
     margin: 0;
     padding: 0;
@@ -7,121 +6,144 @@ html, body
     background: linear-gradient(#FFFFFF 0%, #E8F3FF 50%, #CFDFFF 100%);
 }
 
-header
-{
-    align-items:center;
-    display: flex;
-    border-top: black 1px solid;
-    border-bottom: black 1px solid;
-    background-color: #FFFFFF;
-    
-}
-
-main div
-{
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-}
-
-.navbar
-{
+nav {
+    background: #FFFFFF;
+    font-size: 24px;
+    font-weight: bold;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 0.08em solid #000000;
+}
+
+nav a , nav span a{
+    color: #000000;
+    position: relative;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: border-bottom-color 0.3s ease;
+    padding: 12px 15px;
+    display: flex;
+}
+
+nav a:hover:not(:first-child, :last-child) {
+    border-bottom-color: #6296ff;
+}
+
+nav span a{
+    border-bottom: 3px solid #000000;
+}
+
+.home{
+    background: #CDE4FF;
+}
+
+main h2{
+    font-size: 55px;
+    text-align: center; 
+}
+
+.search-container {
+    background: #FFFFFF;
+    padding: 8px;
+
+    outline: 2px solid #000000 ;
+    border-radius: 20px;
+    max-width: 800px;
+    width : 35%;
+    align-items: center;
+    display: flex;
+}
+
+#searchInput{
+    border: none;
+    outline: none;
+    font-size: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
     width: 100%;
 }
 
-.navbar a, .navbar span
-{
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: bold;
-    color: #000000;
-    margin: 4em;
-    border-bottom: #FFFFFF;
+.search-container:focus-within{
+    outline: 3px solid #6296ff;
 }
 
-.navbar a:hover
-{
-    text-decoration: underline;
-}
-
-.navbar span
-{
-    text-decoration: underline;
-}
-
-[alt="home"], [alt="setting"]
-{
-    padding: 0.5em;
-}
-
-[alt="home"]
-{
-    background-color:aquamarine;
-}
-
-.cont1, .cont2, .cont3, .ajouter
-{
+form{
     display: flex;
-    align-items: center;
     justify-content: center;
 }
 
-/*.cont1 /*temporaire*//*
-{
-    background-color: red;
-}*/
-
-.cont1 h1
-{
-    font-size: 400%;
+#searchButton{
+    margin-left: 10px;
 }
 
-.cont2
-{
-    width: 450px;
-    height: 30px;
-    border: #000000 2px solid;
+#resetButton{
+    margin-right: 12px;
+}
+
+.addJob, .filter{
+    border: 1px solid #000000;
+    background: #FFFFFF;
+    padding: 12px;
+    padding-left: 20px;
+    padding-right: 20px;
+
     border-radius: 20px;
-    margin-top: -25px;
-    background-color: #FFFFFF;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
-    /*background-color: orange; /*temporaire*/
-    margin-left: 39%;
+    max-width: 800px;
+    align-items: center;
+    display: flex;
 }
 
-[name="searchbar"]
-{
-    border: none;
-    width: 380px;
-    margin-left: 5px;
-    margin-right: 5px;
-    height: 28px;
+
+.menu {
+    display: none;
 }
 
-.cont3
+li a{
+    border: #000000;
+    text-decoration: none;
+    
+}
+
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rotating-image:hover {
+    animation: rotate 4s linear infinite; /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
+}
+
+/* =================================================================*/
+
+.cont1
 {
-    margin-top: 20px;
+    margin: 20px 0px;
     user-select: none; /*empêcher la sélection du texte sur le bouton*/
     /*background-color: blue; /*temporaire*/
 }
 
-.cont3 button
+button
 {
     width: 175px;
     height: 35px;
     border-radius: 20px;
     font-weight: bold; 
+    background-color: #FFFFFF;
 }
 
-.cont3 button:hover, .ajouter:hover
+button:hover
 {
     box-shadow:  0px 0px 15px #949494;
 }
 
-.cont3 button:not(:last-child)
+.cont1 button:not(:last-child)
 {
     margin-right: 20px;
 }
@@ -158,6 +180,7 @@ main div
     border-radius: 20px;
     justify-content: flex-start;
     padding: 10px;
+    margin-top: 3%;
 }
 
 .part1
