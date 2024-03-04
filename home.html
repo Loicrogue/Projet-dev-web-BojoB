@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="script.js"></script>
+  <title>Trouver un job</title>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="home"><img src="images/home.png" alt="Home" width="30px" height="30px"></a>
+      <a href="#">Trouver une entreprise</a>
+      <span><a href="#">Trouver un job</a></span>
+      <a href="#">Gérer un profil</a>
+      <a href="#">Offres enregistrés</a>
+      <a href="#"><img src="images/settings.png" alt="Settings" width="30px" height="30px" class="rotating-image"></a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Trouver un job</h2>
+
+    <form>
+        <div class="search-container">
+          <img src="images/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
+          <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
+          <img src="images/close.png" alt="Close" width="12px" height="12px" id="resetButton">
+        </div>
+    </form>
+
+    <button class="addJob">Ajouter une offre</button>
+
+    <button class="filter" onclick="optionSelectionnee(0)">Filtre secteur</button>
+    <ul class="menu">
+      <li><a href="#">Informatique</a></li>
+      <li><a href="#">BTP</a></li>
+      <li><a href="#">Générale</a></li>
+      <li><a href="#">Système embarqué</a></li>
+      <li><a href="#">autre</a></li>
+    </ul>
+
+    <button class="filter" onclick="optionSelectionnee(1)">Filtre localité</button>
+    <ul class="menu">
+      <li><a href="#">Marseille</a></li>
+      <li><a href="#">Aix en provence</a></li>
+      <li><a href="#">Toulon</a></li>
+      <li><a href="#">Strasbourg</a></li>
+      <li><a href="#">Nice</a></li>
+    </ul>
+
+    <button class="filter" onclick="optionSelectionnee(2)">Filtre promotion</button>
+    <ul class="menu">
+      <li><a href="#">A1</a></li>
+      <li><a href="#">A2</a></li>
+      <li><a href="#">A3</a></li>
+      <li><a href="#">A4</a></li>
+      <li><a href="#">A5</a></li>
+    </ul>
+
+
+
+  </main>
+
+</body>
+</html>
