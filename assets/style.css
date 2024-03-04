@@ -168,10 +168,8 @@ button:focus
 
 .part1
 {
-    justify-content: center;
-    align-items: flex-end;
-    background-color: red;
-
+    justify-content: space-between;
+    text-align: right;
 }
 
 input:not([type="file"])
