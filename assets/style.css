@@ -166,7 +166,7 @@ button:focus
 
 .part1
 {
-    background-color: aqua;    
+    background-color: aqua;
 }
 
 input:not([type="file"])
