@@ -161,15 +161,21 @@ button:focus
     margin: 20px 75px;
     border: 2px solid #000000;
     border-radius: 20px;
-    align-items: flex-end;
-    padding: 10px;
-    margin-top: 3%;
+    align-items: flex-start;
 }
 
 .part1
 {
-    justify-content: space-between;
     text-align: right;
+    margin: 10px 40px;
+    background-color: orange;
+}
+
+.part2
+{
+    text-align: right;
+    margin: 10px 40px;
+    background-color: green;
 }
 
 input:not([type="file"])
