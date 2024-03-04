@@ -1,1 +1,171 @@
+html, body
+{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Century Gothic";
+    background: linear-gradient(#FFFFFF 0%, #E8F3FF 50%, #CFDFFF 100%);
+}
 
+header
+{
+    align-items:center;
+    display: flex;
+    border-top: black 1px solid;
+    border-bottom: black 1px solid;
+    background-color: #FFFFFF;
+    
+}
+
+main div
+{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.navbar
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.navbar a, .navbar span
+{
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    color: #000000;
+    margin: 4em;
+    border-bottom: #FFFFFF;
+}
+
+.navbar a:hover
+{
+    text-decoration: underline;
+}
+
+.navbar span
+{
+    text-decoration: underline;
+}
+
+[alt="home"], [alt="setting"]
+{
+    padding: 0.5em;
+}
+
+[alt="home"]
+{
+    background-color:aquamarine;
+}
+
+.cont1, .cont2, .cont3, .ajouter
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*.cont1 /*temporaire*//*
+{
+    background-color: red;
+}*/
+
+.cont1 h1
+{
+    font-size: 400%;
+}
+
+.cont2
+{
+    width: 450px;
+    height: 30px;
+    border: #000000 2px solid;
+    border-radius: 20px;
+    margin-top: -25px;
+    background-color: #FFFFFF;
+    user-select: none; /*empêcher la sélection du texte sur le bouton*/
+    /*background-color: orange; /*temporaire*/
+    margin-left: 39%;
+}
+
+[name="searchbar"]
+{
+    border: none;
+    width: 380px;
+    margin-left: 5px;
+    margin-right: 5px;
+    height: 28px;
+}
+
+.cont3
+{
+    margin-top: 20px;
+    user-select: none; /*empêcher la sélection du texte sur le bouton*/
+    /*background-color: blue; /*temporaire*/
+}
+
+.cont3 button
+{
+    width: 175px;
+    height: 35px;
+    border-radius: 20px;
+    font-weight: bold; 
+}
+
+.cont3 button:hover, .ajouter:hover
+{
+    box-shadow:  0px 0px 15px #949494;
+}
+
+.cont3 button:not(:last-child)
+{
+    margin-right: 20px;
+}
+
+.ajouter
+{
+    width: 180px;
+    height: 30px;
+    border: #000000 2px solid;
+    border-radius: 20px;
+    margin: -25px 1700px;
+    background-color: #FFFFFF;
+    user-select: none; /*empêcher la sélection du texte sur le bouton*/
+    /*background-color: green; /*temporaire*/
+}
+
+.ajouter img
+{
+    transform: rotate(-50grad);
+    margin-right: 10px;
+}
+
+.ajouter p
+{
+    font-size: 90%;
+    font-weight: bold;
+    
+}
+
+.etudiant
+{
+    margin: 20px 150px;
+    border: #000000 2px solid;
+    border-radius: 20px;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+.part1
+{
+    background-color: aqua;
+}
+
+input:not([type="file"])
+{
+    border-radius: 10px;
+}
