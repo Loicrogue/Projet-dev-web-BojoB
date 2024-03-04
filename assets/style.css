@@ -44,6 +44,11 @@ main h2{
     text-align: center; 
 }
 
+form{
+    display: flex;
+    justify-content: center;
+}
+
 .search-container {
     background: #FFFFFF;
     padding: 8px;
@@ -69,11 +74,6 @@ main h2{
     outline: 3px solid #6296ff;
 }
 
-form{
-    display: flex;
-    justify-content: center;
-}
-
 #searchButton{
     margin-left: 10px;
 }
@@ -82,30 +82,21 @@ form{
     margin-right: 12px;
 }
 
-.addJob, .filter{
-    border: 1px solid #000000;
-    background: #FFFFFF;
-    padding: 12px;
-    padding-left: 20px;
-    padding-right: 20px;
-
+.cont1
+{
+    margin: 20px 0px;
+    user-select: none; /*empêcher la sélection du texte sur le bouton*/
+    /*background-color: blue; /*temporaire*/
     border-radius: 20px;
     max-width: 800px;
-    align-items: center;
+    width : 35%;
     display: flex;
+    justify-content: center;
 }
 
-
-.menu {
-    display: none;
+.addOffer{
+    text-align: end;
 }
-
-li a{
-    border: #000000;
-    text-decoration: none;
-    
-}
-
 
 @keyframes rotate {
     from {
@@ -121,13 +112,6 @@ li a{
 }
 
 /* =================================================================*/
-
-.cont1
-{
-    margin: 20px 0px;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
-    /*background-color: blue; /*temporaire*/
-}
 
 button
 {
