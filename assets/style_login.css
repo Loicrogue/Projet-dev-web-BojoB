@@ -77,3 +77,38 @@ button:hover{
     border-radius: 0.7em;
     outline: #bd4e4c solid 0.2em;
 }
+
+@media only screen and (max-width: 600px)
+{
+    body{
+        width: 100%;
+        font-size: 18px;
+    }
+
+    main{
+        height: fit-content;
+        width: 85%;
+        padding:0 2% 4%;
+    }
+
+    input{
+        height: 2.5em;
+        margin-bottom: 5%;
+        margin-top: 0%;
+
+        background: rgba(235, 115, 113, 0.1);
+        outline: #EB7371 0.1em solid;
+        border:none;
+        border-radius: 1em;
+        width: 60%;
+        text-indent: 0.8em;
+    }
+
+    a{
+        font-size: 12px;
+    }
+
+    button{
+        border-radius: 0.5em;
+    }
+}
