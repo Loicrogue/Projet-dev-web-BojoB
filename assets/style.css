@@ -94,6 +94,11 @@ form{
     justify-content: center;
 }
 
+.cont1 button:not(:last-child)
+{
+    margin-right: 20px;
+}
+
 .addOffer{
     display: flex;
     justify-content: end;
@@ -129,12 +134,7 @@ button:focus
     animation: rotate 4s linear infinite; /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
 }
 
-/* =================================================================*/
-
-.cont1 button:not(:last-child)
-{
-    margin-right: 20px;
-}
+/* ======================Créer_Modif_Suppr=======================*/
 
 .etudiant
 {
