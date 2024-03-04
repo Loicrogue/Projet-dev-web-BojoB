@@ -95,7 +95,25 @@ form{
 }
 
 .addOffer{
-    text-align: end;
+    display: flex;
+    justify-content: end;
+    margin-right: 20px;
+}
+
+button
+{
+    width: 175px;
+    height: 35px;
+    border-radius: 20px;
+    font-weight: bold; 
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+}
+
+button:focus
+{
+    outline: 2px solid #6296ff;
 }
 
 @keyframes rotate {
@@ -113,48 +131,9 @@ form{
 
 /* =================================================================*/
 
-button
-{
-    width: 175px;
-    height: 35px;
-    border-radius: 20px;
-    font-weight: bold; 
-    background-color: #FFFFFF;
-}
-
-button:hover
-{
-    box-shadow:  0px 0px 15px #949494;
-}
-
 .cont1 button:not(:last-child)
 {
     margin-right: 20px;
-}
-
-.ajouter
-{
-    width: 180px;
-    height: 30px;
-    border: #000000 2px solid;
-    border-radius: 20px;
-    margin: -25px 1700px;
-    background-color: #FFFFFF;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
-    /*background-color: green; /*temporaire*/
-}
-
-.ajouter img
-{
-    transform: rotate(-50grad);
-    margin-right: 10px;
-}
-
-.ajouter p
-{
-    font-size: 90%;
-    font-weight: bold;
-    
 }
 
 .etudiant
