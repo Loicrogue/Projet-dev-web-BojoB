@@ -156,29 +156,45 @@ button:focus
 
 /* ======================Créer_Modif_Suppr=======================*/
 
-.cadre
-{
+.cadre{
     margin: 20px 75px;
     border: 2px solid #000000;
     border-radius: 20px;
     align-items: flex-start;
 }
 
-.part1
-{
+.part1{
     text-align: right;
     margin: 10px 40px;
-    background-color: orange;
 }
 
-.part2
-{
-    text-align: right;
+.part2{
     margin: 10px 40px;
-    background-color: green;
 }
 
-input:not([type="file"])
+[id="description"]
 {
+    width: 550px;
+    height: 125px;
+}
+
+.appliquer
+{
+    margin-top: 75px;
+}
+
+input:not([type="file"]){
     border-radius: 10px;
+}
+
+@media only screen and (max-width: 768px)
+{
+    .part1{
+        margin: 10px 10px;
+    }
+    
+    .part2{
+        margin: 10px 10px;
+    }
+    
 }
