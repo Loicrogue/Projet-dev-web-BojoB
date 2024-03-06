@@ -200,4 +200,9 @@ input:not([type="file"]){
         align-items: flex-start;
         justify-content: center;
     }
+
+    .appliquer
+    {
+        margin-top: 20px;
+    }
 }
