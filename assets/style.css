@@ -179,10 +179,24 @@ label
 [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"]
 {
     width: 100%;
+    height: 20px;
+    margin-bottom: -15px;
+}
+
+input:not([id="photo2"])
+{
+    border: none;
+    outline: 2px solid #000000;
+}
+
+input:not([id="description2"]):focus
+{
+    outline: 3px solid #6296ff;
+    border: none;
 }
 
 .part2{
-    margin: 10px 40px;
+    margin: 20px 40px;
     font-size: clamp(1rem, 0.3043rem + 3.4783, 3rem);
     width: 100%;
 }
@@ -191,14 +205,29 @@ label
 {
     width: 100%;
     height: 275px;
+    justify-content: flex-start;
+    -webkit-user-drag: none;
 }
 
 [type="submit"], [id="annuler"], [type="reset"]
 {
     width: 125px;
     margin-left: 30px;
-    margin-top: 100px;
+    margin-top: 50px;
     margin-bottom: 20px;
+    font-size: large;
+}
+
+[type="submit"]
+{
+    background-color: #E1FFD3;
+    color: #05D115;
+    outline: 2px solid #05D115;
+}
+
+[type="submit"]:hover
+{
+    box-shadow: 0px 0px 23px #8ff261;
 }
 
 .appliquer
@@ -212,7 +241,7 @@ input:not([type="file"]){
     border-radius: 10px;
 }
 
-@media only screen and (max-width: 768px)
+@media only screen and (max-width: 1030px)
 {
     .cadre
     {
@@ -229,10 +258,18 @@ input:not([type="file"]){
     .part2
     {
         margin-top: 50px;
-        width: 90%;
+        width: 87%;
     }
     .appliquer
     {
         margin-top: 20px;
+    }
+}
+
+@media only screen and (min-width: 1700px)
+{
+    .part2
+    {
+        width: 1450px;
     }
 }
