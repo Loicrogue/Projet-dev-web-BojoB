@@ -144,7 +144,7 @@ button:focus
     animation: rotate 4s linear infinite; /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
 }
 
-.etudiant
+.profil
 {
     margin: 20px 75px;
     border: #000000 2px solid;
@@ -157,11 +157,11 @@ button:focus
 /* ======================Créer_Modif_Suppr=======================*/
 
 .cadre{
-    margin: 20px 75px;
     border: 2px solid #000000;
     border-radius: 20px;
     display: flex;
     flex-direction: row;
+    background-color: aqua;
 }
 
 .part1{
@@ -181,6 +181,11 @@ button:focus
 {
     width: 100%;
     height: 125px;
+}
+
+[type="submit"], [id="annuler"], [type="reset"]
+{
+    width: 75px;
 }
 
 .appliquer
