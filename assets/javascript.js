@@ -11,13 +11,13 @@ function AddEntreprise() {
   dest.appendChild(template);
 
   setTimeout(function(){
-    AddStars(3); //changer le nombre selon la BDD
+    AddStars(3,entrepriseID); //changer le nombre selon la BDD
   }, 10);
   entrepriseID++;
 }
 
-function AddStars(note){
-  const dest = document.getElementById("stars" + (entrepriseID - 1));
+function AddStars(note, id){
+  const dest = document.getElementById("stars" + (id - 1));
   const template = document.createElement("div");
   if(note == 0){
     template.innerHTML = '<img src="images/empty_star.png" class="star"><img src="images/empty_star.png" class="star"><img src="images/empty_star.png" class="star"><img src="images/empty_star.png" class="star"><img src="images/empty_star.png" class="star">';
