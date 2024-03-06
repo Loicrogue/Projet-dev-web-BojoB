@@ -160,21 +160,26 @@ button:focus
     margin: 20px 75px;
     border: 2px solid #000000;
     border-radius: 20px;
-    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
 }
 
 .part1{
     text-align: right;
     margin: 10px 40px;
+    /*background-color: aqua;*/
+    font-size: clamp(1rem, 0.3043rem + 3.4783, 3rem);
 }
 
 .part2{
     margin: 10px 40px;
+    /*background-color: red;*/
+    font-size: clamp(1rem, 0.3043rem + 3.4783, 3rem);
 }
 
 [id="description"]
 {
-    width: 550px;
+    width: 100%;
     height: 125px;
 }
 
@@ -189,12 +194,10 @@ input:not([type="file"]){
 
 @media only screen and (max-width: 768px)
 {
-    .part1{
-        margin: 10px 10px;
+    .cadre
+    {
+        display: block;
+        align-items: flex-start;
+        justify-content: center;
     }
-    
-    .part2{
-        margin: 10px 10px;
-    }
-    
 }
