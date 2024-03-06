@@ -154,43 +154,58 @@ button:focus
     margin-top: 3%;
 }
 
+label
+{
+    font-weight: bold;
+}
+
 /* ======================Créer_Modif_Suppr=======================*/
 
 .cadre{
     border: 2px solid #000000;
     border-radius: 20px;
+    width: 90%;
     display: flex;
+    justify-content: center;
     flex-direction: row;
-    background-color: aqua;
+    background-color: #FFFFFF;
 }
 
 .part1{
-    text-align: right;
-    margin: 10px 40px;
-    /*background-color: aqua;*/
-    font-size: clamp(1rem, 0.3043rem + 3.4783, 3rem);
+    
+    margin: 20px 40px;
+}
+
+[id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"]
+{
+    width: 100%;
 }
 
 .part2{
     margin: 10px 40px;
-    /*background-color: red;*/
     font-size: clamp(1rem, 0.3043rem + 3.4783, 3rem);
+    width: 100%;
 }
 
-[id="description"]
+[id="description2"]
 {
     width: 100%;
-    height: 125px;
+    height: 275px;
 }
 
 [type="submit"], [id="annuler"], [type="reset"]
 {
-    width: 75px;
+    width: 125px;
+    margin-left: 30px;
+    margin-top: 100px;
+    margin-bottom: 20px;
 }
 
 .appliquer
 {
     margin-top: 75px;
+    display: flex;
+    justify-content: flex-end;
 }
 
 input:not([type="file"]){
@@ -206,6 +221,16 @@ input:not([type="file"]){
         justify-content: center;
     }
 
+    [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"]
+    {
+        width: 50%;
+    }
+
+    .part2
+    {
+        margin-top: 50px;
+        width: 90%;
+    }
     .appliquer
     {
         margin-top: 20px;
