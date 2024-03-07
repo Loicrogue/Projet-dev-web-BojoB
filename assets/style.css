@@ -197,16 +197,27 @@ input:not([id="description2"]):focus
 
 .part2{
     margin: 20px 40px;
-    font-size: clamp(1rem, 0.3043rem + 3.4783, 3rem);
     width: 100%;
 }
 
 [id="description2"]
 {
-    width: 100%;
-    height: 275px;
+    width: 90%;
+    padding-left: 5%;
+    padding-bottom: 225px;    
+    padding-right: 5%;
+    padding-top: 10px;
     justify-content: flex-start;
     -webkit-user-drag: none;
+    resize: none;
+    border-radius: 20px;
+    outline: 1px solid #000000;
+}
+
+[id="description2"]::after
+{
+    content: "\a";
+    white-space: pre;
 }
 
 [type="submit"], [id="annuler"], [type="reset"]
@@ -228,6 +239,30 @@ input:not([id="description2"]):focus
 [type="submit"]:hover
 {
     box-shadow: 0px 0px 23px #8ff261;
+}
+
+[id="annuler"]
+{
+    background-color: #EBEBEB;
+    color: #222222;
+    outline: 2px solid #222222;
+}
+
+[id="annuler"]:hover
+{
+    box-shadow: 0px 0px 18px #888888;
+}
+
+[type="reset"]
+{
+    background-color: #F6CCCC;
+    color: #DF4B4B;
+    outline: 2px solid #DF4B4B;
+}
+
+[type="reset"]:hover
+{
+    box-shadow: 0px 0px 18px #DF4B4B;
 }
 
 .appliquer
@@ -258,7 +293,7 @@ input:not([type="file"]){
     .part2
     {
         margin-top: 50px;
-        width: 87%;
+        width: 90%;
     }
     .appliquer
     {
