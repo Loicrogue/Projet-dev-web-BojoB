@@ -210,8 +210,9 @@ input:not([id="description2"]):focus
     justify-content: flex-start;
     -webkit-user-drag: none;
     resize: none;
+    border: none;
     border-radius: 20px;
-    outline: 1px solid #000000;
+    outline: 2px solid #000000;
 }
 
 [id="description2"]::after
