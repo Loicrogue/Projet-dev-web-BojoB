@@ -6,53 +6,31 @@ html, body {
     background: linear-gradient(#FFFFFF 0%, #E8F3FF 50%, #CFDFFF 100%);
 }
 
-nav {
-    background: #FFFFFF;
-    font-size: 24px;
-    font-weight: bold;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 0.08em solid #000000;
-}
-
-nav a , nav span a{
-    color: #000000;
-    position: relative;
-    text-decoration: none;
-    border-bottom: 3px solid transparent;
-    transition: border-bottom-color 0.3s ease;
-    padding: 12px 15px;
-    display: flex;
-}
-
-nav a:hover:not(:first-child, :last-child) {
-    border-bottom-color: #6296ff;
-}
-
-nav span a{
-    border-bottom: 3px solid #000000;
-}
-
-.home{
-    background: #CDE4FF;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
-    height: 150%;
-}
-
-.close{
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
-}
-
 main h2{
     font-size: 55px;
-    text-align: center; 
+    text-align: center;
 }
 
 form{
     display: flex;
     justify-content: center;
+}
+
+footer {
+    background-color:#262626;
+    color:white;
+    width:100%;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+footer p a{
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+footer p a:hover{
+    border-bottom: 3px solid #FFFFFF;
 }
 
 .search-container {
@@ -215,12 +193,6 @@ input:focus, textarea:focus
     outline: 2px solid #000000;
 }
 
-/*[id="description2"]::after
-{
-    content: "\a";
-    white-space: pre;
-}*/
-
 [type="submit"], [id="annuler"], [value="supprimer"]
 {
     width: 125px;
@@ -237,23 +209,11 @@ input:focus, textarea:focus
     outline: 2px solid #05D115;
 }
 
-[type="submit"]:hover
-{
-    /*box-shadow: 0px 0px 23px #8ff261;*/
-    background-color: #05D115;
-    color: #E1FFD3;
-}
-
 [id="annuler"]
 {
     background-color: #EBEBEB;
     color: #222222;
     outline: 2px solid #222222;
-}
-
-[id="annuler"]:hover
-{
-    box-shadow: 0px 0px 18px #888888;
 }
 
 [value="supprimer"]
@@ -263,9 +223,22 @@ input:focus, textarea:focus
     outline: 2px solid #DF4B4B;
 }
 
+[type="submit"]:hover
+{
+    background-color: #05D115;
+    color: #E1FFD3;
+}
+
+[id="annuler"]:hover
+{
+    background-color: #222222;
+    color: #EBEBEB;
+}
+
 [value="supprimer"]:hover
 {
-    box-shadow: 0px 0px 18px #DF4B4B;
+    background-color: #DF4B4B;
+    color: #F6CCCC;
 }
 
 .appliquer
