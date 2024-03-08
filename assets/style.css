@@ -189,7 +189,7 @@ input:not([id="photo2"])
     outline: 2px solid #000000;
 }
 
-input:not([id="description2"]):focus
+input:focus, textarea:focus
 {
     outline: 3px solid #6296ff;
     border: none;
@@ -215,13 +215,13 @@ input:not([id="description2"]):focus
     outline: 2px solid #000000;
 }
 
-[id="description2"]::after
+/*[id="description2"]::after
 {
     content: "\a";
     white-space: pre;
-}
+}*/
 
-[type="submit"], [id="annuler"], [type="reset"]
+[type="submit"], [id="annuler"], [value="supprimer"]
 {
     width: 125px;
     margin-left: 30px;
@@ -239,7 +239,9 @@ input:not([id="description2"]):focus
 
 [type="submit"]:hover
 {
-    box-shadow: 0px 0px 23px #8ff261;
+    /*box-shadow: 0px 0px 23px #8ff261;*/
+    background-color: #05D115;
+    color: #E1FFD3;
 }
 
 [id="annuler"]
@@ -254,14 +256,14 @@ input:not([id="description2"]):focus
     box-shadow: 0px 0px 18px #888888;
 }
 
-[type="reset"]
+[value="supprimer"]
 {
     background-color: #F6CCCC;
     color: #DF4B4B;
     outline: 2px solid #DF4B4B;
 }
 
-[type="reset"]:hover
+[value="supprimer"]:hover
 {
     box-shadow: 0px 0px 18px #DF4B4B;
 }
