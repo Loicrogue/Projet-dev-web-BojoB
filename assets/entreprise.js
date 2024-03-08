@@ -1,5 +1,5 @@
 
-function AddStars(note, id){
+function AddStars(note, id){     // ajout etoile
   const dest = document.getElementById("stars" + (id - 1));
   const template = document.createElement("div");
   if(note == 0){
@@ -24,6 +24,22 @@ function AddStars(note, id){
 }
 
 
-for (i=2; i<5; i++) {
+for (i=2; i<5; i++) {  // appel add stars
     AddStars(3, i)
+}
+
+function optionSelectionnee(id){   // menu deroulant
+  let menu = document.getElementsByClassName("menu")[id];
+  if (menu.style.display == "inline"){
+      menu.style.display = "none";
+  }
+  else{
+      menu.style.display = "inline";
+  }
+
+}
+
+function toggleMenu() {
+  var menu = document.getElementById("menu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
 }
