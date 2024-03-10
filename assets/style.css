@@ -4,18 +4,20 @@ html, body{
     padding: 0;
     font-family: "Century Gothic";
     background: linear-gradient(#FFFFFF 0%, #E8F3FF 50%, #CFDFFF 100%);
-}   
+}
 
-@media only screen and (max-width: 426px){
-    main h2{
-        font-size: 12vw;
-        text-align: center;
-    }
+main h2{
+    font-size: 12vw;
+    text-align: center;
+}
+
+form{
+    display: flex;
+    justify-content: center;
+}
+
+@media only screen and (max-width: 426px){    
     
-    form{
-        display: flex;
-        justify-content: center;
-    }
     
     .search-container {
         background: #FFFFFF;
@@ -90,19 +92,6 @@ html, body{
     button:focus
     {
         outline: 2px solid #6296ff;
-    }
-    
-    @keyframes rotate {
-        from {
-            transform: rotate(0deg);
-        }
-        to {
-            transform: rotate(360deg);
-        }
-    }
-    
-    .rotating-image:hover {
-        animation: rotate 4s linear infinite; /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
     }
     
     .profil
