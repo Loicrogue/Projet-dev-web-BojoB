@@ -12,25 +12,33 @@
 </head>
 
 <body>
-    <nav>
-        <a href="index.html">
-            <button type="button" id="homebtn">
-                <img src="images/home.png" height="30" width="30">
-            </button>
-        </a>
-        <a href="">
-            <button type="button" class="navbtnselected">🔎 entreprise</button>
-        </a>
-        <a href="offre.html">
-            <button type="button" class="navbtn">🔎 offre</button>
-        </a>
-        <a href="compte.html">
-            <button type="button" class="navbtn">🔎 compte</button>
-        </a>
-        <a href="wishlist.html">
-            <button type="button" class="navbtn">Vos offres</button>
-        </a>
-    </nav>
+    <header>
+        <nav>
+          <a href="#" class="home pc tablette"><img src="images/home.png" class="menu-button" alt="Home" ></a>
+    
+          <a href="#" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" class="menu-button" alt="Home" ></a>
+          <img src="images/logo.png" alt="logo" class="logo phone">
+    
+          <a href="#" class="pc">Trouver une entreprise</a>
+          <a href="#" class="pc actif">Trouver un job</a>
+          <a href="#" class="pc">Gérer un profil</a>
+          <a href="#" class="pc">Offres enregistrés</a>
+    
+          <a href="#" class="tablette">🔎 Entreprise</a>
+          <a href="#" class="tablette">🔎 Job</a>
+          <a href="#" class="tablette">🔎 Profil</a>
+          <a href="#" class="tablette">💾 Offres</a>
+    
+          <a href="#"><img src="images/gear.png" alt="Settings" class="rotating-image settings-button"></a>
+        </nav>
+    
+        <div class="menu phone" id="menu">
+          <a href="#">🔎Entreprise</a>
+          <a href="#">🔎Job</a>
+          <a href="#">🔎Profil</a>
+          <a href="#">💾Offres</a>
+        </div>
+      </header>
     <br>
     <form>
         <div class="search-container">
