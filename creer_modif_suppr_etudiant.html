@@ -10,47 +10,46 @@
 <body>
     <main>
         <h2>Modifier un compte</h2>
-        <form>
+        <form id="form_modif">
             <div class="cadre">
                 <div class="part1">
                     <div>
-                        <label for="nom">Nom</label>
+                        <label for="nom2">Nom</label>
                         <input type="text" id="nom2">
                     </div>
                     <div>
-                        <label for="prenom">Prénom</label>
+                        <label for="prenom2">Prénom</label>
                         <input type="text" id="prenom2">
                     </div>
                     <div>
-                        <label for="age">Age</label>
+                        <label for="age2">Age</label>
                         <input type="text" id="age2">
                     </div>
                     <div>
-                        <label for="email">Email</label>    
+                        <label for="email2">Email</label>    
                         <input type="email" id="email2">
                     </div>
                     <div>
-                        <label for="photo">Photo</label>
+                        <label for="photo2">Photo</label>
                         <input type="file" id="photo2">
                     </div>
                     <div>
-                        <label for="mdp">Mot de passe</label>
+                        <label for="mdp2">Mot de passe</label>
                         <input type="password" id="mdp2">
                     </div>
                     <div>
-                        <label for="typeCompte">Type de compte</label>
+                        <label for="typeCompte2">Type de compte</label>
                         <input type="text" id="typeCompte2">
                     </div>
                 </div>
                 <div class="part2">
-                    <label for="description">Description</label>
+                    <label for="description2">Description</label>
                     <textarea type="text" id="description2" placeholder="Inserer votre texte"></textarea>
-
-                    <div class="appliquer">
-                        <button type="reset" value="supprimer">Supprimer</button>
-                        <button href="" id="annuler">Annuler</button>
-                        <button type="submit" value="confirmer">Confirmer</button>
-                    </div>
+                </div>
+                <div class="appliquer">
+                    <button type="reset" id="supprimer">Supprimer</button>
+                    <button type="reset" id="annuler">Annuler</button>
+                    <button type="submit" id="confirmer">Confirmer</button>
                 </div>
             </div>
         </form>

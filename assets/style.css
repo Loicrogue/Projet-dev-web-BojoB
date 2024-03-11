@@ -1,3 +1,5 @@
+/*--Format Telephone--*/
+
 html, body{
     height: 100%;
     margin: 0;
@@ -8,16 +10,32 @@ html, body{
 
 main h2{
     text-align: center;
+    font-size: 12vw;
 }
 
-form{
+[id="form_recherche"]
+{
     display: flex;
     justify-content: center;
 }
 
-main h2{
-    font-size: 12vw;
+[id="form_modif"]
+{
+    margin: 0px 20px;
 }
+
+[id="Secteur"], [id="Localite"], [id="Promotion"], [id="Ajouter"]
+{
+    margin: 0px 0px;
+    height: 35px;
+    border-radius: 20px;
+    font-weight: bold; 
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+}
+
+/*===Rechercher un étudiant===*/
 
 .search-container {
     background: #FFFFFF;
@@ -35,7 +53,6 @@ main h2{
     font-size: 20px;
     padding: 0px 10px;
     width: 100%;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
 }
 
 .search-container:focus-within{
@@ -44,18 +61,17 @@ main h2{
 
 #searchButton{
     margin-left: 10px;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
 }
 
 #resetButton{
     margin-right: 12px;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
+    
 }
 
 .cont1
 {
     margin: 20px 0px;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
+    
     border-radius: 20px;
     width : 90%;
     display: flex;
@@ -71,18 +87,6 @@ main h2{
     display: flex;
     justify-content: end;
     margin-right: 20px;
-    user-select: none; /*empêcher la sélection du texte sur le bouton*/
-}
-
-button
-{
-    margin: 0px 0px;
-    height: 35px;
-    border-radius: 20px;
-    font-weight: bold; 
-    background-color: #FFFFFF;
-    border: none;
-    outline: 2px solid #000000;
 }
 
 [value="Secteur"], [value="Localite"], [value="Promotion"]
@@ -97,7 +101,7 @@ button:focus
 
 .profil
 {
-    margin: 30px 75px;
+    margin: 30px 20px;
     border: #000000 2px solid;
     border-radius: 20px;
     justify-content: flex-start;
@@ -109,17 +113,16 @@ label
     font-weight: bold;
 }
 
-/* ======================Créer_Modif_Suppr=======================*/
+/*===Créer_Modif_Suppr===*/
 
 .cadre{
     border: 2px solid #000000;
     border-radius: 20px;
-    width: 90%;
-    display: flex;
+    width: 100%;
+    display: block;
     justify-content: center;
-    flex-direction: row;
     background-color: #FFFFFF;
-    margin-top: 15px;
+    margin-right: 20px;
 }
 
 .part1{
@@ -132,18 +135,15 @@ label
     width: 100%;
     height: 20px;
     margin-bottom: 1em;
+    margin-top: 8px;
+    border: none;
+    outline: 2px solid #000000;
 }
 
 [id="photo2"]
 {
     width: 100%;
     margin-bottom: 1em;
-}
-
-input:not([id="photo2"])
-{
-    border: none;
-    outline: 2px solid #000000;
 }
 
 input:focus, textarea:focus
@@ -154,7 +154,6 @@ input:focus, textarea:focus
 
 .part2{
     margin: 20px 20px;
-
 }
 
 [id="description2"]
@@ -173,16 +172,20 @@ input:focus, textarea:focus
     outline: 2px solid #000000;
 }
 
-[type="submit"], [id="annuler"], [value="supprimer"]
+[id="confirmer"], [id="annuler"], [id="supprimer"]
 {
-    width: 125px;
-    margin-left: 30px;
-    margin-top: 50px;
-    margin-bottom: 20px;
+    width: 100px;
+    height: 35px;
+    border-radius: 20px;
+    margin: 0px 10px;
     font-size: 4vw;
+    font-weight: bold; 
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
 }
 
-[type="submit"]
+[id="confirmer"]
 {
     background-color: #E1FFD3;
     color: #05D115;
@@ -196,14 +199,14 @@ input:focus, textarea:focus
     outline: 2px solid #222222;
 }
 
-[value="supprimer"]
+[id="supprimer"]
 {
     background-color: #F6CCCC;
     color: #DF4B4B;
     outline: 2px solid #DF4B4B;
 }
 
-[type="submit"]:hover
+[id="confirmer"]:hover
 {
     background-color: #05D115;
     color: #E1FFD3;
@@ -215,7 +218,7 @@ input:focus, textarea:focus
     color: #EBEBEB;
 }
 
-[value="supprimer"]:hover
+[id="supprimer"]:hover
 {
     background-color: #DF4B4B;
     color: #F6CCCC;
@@ -223,44 +226,11 @@ input:focus, textarea:focus
 
 .appliquer
 {
-    margin-top: 75px;
+    margin-bottom: 20px;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
 }
 
 input:not([type="file"]){
     border-radius: 10px;
-}
-
-@media only screen and (max-width: 1030px)  /*ordinateur*/
-{ 
-    .cadre
-    {
-        display: block;
-        align-items: flex-start;
-        justify-content: center;
-    }
-
-    [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"]
-    {
-        width: 50%;
-    }
-
-    .part2
-    {
-        margin-top: 50px;
-        width: 90%;
-    }
-    .appliquer
-    {
-        margin-top: 20px;
-    }
-}
-
-@media only screen and (min-width: 1700px)
-{
-    .part2
-    {
-        width: 1450px;
-    }
 }

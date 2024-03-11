@@ -3,29 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recherche un étudiant</title>
+    <title>Recherche un compte</title>
     <link rel="stylesheet" href="assets/style.css">
     <script src="assets/script.js" defer></script>
 </head>
 <body>
     <main>
-        <h2>Rechercher un étudiant</h2>
+        <h2>Rechercher un compte</h2>
 
-        <form>
+        <form id="form_recherche">
             <div class="search-container">
                 <img src="images/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
                 <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
                 <img src="images/close.png" alt="Close" width="12px" height="12px" id="resetButton">
             </div>
-        </form>
-        <form>
+        
             <div class="cont1">
-                <button value="Secteur">Filtre Secteur</button>
-                <button value="Localite">Filtre Localité</button>
-                <button value="Promotion">Filtre Promotion</button>
+                <button id="Secteur">Filtre Secteur</button>
+                <button id="Localite">Filtre Localité</button>
+                <button id="Promotion">Filtre Promotion</button>
             </div>
         </form>
-        <div class="addOffer"><button>Ajouter une offre</button></div>
+        <div class="addOffer"><button id="Ajouter">Ajouter une offre</button></div>
         
         <div class="profil">
             
