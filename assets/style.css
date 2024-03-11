@@ -70,13 +70,12 @@ main h2{
 .addOffer{
     display: flex;
     justify-content: end;
-    background-color: #05D115;
+    margin-right: 20px;
     user-select: none; /*empêcher la sélection du texte sur le bouton*/
 }
 
 button
 {
-    width: 100%;
     margin: 0px 0px;
     height: 35px;
     border-radius: 20px;
@@ -84,6 +83,11 @@ button
     background-color: #FFFFFF;
     border: none;
     outline: 2px solid #000000;
+}
+
+[value="Secteur"], [value="Localite"], [value="Promotion"]
+{
+    width: 100%;
 }
 
 button:focus
@@ -229,20 +233,7 @@ input:not([type="file"]){
 }
 
 @media only screen and (max-width: 1030px)  /*ordinateur*/
-{
-    button
-    {
-        width: 175px;
-        height: 35px;
-    }
-    
-    .addOffer{
-        display: flex;
-        justify-content: end;
-        margin-right: 20px;
-        user-select: none; /*empêcher la sélection du texte sur le bouton*/
-    }
-    
+{ 
     .cadre
     {
         display: block;
