@@ -1,59 +1,101 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
     <link rel="stylesheet" href="assets/style.css">
+    <title>Bojob - Modifier un compte</title>
     <script src="assets/script.js" defer></script>
-    <title>Modifier un compte</title>
+
 </head>
+
 <body>
-    <main>
-        <h2>Modifier un compte</h2>
-        <form id="form_modif">
-            <div class="cadre">
-                <div class="part1">
-                    <div>
-                        <label for="nom2">Nom</label>
-                        <input type="text" id="nom2">
+    <header>
+        <nav>
+          <a href="#" class="home pc tablette"><img src="images/home.png" class="menu-button" alt="Home" ></a>
+    
+          <a href="#" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" class="menu-button" alt="Home" ></a>
+          <img src="images/logo.png" alt="logo" class="logo phone">
+    
+          <a href="#" class="pc">Trouver une entreprise</a>
+          <a href="#" class="pc actif">Trouver un job</a>
+          <a href="#" class="pc">Gérer un profil</a>
+          <a href="#" class="pc">Offres enregistrés</a>
+    
+          <a href="#" class="tablette">🔎 Entreprise</a>
+          <a href="#" class="tablette">🔎 Job</a>
+          <a href="#" class="tablette">🔎 Profil</a>
+          <a href="#" class="tablette">💾 Offres</a>
+    
+          <a href="#"><img src="images/settings.png" alt="Settings" class="rotating-image settings-button"></a>
+        </nav>
+    
+        <div class="menu phone" id="menu">
+          <a href="#">🔎Entreprise</a>
+          <a href="#">🔎Job</a>
+          <a href="#">🔎Profil</a>
+          <a href="#">💾Offres</a>
+        </div>
+      </header>
+
+    <div class="sectioncontainer">                <!-- Début -->
+        <main>
+            <h2>Modifier un compte</h2>
+            <form id="form_modif">
+                <div class="cadre">
+                    <div class="part1">
+                        <div>
+                            <label for="nom2">Nom</label>
+                            <input type="text" id="nom2">
+                        </div>
+                        <div>
+                            <label for="prenom2">Prénom</label>
+                            <input type="text" id="prenom2">
+                        </div>
+                        <div>
+                            <label for="age2">Age</label>
+                            <input type="text" id="age2">
+                        </div>
+                        <div>
+                            <label for="email2">Email</label>    
+                            <input type="email" id="email2">
+                        </div>
+                        <div>
+                            <label for="photo2">Photo</label>
+                            <input type="file" id="photo2">
+                        </div>
+                        <div>
+                            <label for="mdp2">Mot de passe</label>
+                            <input type="password" id="mdp2">
+                        </div>
+                        <div>
+                            <label for="typeCompte2">Type de compte</label>
+                            <input type="text" id="typeCompte2">
+                        </div>
                     </div>
-                    <div>
-                        <label for="prenom2">Prénom</label>
-                        <input type="text" id="prenom2">
-                    </div>
-                    <div>
-                        <label for="age2">Age</label>
-                        <input type="text" id="age2">
-                    </div>
-                    <div>
-                        <label for="email2">Email</label>    
-                        <input type="email" id="email2">
-                    </div>
-                    <div>
-                        <label for="photo2">Photo</label>
-                        <input type="file" id="photo2">
-                    </div>
-                    <div>
-                        <label for="mdp2">Mot de passe</label>
-                        <input type="password" id="mdp2">
-                    </div>
-                    <div>
-                        <label for="typeCompte2">Type de compte</label>
-                        <input type="text" id="typeCompte2">
+                    <div class="part2">
+                        <label for="description2">Description</label>
+                        <textarea type="text" id="description2" placeholder="Inserer votre texte"></textarea>
+                    
+                        <div class="appliquer">
+                            <button type="reset" id="supprimer">Supprimer</button>
+                            <button type="reset" id="annuler">Annuler</button>
+                            <button type="submit" id="confirmer">Confirmer</button>
+                        </div>
                     </div>
                 </div>
-                <div class="part2">
-                    <label for="description2">Description</label>
-                    <textarea type="text" id="description2" placeholder="Inserer votre texte"></textarea>
-                
-                    <div class="appliquer">
-                        <button type="reset" id="supprimer">Supprimer</button>
-                        <button type="reset" id="annuler">Annuler</button>
-                        <button type="submit" id="confirmer">Confirmer</button>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </main>
+            </form>
+        </main>
+    </div>                                        <!-- Fin -->
+    
+    <footer>
+        <p><a href="">Réseaux</a> -  <a href="">Contact</a> - <a href="">Mentions légales</a></p>
+        <p class="smalltxt">
+           Bojob co. ©2024 Tout droits réservés
+        </p>
+    </footer>
 </body>
+
 </html>
