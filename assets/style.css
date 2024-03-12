@@ -20,7 +20,7 @@ input:focus, textarea:focus
 
 main h2{  /*Titre Page*/
     text-align: center;
-    font-size: 12vw;
+    font-size: 11vw;
     margin: 5% 0%;
 }
 
@@ -130,8 +130,7 @@ label
 
 .part1{ /*zone champ formulaire*/
     
-    margin: 20px 20px;
-    
+    margin: 20px 20px;    
 }
 
 [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"] /*Champ formulaire modif*/
@@ -156,9 +155,10 @@ label
 
 [id="description2"]
 {
-    width: 87%;
+    width: 96.5%;
     margin-top: 8px;
-    padding: 10px 8% 150px 5%;
+    margin-bottom: 20px;
+    padding: 10px 5px 150px 5px;
     justify-content: flex-start;
     -webkit-user-drag: none;
     resize: none;
@@ -232,8 +232,9 @@ input:not([type="file"]){
 
 /*--Format Tablette--*/
 @media only screen and (min-width:426px) and (max-width:768px){
+    
     main h2{  /*Titre Page*/
-        font-size: 8vw;
+        font-size: 7vw;
     }
 
     /*============Rechercher un compte============*/
@@ -241,10 +242,14 @@ input:not([type="file"]){
 
 
     /*============Modifier un compte============*/
-
     .cadre
     {
         margin: 0% 0% 5% 0%;
+    }
+
+    [id="description2"]
+    {
+        padding: 10px 10px 150px 10px;
     }
 
     [id="confirmer"], [id="annuler"], [id="supprimer"]
@@ -255,6 +260,48 @@ input:not([type="file"]){
 }
 
 /*--Format PC--*/
-@media only screen and (min-width:769){
-    
+@media only screen and (min-width:769px){
+    main h2{  /*Titre Page*/
+        font-size: 4vw;
+    }
+
+    /*============Rechercher un compte============*/
+
+
+
+    /*============Modifier un compte============*/
+
+    [id="form_modif"]
+    {
+        margin: 0% 5% 5% 5%;
+    }   
+
+    .cadre
+    {
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: row;
+    }
+
+    .part1
+    {
+        width: 30%;
+    }
+
+    .part2
+    {
+        width: 70%;
+    }
+
+    [id="description2"]
+    {
+        margin-bottom: 100px;
+        padding: 10px 10px 200px 10px;
+    }
+
+    [id="confirmer"], [id="annuler"], [id="supprimer"]
+    {
+        margin: 0px 5%;
+        font-size: 1vw;
+    }
 }
