@@ -1,6 +1,5 @@
 /*--Cas Généraux--*/
 html, body{
-    height: 100%;
     margin: 0;
     padding: 0;
     font-family: "Century Gothic";
@@ -22,6 +21,7 @@ input:focus, textarea:focus
 main h2{  /*Titre Page*/
     text-align: center;
     font-size: 12vw;
+    margin: 5% 0%;
 }
 
 [id="form_recherche"] /*Type de formulaire*/
@@ -32,7 +32,7 @@ main h2{  /*Titre Page*/
 
 [id="form_modif"]
 {
-    margin: 0px 20px;
+    margin: 0% 10% 5% 10%;
 }    
 
 /*============Rechercher un compte============*/
@@ -124,15 +124,14 @@ label
     border: 2px solid #000000;
     border-radius: 20px;
     width: 100%;
-    display: block;
     justify-content: center;
     background-color: #FFFFFF;
-    margin-right: 20px;
 }
 
 .part1{ /*zone champ formulaire*/
     
     margin: 20px 20px;
+    
 }
 
 [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"] /*Champ formulaire modif*/
@@ -159,10 +158,7 @@ label
 {
     width: 87%;
     margin-top: 8px;
-    padding-left: 5%;
-    padding-bottom: 225px;    
-    padding-right: 5%;
-    padding-top: 10px;
+    padding: 10px 8% 150px 5%;
     justify-content: flex-start;
     -webkit-user-drag: none;
     resize: none;
@@ -173,10 +169,10 @@ label
 
 [id="confirmer"], [id="annuler"], [id="supprimer"]
 {
-    width: 100px;
+    width: 80%;
     height: 35px;
     border-radius: 20px;
-    margin: 0px 10px;
+    margin: 0px 2%;
     font-size: 4vw;
     font-weight: bold; 
     background-color: #FFFFFF;
@@ -235,14 +231,30 @@ input:not([type="file"]){
 }
 
 /*--Format Tablette--*/
-@media only screen and (min-width:426px) and (max-width:1023px){
+@media only screen and (min-width:426px) and (max-width:768px){
     main h2{  /*Titre Page*/
         font-size: 8vw;
-        color: #05D115;
+    }
+
+    /*============Rechercher un compte============*/
+
+
+
+    /*============Modifier un compte============*/
+
+    .cadre
+    {
+        margin: 0% 0% 5% 0%;
+    }
+
+    [id="confirmer"], [id="annuler"], [id="supprimer"]
+    {
+        margin: 0px 5%;
+        font-size: 3vw;
     }
 }
 
 /*--Format PC--*/
-@media only screen and (min-width:1024){
-
+@media only screen and (min-width:769){
+    
 }
