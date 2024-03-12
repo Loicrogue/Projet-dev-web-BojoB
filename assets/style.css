@@ -302,6 +302,6 @@ input:not([type="file"]){
     [id="confirmer"], [id="annuler"], [id="supprimer"]
     {
         margin: 0px 5%;
-        font-size: 1vw;
+        font-size: 1.5vw;
     }
 }
