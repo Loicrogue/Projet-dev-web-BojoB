@@ -17,237 +17,232 @@ input:focus, textarea:focus
     border: none;
 }
 
-/*--Format Telephone--*/
-@media only screen and (max-width:767px){
+/*--Format Telephone--*/  
+
+main h2{  /*Titre Page*/
+    text-align: center;
+    font-size: 12vw;
+}
+
+[id="form_recherche"] /*Type de formulaire*/
+{
+    display: flex;
+    justify-content: center;
+}
+
+[id="form_modif"]
+{
+    margin: 0px 20px;
+}    
+
+/*============Rechercher un compte============*/
+
+.search-container { /*Barre de recherche*/
+    background: #FFFFFF;
+    padding: 8px;
+    outline: 2px solid #000000 ;
+    border-radius: 20px;
+    width : 85%;
+    align-items: center;
+    display: flex;
+}
+
+#searchInput{ /*zone de recherche*/
+    border: none;
+    outline: none;
+    font-size: 20px;
+    padding: 0px 10px;
+    width: 100%;
+}
+
+.search-container:focus-within{
+    outline: 3px solid #6296ff;
+}
+
+#searchButton{
+    margin-left: 10px;
+}
+
+#resetButton{
+    margin-right: 12px;
+}
+
+.cont1 /*Conteneur des 3 boutons principaux*/
+{
+    margin: 20px 0px;
+    border-radius: 20px;
+    width : 90%;
+    display: flex;
+    justify-content: center;
+    background-color: #05D115;
+}
+
+.cont1 button:not(:last-child)
+{
+    margin-right: 20px;
+}
+
+[id="Secteur"], [id="Localite"], [id="Promotion"], [id="Ajouter"] /*Boutons*/
+{
+    margin: 0px 0px;
+    height: 35px;
+    border-radius: 20px;
+    font-weight: bold; 
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+}
+
+[value="Secteur"], [value="Localite"], [value="Promotion"]
+{
+    width: 100%;
+}
+
+.addCompte{ /*Bouton ajouter*/
+    display: flex;
+    justify-content: end;
+    margin-right: 20px;
+}    
+
+.profil
+{
+    margin: 30px 20px;
+    border: #000000 2px solid;
+    border-radius: 20px;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+label
+{
+    font-weight: bold;
+}
+
+/*============Modifier un compte============*/
+
+.cadre{
+    border: 2px solid #000000;
+    border-radius: 20px;
+    width: 100%;
+    display: block;
+    justify-content: center;
+    background-color: #FFFFFF;
+    margin-right: 20px;
+}
+
+.part1{ /*zone champ formulaire*/
     
+    margin: 20px 20px;
+}
 
-    main h2{  /*Titre Page*/
-        text-align: center;
-        font-size: 12vw;
-    }
+[id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"] /*Champ formulaire modif*/
+{
+    width: 100%;
+    height: 20px;
+    margin-bottom: 1em;
+    margin-top: 8px;
+    border: none;
+    outline: 2px solid #000000;
+}
 
-    [id="form_recherche"] /*Type de formulaire*/
-    {
-        display: flex;
-        justify-content: center;
-    }
+[id="photo2"]
+{
+    width: 100%;
+    margin-bottom: 1em;
+}
 
-    [id="form_modif"]
-    {
-        margin: 0px 20px;
-    }    
+.part2{
+    margin: 20px 20px;
+}
 
-    /*======Rechercher un compte======*/
+[id="description2"]
+{
+    width: 87%;
+    margin-top: 8px;
+    padding-left: 5%;
+    padding-bottom: 225px;    
+    padding-right: 5%;
+    padding-top: 10px;
+    justify-content: flex-start;
+    -webkit-user-drag: none;
+    resize: none;
+    border: none;
+    border-radius: 20px;
+    outline: 2px solid #000000;
+}
 
-    .search-container { /*Barre de recherche*/
-        background: #FFFFFF;
-        padding: 8px;
-        outline: 2px solid #000000 ;
-        border-radius: 20px;
-        width : 85%;
-        align-items: center;
-        display: flex;
-    }
+[id="confirmer"], [id="annuler"], [id="supprimer"]
+{
+    width: 100px;
+    height: 35px;
+    border-radius: 20px;
+    margin: 0px 10px;
+    font-size: 4vw;
+    font-weight: bold; 
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+}
 
-    #searchInput{ /*zone de recherche*/
-        border: none;
-        outline: none;
-        font-size: 20px;
-        padding: 0px 10px;
-        width: 100%;
-    }
+[id="confirmer"]
+{
+    background-color: #E1FFD3;
+    color: #05D115;
+    outline: 2px solid #05D115;
+}
 
-    .search-container:focus-within{
-        outline: 3px solid #6296ff;
-    }
+[id="annuler"]
+{
+    background-color: #EBEBEB;
+    color: #222222;
+    outline: 2px solid #222222;
+}
 
-    #searchButton{
-        margin-left: 10px;
-    }
+[id="supprimer"]
+{
+    background-color: #F6CCCC;
+    color: #DF4B4B;
+    outline: 2px solid #DF4B4B;
+}
 
-    #resetButton{
-        margin-right: 12px;
-    }
+[id="confirmer"]:hover
+{
+    background-color: #05D115;
+    color: #E1FFD3;
+}
 
-    .cont1 /*Conteneur des 3 boutons principaux*/
-    {
-        margin: 20px 0px;
-        border-radius: 20px;
-        width : 90%;
-        display: flex;
-        justify-content: center;
-        background-color: #05D115;
-    }
+[id="annuler"]:hover
+{
+    background-color: #222222;
+    color: #EBEBEB;
+}
 
-    .cont1 button:not(:last-child)
-    {
-        margin-right: 20px;
-    }
+[id="supprimer"]:hover
+{
+    background-color: #DF4B4B;
+    color: #F6CCCC;
+}
 
-    [id="Secteur"], [id="Localite"], [id="Promotion"], [id="Ajouter"] /*Boutons*/
-    {
-        margin: 0px 0px;
-        height: 35px;
-        border-radius: 20px;
-        font-weight: bold; 
-        background-color: #FFFFFF;
-        border: none;
-        outline: 2px solid #000000;
-    }
+.appliquer
+{
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
 
-    [value="Secteur"], [value="Localite"], [value="Promotion"]
-    {
-        width: 100%;
-    }
-    
-    .addCompte{ /*Bouton ajouter*/
-        display: flex;
-        justify-content: end;
-        margin-right: 20px;
-    }    
-
-    .profil
-    {
-        margin: 30px 20px;
-        border: #000000 2px solid;
-        border-radius: 20px;
-        justify-content: flex-start;
-        padding: 10px;
-    }
-
-    label
-    {
-        font-weight: bold;
-    }
-
-    /*======Modifier un compte======*/
-
-    .cadre{
-        border: 2px solid #000000;
-        border-radius: 20px;
-        width: 100%;
-        display: block;
-        justify-content: center;
-        background-color: #FFFFFF;
-        margin-right: 20px;
-    }
-
-    .part1{ /*zone champ formulaire*/
-        
-        margin: 20px 20px;
-    }
-
-    [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"] /*Champ formulaire modif*/
-    {
-        width: 100%;
-        height: 20px;
-        margin-bottom: 1em;
-        margin-top: 8px;
-        border: none;
-        outline: 2px solid #000000;
-    }
-
-    [id="photo2"]
-    {
-        width: 100%;
-        margin-bottom: 1em;
-    }
-
-    .part2{
-        margin: 20px 20px;
-    }
-
-    [id="description2"]
-    {
-        width: 87%;
-        margin-top: 8px;
-        padding-left: 5%;
-        padding-bottom: 225px;    
-        padding-right: 5%;
-        padding-top: 10px;
-        justify-content: flex-start;
-        -webkit-user-drag: none;
-        resize: none;
-        border: none;
-        border-radius: 20px;
-        outline: 2px solid #000000;
-    }
-
-    [id="confirmer"], [id="annuler"], [id="supprimer"]
-    {
-        width: 100px;
-        height: 35px;
-        border-radius: 20px;
-        margin: 0px 10px;
-        font-size: 4vw;
-        font-weight: bold; 
-        background-color: #FFFFFF;
-        border: none;
-        outline: 2px solid #000000;
-    }
-
-    [id="confirmer"]
-    {
-        background-color: #E1FFD3;
-        color: #05D115;
-        outline: 2px solid #05D115;
-    }
-
-    [id="annuler"]
-    {
-        background-color: #EBEBEB;
-        color: #222222;
-        outline: 2px solid #222222;
-    }
-
-    [id="supprimer"]
-    {
-        background-color: #F6CCCC;
-        color: #DF4B4B;
-        outline: 2px solid #DF4B4B;
-    }
-
-    [id="confirmer"]:hover
-    {
-        background-color: #05D115;
-        color: #E1FFD3;
-    }
-
-    [id="annuler"]:hover
-    {
-        background-color: #222222;
-        color: #EBEBEB;
-    }
-
-    [id="supprimer"]:hover
-    {
-        background-color: #DF4B4B;
-        color: #F6CCCC;
-    }
-
-    .appliquer
-    {
-        margin-bottom: 20px;
-        display: flex;
-        justify-content: center;
-    }
-
-    input:not([type="file"]){
-        border-radius: 10px;
-    }
+input:not([type="file"]){
+    border-radius: 10px;
 }
 
 /*--Format Tablette--*/
-@media only screen and (min-width:768) and (max-width:1023px){
-
+@media only screen and (min-width:426px) and (max-width:1023px){
+    main h2{  /*Titre Page*/
+        font-size: 8vw;
+        color: #05D115;
+    }
 }
 
-/*--Format pc portable--*/
-@media only screen and (min-width:1024) and (max-width:1439px){
-
-}
-
-/*--Format pc fixe--*/
-@media only screen and (min-width:1440px){
+/*--Format PC--*/
+@media only screen and (min-width:1024){
 
 }
