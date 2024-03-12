@@ -26,8 +26,8 @@ main h2{  /*Titre Page*/
 
 [id="form_recherche"] /*Type de formulaire*/
 {
-    display: flex;
     justify-content: center;
+    margin: 0% 10%;
 }
 
 [id="form_modif"]
@@ -40,9 +40,10 @@ main h2{  /*Titre Page*/
 .search-container { /*Barre de recherche*/
     background: #FFFFFF;
     padding: 8px;
+    margin-left: 5px;
     outline: 2px solid #000000 ;
     border-radius: 20px;
-    width : 85%;
+    width : 90%;
     align-items: center;
     display: flex;
 }
@@ -71,10 +72,9 @@ main h2{  /*Titre Page*/
 {
     margin: 20px 0px;
     border-radius: 20px;
-    width : 90%;
+    width : 100%;
     display: flex;
     justify-content: center;
-    background-color: #05D115;
 }
 
 .cont1 button:not(:last-child)
@@ -84,7 +84,7 @@ main h2{  /*Titre Page*/
 
 [id="Secteur"], [id="Localite"], [id="Promotion"], [id="Ajouter"] /*Boutons*/
 {
-    margin: 0px 0px;
+    margin: 0px 10px;
     height: 35px;
     border-radius: 20px;
     font-weight: bold; 
@@ -93,15 +93,9 @@ main h2{  /*Titre Page*/
     outline: 2px solid #000000;
 }
 
-[value="Secteur"], [value="Localite"], [value="Promotion"]
-{
-    width: 100%;
-}
-
 .addCompte{ /*Bouton ajouter*/
     display: flex;
     justify-content: end;
-    margin-right: 20px;
 }    
 
 .profil
@@ -136,7 +130,7 @@ label
 [id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"] /*Champ formulaire modif*/
 {
     width: 100%;
-    height: 20px;
+    height: 30px;
     margin-bottom: 1em;
     margin-top: 8px;
     border: none;
@@ -295,7 +289,7 @@ input:not([type="file"]){
 
     [id="description2"]
     {
-        margin-bottom: 100px;
+        margin-bottom: 125px;
         padding: 10px 10px 200px 10px;
     }
 
