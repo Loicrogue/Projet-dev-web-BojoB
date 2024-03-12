@@ -116,20 +116,46 @@ a {
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
     transition: 0.5s;
     text-align: center;
-  }
-  
-  .menu a {
-    padding: 10% 0 10% 0;
-    text-decoration: none;
-    color: #000000;
-    display: block;
-    transition: 0.3s;
+}
+
+.menu a {
+padding: 10% 0 10% 0;
+text-decoration: none;
+color: #000000;
+display: block;
+transition: 0.3s;
+font-weight: bold;
+}
+
+.menu a:hover {
+background-color: #CDE4FF;
+}
+
+main h2{  /*Titre Page*/
+    text-align: center;
+    font-size: 11vw;
+    margin: 3% 0%;
+}
+
+[id="form_recherche"] /*Type de formulaire*/
+{
+    justify-content: center;
+    margin: 0% 10%;
+}
+
+[id="form_modif"]
+{
+    margin: 0% 10% 5% 10%;
+}
+
+.search-container:focus-within, input:focus-within, textarea:focus-within{
+    outline: 3px solid #6296ff;
+}
+
+label
+{
     font-weight: bold;
-  }
-  
-  .menu a:hover {
-    background-color: #CDE4FF;
-  }
+}
 
 @media screen and (min-width: 426px) and (max-width: 768px) {              /* mode Tablette */
  
@@ -251,23 +277,6 @@ a {
 
 /*--Format Telephone--*/  
 
-main h2{  /*Titre Page*/
-    text-align: center;
-    font-size: 11vw;
-    margin: 5% 0%;
-}
-
-[id="form_recherche"] /*Type de formulaire*/
-{
-    justify-content: center;
-    margin: 0% 10%;
-}
-
-[id="form_modif"]
-{
-    margin: 0% 10% 5% 10%;
-}    
-
 /*============Rechercher un compte============*/
 
 .search-container { /*Barre de recherche*/
@@ -287,10 +296,6 @@ main h2{  /*Titre Page*/
     font-size: 20px;
     padding: 0px 10px;
     width: 100%;
-}
-
-.search-container:focus-within{
-    outline: 3px solid #6296ff;
 }
 
 #searchButton{
@@ -340,11 +345,6 @@ main h2{  /*Titre Page*/
     padding: 10px;
 }
 
-label
-{
-    font-weight: bold;
-}
-
 /*============Modifier un compte============*/
 
 .cadre{
@@ -380,7 +380,7 @@ label
     margin: 20px 20px;
 }
 
-[id="description2"]
+#description2
 {
     width: 96.5%;
     margin-top: 8px;
@@ -482,7 +482,7 @@ input:not([type="file"]){
     [id="confirmer"], [id="annuler"], [id="supprimer"]
     {
         margin: 0px 5%;
-        font-size: 3vw;
+        font-size: 2.5vw;
     }
 }
 
@@ -529,6 +529,6 @@ input:not([type="file"]){
     [id="confirmer"], [id="annuler"], [id="supprimer"]
     {
         margin: 0px 5%;
-        font-size: 1.5vw;
+        font-size: 1.2vw;
     }
 }
