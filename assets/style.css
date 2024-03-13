@@ -134,21 +134,21 @@ background-color: #CDE4FF;
 main h2{  /*Titre Page*/
     text-align: center;
     font-size: 11vw;
-    margin: 3% 0%;
+    margin: 2% 0%;
 }
 
-[id="form_recherche"] /*Type de formulaire*/
+#form_recherche /*Type de formulaire*/
 {
     justify-content: center;
     margin: 0% 10%;
 }
 
-[id="form_modif"]
+#form_modif
 {
     margin: 0% 10% 5% 10%;
 }
 
-.search-container:focus-within, input:focus-within, textarea:focus-within{
+.search-container:focus-within{
     outline: 3px solid #6296ff;
 }
 
@@ -278,14 +278,16 @@ label
 /*--Format Telephone--*/  
 
 /*============Rechercher un compte============*/
-
+#form-rechercher{
+    display: flex;
+    justify-content: center;
+}
 .search-container { /*Barre de recherche*/
     background: #FFFFFF;
-    padding: 8px;
-    margin-left: 5px;
+    padding: 5px;
     outline: 2px solid #000000 ;
     border-radius: 20px;
-    width : 90%;
+    width : 97%;
     align-items: center;
     display: flex;
 }
@@ -293,7 +295,7 @@ label
 #searchInput{ /*zone de recherche*/
     border: none;
     outline: none;
-    font-size: 20px;
+    font-size: 18px;
     padding: 0px 10px;
     width: 100%;
 }
@@ -320,11 +322,12 @@ label
     margin-right: 20px;
 }
 
-[id="Secteur"], [id="Localite"], [id="Promotion"], [id="Ajouter"] /*Boutons*/
+#Secteur, #Localite, #Promotion, #Ajouter /*Boutons*/
 {
     margin: 0px 10px;
     height: 35px;
     border-radius: 20px;
+    font-size: 3.5vw;
     font-weight: bold; 
     background-color: #FFFFFF;
     border: none;
@@ -334,7 +337,8 @@ label
 .addCompte{ /*Bouton ajouter*/
     display: flex;
     justify-content: end;
-}    
+    margin-right: 10px;
+}
 
 .profil
 {
@@ -360,7 +364,7 @@ label
     margin: 20px 20px;    
 }
 
-[id="nom2"], [id="prenom2"], [id="age2"], [id="email2"], [id="mdp2"], [id="typeCompte2"] /*Champ formulaire modif*/
+#nom2, #prenom2, #age2, #email2, #mdp2, #typeCompte2 /*Champ formulaire modif*/
 {
     width: 100%;
     height: 30px;
@@ -370,7 +374,7 @@ label
     outline: 2px solid #000000;
 }
 
-[id="photo2"]
+#photo2
 {
     width: 100%;
     margin-bottom: 1em;
@@ -394,7 +398,17 @@ label
     outline: 2px solid #000000;
 }
 
-[id="confirmer"], [id="annuler"], [id="supprimer"]
+#nom2:focus-within, 
+#prenom2:focus-within, 
+#age2:focus-within, 
+#email2:focus-within, 
+#mdp2:focus-within, 
+#typeCompte2:focus-within, 
+#description2:focus-within{
+    outline: 3px solid #6296ff;
+}
+
+#confirmer, #annuler, #supprimer
 {
     width: 80%;
     height: 35px;
@@ -407,40 +421,40 @@ label
     outline: 2px solid #000000;
 }
 
-[id="confirmer"]
+#confirmer
 {
     background-color: #E1FFD3;
     color: #05D115;
     outline: 2px solid #05D115;
 }
 
-[id="annuler"]
+#annuler
 {
     background-color: #EBEBEB;
     color: #222222;
     outline: 2px solid #222222;
 }
 
-[id="supprimer"]
+#supprimer
 {
     background-color: #F6CCCC;
     color: #DF4B4B;
     outline: 2px solid #DF4B4B;
 }
 
-[id="confirmer"]:hover
+#confirmer:hover
 {
     background-color: #05D115;
     color: #E1FFD3;
 }
 
-[id="annuler"]:hover
+#annuler:hover
 {
     background-color: #222222;
     color: #EBEBEB;
 }
 
-[id="supprimer"]:hover
+#supprimer:hover
 {
     background-color: #DF4B4B;
     color: #F6CCCC;
@@ -466,7 +480,14 @@ input:not([type="file"]){
 
     /*============Rechercher un compte============*/
 
+    .search-container{ /*Barre de recherche*/
+        width : 67%;
+        margin-left: 15%;
+    }
 
+    #Secteur, #Localite, #Promotion, #Ajouter{
+        font-size: 2vw;
+    }
 
     /*============Modifier un compte============*/
     .cadre
@@ -474,12 +495,12 @@ input:not([type="file"]){
         margin: 0% 0% 5% 0%;
     }
 
-    [id="description2"]
+    #description2
     {
         padding: 10px 10px 150px 10px;
     }
 
-    [id="confirmer"], [id="annuler"], [id="supprimer"]
+    #confirmer, #annuler, #supprimer
     {
         margin: 0px 5%;
         font-size: 2.5vw;
@@ -494,11 +515,18 @@ input:not([type="file"]){
 
     /*============Rechercher un compte============*/
 
+    .search-container { /*Barre de recherche*/
+        width : 57%;
+        margin-left: 20%;
+    }
 
+    #Secteur, #Localite, #Promotion, #Ajouter{
+        font-size: 1vw;
+    }
 
     /*============Modifier un compte============*/
 
-    [id="form_modif"]
+    #form_modif
     {
         margin: 0% 5% 5% 5%;
     }   
@@ -520,13 +548,13 @@ input:not([type="file"]){
         width: 70%;
     }
 
-    [id="description2"]
+    #description2
     {
         margin-bottom: 125px;
         padding: 10px 10px 200px 10px;
     }
 
-    [id="confirmer"], [id="annuler"], [id="supprimer"]
+    #confirmer, #annuler, #supprimer
     {
         margin: 0px 5%;
         font-size: 1.2vw;
