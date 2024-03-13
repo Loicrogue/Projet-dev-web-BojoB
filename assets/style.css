@@ -516,12 +516,17 @@ input:not([type="file"]){
     /*============Rechercher un compte============*/
 
     .search-container { /*Barre de recherche*/
-        width : 57%;
-        margin-left: 20%;
+        width : 50%;
+        margin-left: 24.5%;
     }
 
     #Secteur, #Localite, #Promotion, #Ajouter{
         font-size: 1vw;
+    }
+
+    #Secteur, #Localite, #Promotion /*Boutons*/
+    {
+        margin: 0px 30px;
     }
 
     /*============Modifier un compte============*/
