@@ -1,0 +1,41 @@
+let entrepriseID = 0;
+
+function RemoveOffres() {
+  let icon = "cesi";
+  let name = "Capgemini";
+  let description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut consectetur nulla nec hendrerit molestie. Sed luctus, lectus vitae tempor fermentum, augue purus rutrum massa, et dapibus lorem lacus non lorem. Sed aliquet dui elit, sed blandit lectus pharetra ut. Sed ut est imperdiet, cursus lectus cursus, posuere arcu. Praesent laoreet libero sapien, ut scelerisque nisl suscipit quis. Mauris sit amet luctus ex. Nunc nec urna id ante egestas luctus iaculis eleifend nulla. Praesent metus ante, fermentum non suscipit ut, pellentesque at odio. Ut iaculis, sem a facilisis convallis, sem ante interdum lorem, et rutrum tellus felis sit amet nunc. Suspendisse eu lorem ultrices, cursus nunc non, pharetra eros. Vivamus tristique rutrum ultricies. Mauris sed lobortis quam. Duis congue interdum urna, non finibus orci fringilla eu. Maecenas posuere ligula eget elit tempus faucibus. Praesent tempor eros id risus ornare, in efficitur magna sodales. Sed gravida metus dui, vel aliquet leo posuere non. Etiam aliquam, magna eu hendrerit consectetur, purus odio commodo nisl, non finibus justo erat vel felis. Nullam faucibus sodales diam sed scelerisque. Maecenas vitae libero sit amet urna feugiat maximus. Maecenas non ante ac orci dictum vulputate laoreet eu purus. Mauris tempus non erat at malesuada. Cras volutpat odio neque. Vivamus interdum aliquet mauris, nec convallis dui ultrices in. Donec in laoreet ante. Proin eget sem ac sapien condimentum ullamcorper. Nullam sed semper neque. Integer at consequat massa. Cras fermentum consectetur nisi, sit amet hendrerit elit fringilla id. Maecenas feugiat orci ut fringilla auctor. Proin luctus, arcu sed facilisis mollis, lectus tellus interdum mi, quis consequat dui nisl et magna. Mauris porta venenatis purus. Duis eu dui in nulla tempus malesuada a sit amet magna. Vivamus pharetra quam eget massa venenatis, id rutrum sapien consectetur. Donec ullamcorper libero eu hendrerit malesuada. Proin dictum dolor augue, at laoreet neque egestas quis. Fusce accumsan congue vehicula. Vivamus interdum velit a ultricies laoreet. Mauris gravida maximus tellus, quis pharetra dui viverra eu. Aenean id pharetra mi, non placerat ligula. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Vestibulum accumsan nulla ac gravida tristique. Vivamus vitae augue dui. Cras finibus mi eu eleifend sollicitudin. Nullam sollicitudin finibus ex rhoncus cursus. Aliquam viverra turpis felis, eget vulputate ligula condimentum eu. Morbi in urna in est venenatis tempor sit amet non risus. Etiam ex dolor, volutpat quis lacinia ut, aliquam eu ex. Etiam quis luctus urna, vitae convallis est. Donec blandit risus in est malesuada commodo. Maecenas vestibulum lectus urna, nec dictum urna pulvinar sed. Sed magna lorem, pulvinar consectetur maximus in, fringilla et lorem. Etiam sit amet viverra elit. Vivamus non orci sed eros tincidunt condimentum sit amet eu lacus. Duis nec arcu sit amet urna fermentum tristique fringilla quis sapien. Fusce euismod sapien sit amet augue fermentum, sed elementum nunc placerat. Integer in tincidunt sem, vel porta libero. Morbi eget ullamcorper ex.";
+  const dest = document.getElementById("sectioncontainer");
+  const template = document.removeChild("section");
+  template.setAttribute("id","entreprise" + entrepriseID)
+  template.innerHTML = '<img src="image/'+icon+'.png" class="companyicon"><h3 class="sectiontitle">'+name+'</h3><div class="stars" id="stars'+entrepriseID+'"></div><div class="description"><h3 class="descriptiontitle">Description</h3><p>'+description+'</p></div>';
+  dest.appendChild(template);
+
+  setTimeout(function(){
+    AddFavori(3,entrepriseID); //changer le nombre selon la BDD
+  }, 10);
+  entrepriseID++;
+}
+
+function AddFavori(note, id){
+  const dest = document.getElementById("stars" + (id - 1));
+  const template = document.createElement("div");
+  if(note == 0){
+    template.innerHTML = '<img src="favori_3.png" class="star"><img src="Favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star">';
+  }
+  else if(note == 1){
+    template.innerHTML = '<img src="favori_3.png" class="star"><img src="Favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star">';
+  }
+  else if(note == 2){
+    template.innerHTML = '<img src="favori_3.png" class="star"><img src="Favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star">';
+  }
+  else if(note == 3){
+    template.innerHTML = '<img src="favori_3.png" class="star"><img src="Favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star">';
+  }
+  else if(note == 4){
+    template.innerHTML = '<img src="favori_3.png" class="star"><img src="Favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star">';
+  }
+  else if (note == 5){
+    template.innerHTML = '<img src="favori_3.png" class="star"><img src="Favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star"><img src="favori_3.png" class="star">';
+  } 
+  dest.appendChild(template);
+}
