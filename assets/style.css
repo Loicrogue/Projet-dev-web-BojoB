@@ -39,6 +39,7 @@ nav div{
 .settings-button{
     height: 10vw;
     width: 10vw;
+    
 }
 
 @keyframes rotate {
@@ -341,28 +342,43 @@ label
     margin-right: 10px;
 }
 
-.profil
-{
-    margin: 30px 20px;
-    border: #000000 2px solid;
-    border-radius: 20px;
-    justify-content: flex-start;
-    padding: 10px;
+.sous_part1_rechercher{
+    background-color: #05D115;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+#nomPrenom{
+    margin-top: -8px;
+}
+
+[for="description"]{
+    display: flex;
+    width: 95%;
+    justify-content: center;
+}
+
+.part3_rechercher{
+    background-color: #05D115;
+    margin: 10px 10px;
 }
 
 /*============Modifier un compte============*/
 
-.cadre{
+.cadre1, .cadre2{
     border: 2px solid #000000;
     border-radius: 20px;
     width: 100%;
+    margin-top: 20px;
     justify-content: center;
     background-color: #FFFFFF;
 }
 
-.part1{ /*zone champ formulaire*/
+.part1_modif, .part1_rechercher{ /*zone champ formulaire*/
     
-    margin: 20px 20px;    
+    margin: 20px 20px;
+    width: 95%;
 }
 
 #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
@@ -381,13 +397,18 @@ label
     margin-bottom: 1em;
 }
 
-.part2{
+.part2_modif, .part2_rechercher{
     margin: 20px 20px;
+    width: 100%;
+}
+
+.part2_rechercher{
+    width: 80%;
 }
 
 #description
 {
-    width: 96.5%;
+    width: 85%;
     margin-top: 8px;
     margin-bottom: 20px;
     padding: 10px 5px 150px 5px;
@@ -491,13 +512,14 @@ input:not([type="file"]){
     }
 
     /*============Modifier un compte============*/
-    .cadre
+    .cadre1, .cadre2
     {
-        margin: 0% 0% 5% 0%;
+        margin: 20px 0% 5% 0%;
     }
 
     #description
     {
+        width: 90%;
         padding: 10px 10px 150px 10px;
     }
 
@@ -529,11 +551,21 @@ input:not([type="file"]){
     #Ajouter /*Boutons*/
     {
         font-size: 1.3vw;
+        font-size: 1.3vw;
     }
 
-    .profil
+    .sous_part1_rechercher{
+        justify-content: flex-start;
+    }
+
+    #student
     {
-        margin: 30px 10%;
+        margin-right: 20px;
+    }
+
+    #crayon1
+    {
+        display: none;
     }
 
     /*============Modifier un compte============*/
@@ -543,26 +575,37 @@ input:not([type="file"]){
         margin: 0% 5% 5% 5%;
     }   
 
-    .cadre
+    .cadre1, .cadre2
     {
         display: flex;
         justify-content: flex-start;
         flex-direction: row;
     }
 
-    .part1
+    .cadre1
+    {
+        margin: 2% 8%;
+        width: 80%;
+    }
+
+    .part1_modif, .part1_rechercher
     {
         width: 30%;
     }
 
-    .part2
+    .part2_modif, .part2_rechercher
     {
         width: 70%;
+    }
+
+    [for="description"]{
+        width: 100%;
     }
 
     #description
     {
         margin-bottom: 125px;
+        width: 96.5%;
         padding: 10px 10px 200px 10px;
     }
 
