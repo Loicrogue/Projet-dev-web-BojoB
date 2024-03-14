@@ -360,8 +360,8 @@ label
 }
 
 .part3_rechercher{
-    background-color: #05D115;
     margin: 10px 10px;
+    display: none;
 }
 
 /*============Modifier un compte============*/
@@ -375,10 +375,22 @@ label
     background-color: #FFFFFF;
 }
 
-.part1_modif, .part1_rechercher{ /*zone champ formulaire*/
+.cadre1
+{
+    margin: 5% 8%;
+    width: 80%;
+}
+
+.part1_modif{ /*zone champ formulaire*/
     
     margin: 20px 20px;
     width: 95%;
+}
+
+.part1_rechercher
+{
+    width: 90%;
+    margin: 5% 5% 0% 5%;
 }
 
 #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
@@ -408,9 +420,8 @@ label
 
 #description
 {
-    width: 85%;
-    margin-top: 8px;
-    margin-bottom: 20px;
+    width: 95%;
+    margin: 5% 2.5% 0% 2.5%;
     padding: 10px 5px 150px 5px;
     justify-content: flex-start;
     -webkit-user-drag: none;
@@ -566,6 +577,11 @@ input:not([type="file"]){
     #crayon1
     {
         display: none;
+    }
+
+    .part3_rechercher
+    {
+        display: block;
     }
 
     /*============Modifier un compte============*/
