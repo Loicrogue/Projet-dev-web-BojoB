@@ -343,7 +343,6 @@ label
 }
 
 .sous_part1_rechercher{
-    background-color: #05D115;
     display: flex;
     width: 100%;
     justify-content: space-between;
@@ -351,6 +350,11 @@ label
 
 #nomPrenom{
     margin-top: -8px;
+}
+
+#profil
+{
+    border-radius: 25%;
 }
 
 [for="description_rechercher"]{
@@ -379,6 +383,8 @@ label
 {
     margin: 5% 8%;
     width: 80%;
+    background-color: rgb(224, 251, 255);
+    /*background-color: rgb(255, 229, 229); couleur 1 sur 2*/
 }
 
 .part1_modif{ /*zone champ formulaire*/
