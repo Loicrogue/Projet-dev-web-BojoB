@@ -353,9 +353,9 @@ label
     margin-top: -8px;
 }
 
-[for="description"]{
+[for="description_rechercher"]{
     display: flex;
-    width: 95%;
+    width: 100%;
     justify-content: center;
 }
 
@@ -409,20 +409,16 @@ label
     margin-bottom: 1em;
 }
 
-.part2_modif, .part2_rechercher{
-    margin: 20px 20px;
-    width: 100%;
+.part2_rechercher, .part2_modif{
+    width: 90%;
+    margin: 0% 5% 5% 5%;
 }
 
-.part2_rechercher{
-    width: 80%;
-}
-
-#description
+#description_rechercher
 {
     width: 95%;
-    margin: 5% 2.5% 0% 2.5%;
-    padding: 10px 5px 150px 5px;
+    margin-top: 5%;
+    padding: 10px 5px;
     justify-content: flex-start;
     -webkit-user-drag: none;
     resize: none;
@@ -431,13 +427,28 @@ label
     outline: 2px solid #000000;
 }
 
+#description_modif
+{
+    width: 95%;
+    margin: 5%;
+    padding: 10px 5px;
+    justify-content: flex-start;
+    -webkit-user-drag: none;
+    resize: none;
+    border: none;
+    border-radius: 20px;
+    outline: 2px solid #000000;
+}
+
+
+
 #nom:focus-within, 
 #prenom:focus-within, 
 #age:focus-within, 
 #email:focus-within, 
 #mdp:focus-within, 
 #typeCompte:focus-within, 
-#description:focus-within{
+#description_rechercher:focus-within, #description_modif:focus-within{
     outline: 3px solid #6296ff;
 }
 
@@ -528,10 +539,10 @@ input:not([type="file"]){
         margin: 20px 0% 5% 0%;
     }
 
-    #description
+    #description_rechercher, #description_modif
     {
         width: 90%;
-        padding: 10px 10px 150px 10px;
+        padding: 10px;
     }
 
     #confirmer, #annuler, #supprimer
@@ -618,11 +629,11 @@ input:not([type="file"]){
         width: 100%;
     }
 
-    #description
+    #description_rechercher, #description_modif
     {
-        margin-bottom: 125px;
+
         width: 96.5%;
-        padding: 10px 10px 200px 10px;
+        padding: 10px;
     }
 
     #confirmer, #annuler, #supprimer
