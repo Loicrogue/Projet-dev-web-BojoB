@@ -1,0 +1,114 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Century Gothic";
+    font-size: 20px;
+    background: #D1E6FF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main{
+    background: #ffffff;
+    height: 24em;
+    width: 24em;
+    border-radius: 1.2em;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    box-shadow: 0em 0em 0.5em rgba(98, 150, 255, 0.8);
+}
+
+h2{
+    font-size: 22px;
+    font-weight: bold;
+    white-space: pre-line;
+    margin-bottom: 10%;
+}
+
+input{
+    background: rgba(235, 115, 113, 0.1);
+    outline: #EB7371 0.1em solid;
+    border:none;
+    border-radius: 1em;
+    width: 60%;
+    height: 9%;
+    margin-top: 5%;
+    text-indent: 0.8em;
+}
+
+input:focus{
+    outline: #EB7371 0.2em solid;
+}
+
+a{
+    text-decoration: none;
+    color: #6296ff;
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-top: 2%;
+}
+
+a:hover{
+    color: #1a4caf;
+}
+
+button{
+    background: #EB7371;
+    border: none;
+    border-radius: 0.7em;
+    width: 86%;
+    height: 10%;
+    font-size: 22px;
+    font-family: "Century Gothic";
+    font-weight: bolder;
+    outline: #EB7371 solid 0.2em;
+    margin-top: 7%;
+}
+
+button:hover{
+    border: none;
+    border-radius: 0.7em;
+    outline: #bd4e4c solid 0.2em;
+}
+
+@media only screen and (max-width: 600px)
+{
+    body{
+        width: 100%;
+        font-size: 18px;
+    }
+
+    main{
+        height: fit-content;
+        width: 85%;
+        padding:0 2% 4%;
+    }
+
+    input{
+        height: 2.5em;
+        margin-bottom: 5%;
+        margin-top: 0%;
+
+        background: rgba(235, 115, 113, 0.1);
+        outline: #EB7371 0.1em solid;
+        border:none;
+        border-radius: 1em;
+        width: 60%;
+        text-indent: 0.8em;
+    }
+
+    a{
+        font-size: 12px;
+    }
+
+    button{
+        border-radius: 0.5em;
+    }
+}
