@@ -11,7 +11,7 @@ html, body {
     justify-content: center;
 }
 
-main{
+form{
     background: #ffffff;
     height: 24em;
     width: 24em;
@@ -33,17 +33,12 @@ h2{
 
 input{
     background: rgba(235, 115, 113, 0.1);
-    outline: #EB7371 0.1em solid;
     border:none;
     border-radius: 1em;
     width: 60%;
     height: 9%;
     margin-top: 5%;
     text-indent: 0.8em;
-}
-
-input:focus{
-    outline: #EB7371 0.2em solid;
 }
 
 a{
@@ -68,14 +63,13 @@ button{
     font-size: 22px;
     font-family: "Century Gothic";
     font-weight: bolder;
-    outline: #EB7371 solid 0.2em;
     margin-top: 7%;
 }
 
 button:hover{
     border: none;
     border-radius: 0.7em;
-    outline: #bd4e4c solid 0.2em;
+    background: #d2615f;
 }
 
 @media only screen and (max-width: 600px)
@@ -85,7 +79,7 @@ button:hover{
         font-size: 18px;
     }
 
-    main{
+    form{
         height: fit-content;
         width: 85%;
         padding:0 2% 4%;
@@ -97,7 +91,6 @@ button:hover{
         margin-top: 0%;
 
         background: rgba(235, 115, 113, 0.1);
-        outline: #EB7371 0.1em solid;
         border:none;
         border-radius: 1em;
         width: 60%;
