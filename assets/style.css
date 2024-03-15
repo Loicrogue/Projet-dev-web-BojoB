@@ -35,6 +35,11 @@ body {
     }
 }
 
+h4 {
+    width: 50%;
+    margin-left: 39.5%;      
+}
+
 .pc{
     display: none;
 }

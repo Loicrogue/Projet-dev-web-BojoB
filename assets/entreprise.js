@@ -24,6 +24,7 @@ function AddStars(note, id) {
 }
 
 topEntreprise();
+topOffres();
 
 function topEntreprise() {
   try {
@@ -52,6 +53,46 @@ function topEntreprise() {
         nom1.innerHTML = data[0]["nom_entreprise"];
         nom2.innerHTML = data[1]["nom_entreprise"];
         nom3.innerHTML = data[2]["nom_entreprise"];
+
+      } else {
+        console.log(`Error: ${req.status}`);
+      }
+    };
+  } catch (error) {
+    console.log("test erreur");
+  }
+}
+
+
+function topOffres() {
+  try {
+    const req = new XMLHttpRequest();
+    req.open("GET", "https://bojob.ani-bankai.fun/API_projet/API/offres/stat");
+    req.send();
+    req.responseType = "json";
+
+    req.onload = () => {
+      if (req.readyState == 4 && req.status == 200) {
+
+        let data = req.response;
+        console.log(data);
+
+        
+        let nom1 = document.getElementById("entreprise1");
+        let nom2 = document.getElementById("entreprise2");
+        let nom3 = document.getElementById("entreprise3");
+
+        let offre1 = document.getElementById("nom-offre1");
+        let offre2 = document.getElementById("nom-offre2");
+        let offre3 = document.getElementById("nom-offre3");
+
+        offre1.innerHTML = data[0]["nom_stage"];
+        offre2.innerHTML = data[1]["nom_stage"];
+        offre3.innerHTML = data[2]["nom_stage"];
+
+        nom1.innerHTML = data[0]["nom_entreprise"];
+        nom1.innerHTML = data[1]["nom_entreprise"];
+        nom1.innerHTML = data[2]["nom_entreprise"];
 
       } else {
         console.log(`Error: ${req.status}`);
