@@ -10,5 +10,5 @@ document.getElementById("Ajouter").addEventListener("click", function() {
 });
 
 document.getElementById("annuler").addEventListener("click", function() {
-    window.location.href = "rechercher_etudiant.html";
+  window.location.href = "rechercher_etudiant.html";
 });

@@ -345,16 +345,48 @@ label
 .sous_part1_rechercher{
     display: flex;
     width: 100%;
-    justify-content: space-between;
+    height:fit-content;
+    justify-content: center;
+    align-items: center;
 }
 
-#nomPrenom{
-    margin-top: -8px;
+#nomPrenom
+{
+    font-size: 150%;
+    margin: 0% 0% 0% 5%;
+}
+
+#crayon1
+{
+    margin-left: 35%;
+}
+
+.image_profil
+{
+    width: 50%;
 }
 
 #profil
 {
     border-radius: 25%;
+}
+
+.sous_sous_part1_rechercher
+{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.part_mail
+{
+    display: flex;
+}
+
+#mail
+{
+    margin: 5% 5% 5% 0%;
 }
 
 [for="description_rechercher"]{
@@ -381,8 +413,8 @@ label
 
 .cadre1
 {
-    margin: 5% 8%;
-    width: 80%;
+    margin: 5% 5%;
+    width: 90%;
     background-color: rgb(224, 251, 255);
     /*background-color: rgb(255, 229, 229); couleur 1 sur 2*/
 }
