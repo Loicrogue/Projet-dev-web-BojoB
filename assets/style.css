@@ -688,6 +688,7 @@ input:not([type="file"]){
 @media only screen and (min-width:769px){
     main h2{  /*Titre Page*/
         font-size: 4vw;
+        margin: 2% 0%;
     }
 
     /*============Rechercher un compte============*/

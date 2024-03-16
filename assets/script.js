@@ -4,7 +4,7 @@ function toggleMenu() {
 }
 
 /*Changer de page*/
-function Ajouter() {
+function Modifier() {
   window.location.href = "creer_modif_suppr_etudiant.html";
 };
 
