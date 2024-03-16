@@ -135,7 +135,7 @@ background-color: #CDE4FF;
 main h2{  /*Titre Page*/
     text-align: center;
     font-size: 11vw;
-    margin: 2% 0%;
+    margin: 4% 0%;
 }
 
 #form_recherche /*Type de formulaire*/
@@ -473,6 +473,8 @@ label
 .part2_modif
 {
     width: 90%;
+    display: flex;
+    flex-direction: column;
 }
 
 #description_rechercher
@@ -570,7 +572,7 @@ label
 
 .appliquer
 {
-    margin: 0% 5% 3% 5%;
+    margin: 5% 5% 3% 5%;
     width: 100%;
     display: flex;
     justify-content: center;
