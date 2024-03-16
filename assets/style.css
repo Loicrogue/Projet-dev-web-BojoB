@@ -353,6 +353,7 @@ label
 #nomPrenom
 {
     font-size: 150%;
+    font-weight: bold;
     margin: 0% 0% 0% 5%;
 }
 
@@ -365,12 +366,26 @@ label
 {
     border-radius: 25%;
     margin-top: 30%;
-    width: 30vw;
-    height: 30vw;
+    width: 22vw;
+    height: 22vw;
+}
+
+#mail_rechercher, #age_rechercher, #type_rechercher
+{
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    width: 170px;
+}
+
+#age_rechercher, #type_rechercher
+{
+    margin-left: 8%;
 }
 
 .sous_sous_part1_rechercher
 {
+    margin-left: 0.5vw;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -399,25 +414,27 @@ label
 }
 
 /*============Modifier un compte============*/
-
-.cadre1, .cadre2{
-    border: 2px solid #000000;
-    border-radius: 20px;
-    width: 100%;
-    margin-top: 20px;
-    justify-content: center;
-    background-color: #FFFFFF;
-}
-
 .cadre1
 {
+    border: 2px solid #000000;
+    border-radius: 20px;
     margin: 5% auto;
+    justify-content: center;
     width: 96%;
     background-color: rgb(224, 251, 255);
 }
 
 .cadre1:nth-child(2n+1){
     background-color: rgb(255, 229, 229);
+}
+
+.cadre2{
+    border: 2px solid #000000;
+    border-radius: 20px;
+    width: 100%;
+    margin: 0% auto;
+    justify-content: center;
+    background-color: #FFFFFF;
 }
 
 .part1_modif{ /*zone champ formulaire*/
@@ -434,7 +451,7 @@ label
 
 #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
 {
-    width: 100%;
+    width: 88%;
     height: 30px;
     margin-bottom: 1em;
     margin-top: 8px;
@@ -444,13 +461,18 @@ label
 
 #photo
 {
-    width: 100%;
+    width: 90%;
     margin-bottom: 1em;
 }
 
-.part2_rechercher, .part2_modif{
+.part2_rechercher{
     width: 90%;
     margin: 0% 5% 5% 5%;
+}
+
+.part2_modif
+{
+    width: 90%;
 }
 
 #description_rechercher
@@ -466,10 +488,15 @@ label
     outline: 2px solid #000000;
 }
 
+[for="description_modif"]
+{
+    margin-left: 5%;
+}
+
 #description_modif
 {
     width: 95%;
-    margin: 5%;
+    margin: 2% 0% 2% 5%;
     padding: 10px 5px;
     justify-content: flex-start;
     -webkit-user-drag: none;
@@ -478,8 +505,6 @@ label
     border-radius: 20px;
     outline: 2px solid #000000;
 }
-
-
 
 #nom:focus-within, 
 #prenom:focus-within, 
@@ -545,7 +570,8 @@ label
 
 .appliquer
 {
-    margin-bottom: 20px;
+    margin: 0% 5% 3% 5%;
+    width: 100%;
     display: flex;
     justify-content: center;
 }
@@ -580,6 +606,7 @@ input:not([type="file"]){
     .sous_part1_rechercher
     {
         justify-content: space-between;
+        margin-top: -5%;
     }
 
     .sous_part1_rechercher:not(:first-child)
@@ -594,9 +621,24 @@ input:not([type="file"]){
         height: 20vw;
     }
 
+    #mail
+    {
+        margin: 5% 4% 0% 0%;
+    }
+
+    #mail_rechercher, #age_rechercher, #type_rechercher
+    {
+        width: 230px;
+    }
+
     .part2_rechercher
     {
         margin: 0% 5% 3% 5%;
+    }
+
+    [for="description_rechercher"]{
+        
+        font-size: 125%;
     }
 
     #description_rechercher
@@ -611,9 +653,25 @@ input:not([type="file"]){
         margin: 20px 0% 5% 0%;
     }
 
+    .part1_modif
+    {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
+    {
+        width: 95%;
+    }
+
+    #photo
+    {
+        width: 100%;
+    }
+
     #description_modif
     {
-        width: 90%;
+        width: 96%;
         padding: 10px;
     }
 
@@ -645,16 +703,22 @@ input:not([type="file"]){
     #Ajouter /*Boutons*/
     {
         font-size: 1.3vw;
-        font-size: 1.3vw;
+    }
+
+    #nomPrenom
+    {
+        width: 100%;
     }
 
     .sous_part1_rechercher{
         justify-content: flex-start;
-        margin-top: -10%;
+        margin-top: -15%;
+        margin-left: -5%;
+        width: 130%;
     }
 
     .sous_part1_rechercher:not(:first-child){
-        margin-top: 0%;
+        margin-top: 5%;
     }
 
     #student
@@ -680,6 +744,28 @@ input:not([type="file"]){
         height: 100px;
     }
 
+    #mail
+    {
+        margin: 5% 4% 0% 0%;
+    }
+
+    #mail_rechercher, #age_rechercher, #type_rechercher
+    {
+        width: 20vw;
+        font-size: 1.4vw;
+    }
+
+    .part2_rechercher
+    {
+        width: 70%;
+    }
+
+    [for="description_rechercher"]{
+        margin-top: 2%;
+        font-size: 125%;
+        width: 100%;
+    }
+
     .part3_rechercher
     {
         display: block;
@@ -701,29 +787,58 @@ input:not([type="file"]){
 
     .cadre1
     {
-        margin: 2% 8%;
-        width: 80%;
+        margin: 2% 5%;
+        width: 90%;
     }
 
-    .part1_modif, .part1_rechercher
+    .part1_modif
     {
         width: 30%;
     }
 
-    .part2_modif, .part2_rechercher
+    .part1_rechercher
     {
-        width: 70%;
+        width: 30%;
+        margin: 5% 5% 0% 5%;
     }
 
-    [for="description"]{
+    #photo
+    {
         width: 100%;
     }
 
-    #description_rechercher, #description_modif
+    .part2_modif
     {
+        width: 70%;
+        margin-top: 1%;
+    }
 
+    [for="description_modif"]{
+        font-size: 115%;
+    }
+
+    #description_rechercher
+    {
         width: 96.5%;
         padding: 10px;
+    }
+
+    [for="description_modif"]
+    {
+        margin-left: 0%;
+    }
+
+    #description_modif
+    {
+        width: 92%;
+        padding: 10px;
+        margin-bottom: 7%;
+        margin-left: 0%;
+    }
+
+    .appliquer
+    {
+        width: 90%;
     }
 
     #confirmer, #annuler, #supprimer
