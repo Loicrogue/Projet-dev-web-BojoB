@@ -350,6 +350,10 @@ label
     align-items: center;
 }
 
+.sous_part1_rechercher:first-child{
+    align-items: flex-start;
+}
+
 #nomPrenom
 {
     font-size: 150%;
@@ -409,7 +413,7 @@ label
 }
 
 .part3_rechercher{
-    margin: 10px 10px;
+    margin: 1.4% 1.4% 0% 0%;
     display: none;
 }
 
@@ -611,6 +615,10 @@ input:not([type="file"]){
         margin-top: -5%;
     }
 
+    .sous_part1_rechercher:first-child{
+        margin-top: -3%;
+    }
+
     .sous_part1_rechercher:not(:first-child)
     {
         margin-top: 2%;
@@ -720,6 +728,10 @@ input:not([type="file"]){
         width: 130%;
     }
 
+    .sous_part1_rechercher:first-child{
+        align-items: center;
+    }
+
     .sous_part1_rechercher:not(:first-child){
         margin-top: 5%;
     }
@@ -761,11 +773,12 @@ input:not([type="file"]){
     .part2_rechercher
     {
         width: 70%;
+        margin: 0% 3% 3% 3%;
     }
 
     [for="description_rechercher"]{
         margin-top: 2%;
-        font-size: 125%;
+        font-size: 140%;
         width: 100%;
     }
 
@@ -805,6 +818,11 @@ input:not([type="file"]){
         margin: 5% 5% 0% 5%;
     }
 
+    #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
+    {
+        width: 95%;
+    }
+
     #photo
     {
         width: 100%;
@@ -824,6 +842,7 @@ input:not([type="file"]){
     {
         width: 96.5%;
         padding: 10px;
+        margin-top: 4%;
     }
 
     [for="description_modif"]

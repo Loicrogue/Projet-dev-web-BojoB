@@ -11,3 +11,7 @@ function Modifier() {
 function Annuler() {
   window.location.href = "rechercher_etudiant.html";
 };
+
+function Ajouter() {
+  
+};
