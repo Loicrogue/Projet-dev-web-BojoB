@@ -428,7 +428,7 @@ label
     background-color: rgb(224, 251, 255);
 }
 
-.cadre1:nth-child(2n+1){
+.cadre1:nth-child(2n){
     background-color: rgb(255, 229, 229);
 }
 
