@@ -1,7 +1,7 @@
 <?php
     require ('./smartyHeader.php');
 
-    $title = 'Le titre en haut de la page';
+    $title = 'Postuler';
     $CSS_file = 'style_postuler';
     $script_JS = 'script';
     $content = '<div class="cont">
