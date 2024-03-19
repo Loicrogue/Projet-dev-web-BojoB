@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-19 10:47:48
+/* Smarty version 4.5.1, created on 2024-03-19 14:42:53
   from 'C:\www\a\Projet_web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_65f95f44126e10_25774268',
+  'unifunc' => 'content_65f9965d45b5b0_19049506',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -16,9 +16,9 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
       2 => 'file',
     ),
   ),
-  'cache_lifetime' => 120,
+  'cache_lifetime' => 1,
 ),true)) {
-function content_65f95f44126e10_25774268 (Smarty_Internal_Template $_smarty_tpl) {
+function content_65f9965d45b5b0_19049506 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -26,9 +26,9 @@ function content_65f95f44126e10_25774268 (Smarty_Internal_Template $_smarty_tpl)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="assets/style_compte.css">
-    <title>Bojob - Le titre en haut de la page</title>
-    <script src="assets/script_compte.js" defer></script>
+    <link rel="stylesheet" href="assets/style_rechercher_modifier.css">
+    <title>Bojob - Rechercher un compte</title>
+    <script src="assets/script_rechercher_modifier.js" defer></script>
 
 </head>
 
@@ -62,11 +62,9 @@ function content_65f95f44126e10_25774268 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Le titre en haut de la page</h1>
+    <h1>Rechercher un compte</h1>
        <div class="sectioncontainer"> <!-- Début -->
     <main>
-        <h2>Rechercher un compte</h2>
-
         <form id="form_recherche">
             <div class="search-container">
                 <img src="images/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
