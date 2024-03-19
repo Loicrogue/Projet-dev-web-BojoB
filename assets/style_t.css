@@ -951,4 +951,8 @@ main {
         border-radius:8px;
     }
 
+    #showmorebtn {
+        margin-bottom:4vw;
+    }
+
 }
