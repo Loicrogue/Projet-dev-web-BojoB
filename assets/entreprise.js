@@ -29,7 +29,7 @@ topOffres();
 function topEntreprise() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "https://bojob.ani-bankai.fun/API_projet/API/entreprises/stat");
+    req.open("GET", "http://localhost/Projet/api/entreprises/stat");
     req.send();
     req.responseType = "json";
 
@@ -67,7 +67,7 @@ function topEntreprise() {
 function topOffres() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "https://bojob.ani-bankai.fun/API_projet/API/offres/stat");
+    req.open("GET", "http://localhost/Projet/api/offres/stat");
     req.send();
     req.responseType = "json";
 
