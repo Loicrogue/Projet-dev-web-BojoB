@@ -24,7 +24,42 @@
         </div>
         
         <div class="sectioncontainer" id="sectioncontainer">
+
+            <div class="cadre1" id="0">
+                <div class="part1_rechercher">
+                    <div class="sous_part1_rechercher">
+                        <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
+                        <p id="nomPrenom">Prénom Nom</p>
+                        <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
+                    </div>
+                    <div class="sous_part1_rechercher">
+                        <div>
+                            <img src="images/profil.png" alt="Profil" id="profil">
+                        </div>
             
+                        <div class="sous_sous_part1_rechercher">
+                            <div class="part_mail">
+                                <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
+                                <p><input type="text" id="mail_rechercher" placeholder="ex : prenom.nom@exemple.fr"></p>
+                            </div>
+                            <div>
+                                <p><input type="text" id="age_rechercher" placeholder="age : 18 ans"></p>
+                            </div>
+                            <div>
+                                <p><input type="text" id="type_rechercher" placeholder="ex : Pilote"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="part2_rechercher">
+                    <label for="description_rechercher">Description</label>
+                    <textarea id="description_rechercher" placeholder="Exemple de texte..." rows="10"></textarea>
+                </div>
+                <div class="part3_rechercher">
+                    <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
+                </div>
+            </div>
+
         </div>
 
     </main>

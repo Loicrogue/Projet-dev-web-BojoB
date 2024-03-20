@@ -6,7 +6,7 @@
     $script_JS = 'script_rechercher_modifier';
     $content = '<div class="sectioncontainer">                <!-- Début -->
     <main>
-        <form id="form_modif">
+        <form action="rechercher_etudiant.php" method="POST" id="form_modif">
             <div class="cadre2">
                 <div class="part1_modif">
                     <div>

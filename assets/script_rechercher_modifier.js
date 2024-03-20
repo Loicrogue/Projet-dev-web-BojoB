@@ -12,7 +12,7 @@ function Annuler() {
   window.location.href = "rechercher_etudiant.php";
 };
 
-let CompteID = 0;
+let CompteID = 1;
 function Ajouter() {
   const dest = document.getElementById("sectioncontainer");
   const template = document.createElement("section");
@@ -35,7 +35,7 @@ function templateCompte(CompteID) {
           <div class="sous_part1_rechercher">
               <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
               <p id="nomPrenom">Prénom Nom</p>
-              <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" href="creer_modif_suppr_etudiant.php">
+              <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
           </div>
           <div class="sous_part1_rechercher">
               <div>
