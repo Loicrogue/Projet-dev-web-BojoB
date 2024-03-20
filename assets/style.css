@@ -96,10 +96,12 @@ body {
     outline: 2px solid #000000;
     border-radius: 20px;
     max-width: 800px;
-    width: 75vw;
+    width: 80vw;
     align-items: center;
     display: flex;
     margin-top: 20vw;
+    margin-right: 10vw;
+    margin-left: 10vw;
 }
 
 #searchInput {
@@ -142,12 +144,13 @@ section {
     background-color: white;
     width: 80%;
     height: 188vw;
-    border: 1px solid black;
+    border: 0.2vw solid black;
     border-radius: 8px;
     flex-grow: 1;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 3%;
+    box-shadow: 0em 0em 0.5em rgba(95, 150, 250, 0.8);
 }
 
 footer {
@@ -175,6 +178,19 @@ a {
     min-width: 10px;
     margin-left: auto;
     margin-right: auto;
+    box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
+}
+
+.addbtn:hover {
+    background-color: rgb(244, 244, 244);
+    border-radius: 20px;
+    font-size: 15px;
+    width: 30%;
+    min-width: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
+    transition: background-color 0.1s;
 }
 
 .borderedicon {
@@ -182,7 +198,7 @@ a {
     width: 10vw;
     height: 10vw;
     margin-left: 2vw;
-    border: 1px solid;
+    border: 0.2vw solid;
     border-radius: 10px;
 }
 
@@ -205,7 +221,7 @@ a {
     background-color: white;
     width: 88%;
     height: 40%;
-    border: 1px solid black;
+    border: 0.2vw solid black;
     border-radius: 8px;
     flex-grow: 1;
     margin-left: auto;
@@ -316,32 +332,105 @@ a {
 
 .cadre {
     background-color: white;
-    border: 1px solid black;
-    width:90%;
+    border: 0.2vw solid black;
+    width: 90%;
     border-radius: 8px;
-    padding:2vw;
-    display:flex;
+    padding: 2vw;
+    display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+}
+
+.part1 {
+    width: 75vw;    
 }
 
 .editinput {
-    border: 1px solid black;
+    border: 0.2vw solid black;
     border-radius: 4vw;
-    width:60%;
+    width: 55vw;
     margin-bottom: 2vw;
-    padding-left:2vw;
-    padding-right:2vw;
+    padding-left: 2vw;
+    padding-right: 2vw;
+}
+
+.center {
+    display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
 }
 
 .wrap {
-    display:inline-block;
+    display: inline-block;
+    width: 60vw;
+    height: 6vw;
+    margin: 2vw;
+    margin-bottom: 5vw;
+}
+
+.align-left {
+    width: 15vw;
 }
 
 main {
-    margin-top:25vw;
-    margin-bottom:5vw;
+    margin-top: 25vw;
+    margin-bottom: 5vw;
 }
 
+#showmorebtn {
+    margin-bottom: 4vw;
+}
+
+.combobox {
+    border: 0.2vw solid black;
+    border-radius: 4vw;
+}
+
+#filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    ;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.filter {
+    flex-wrap: wrap;
+    margin-top: 5vw;
+    margin-right: 2vw;
+    margin-left: 2vw;
+}
+
+.filter label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#confirmer,
+#annuler,
+#supprimer {
+    width: 80%;
+    height: 35px;
+    border-radius: 20px;
+    margin: 0px 2%;
+    font-size: 4vw;
+    font-weight: bold;
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+}
+
+.appliquer {
+    margin: 5% 5% 3% 5%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
 
 
 @media screen and (min-width:426px) {
@@ -349,7 +438,7 @@ main {
 
     html,
     body {
-        background: linear-gradient(0deg, #e4ffcf 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
+        background-color: (0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
         margin: 0;
         font-family: "Century Gothic";
         height: 100%;
@@ -471,7 +560,7 @@ main {
         background-color: white;
         width: 80%;
         height: 188vw;
-        border: 1px solid black;
+        border: 0.2vw solid black;
         border-radius: 8px;
         flex-grow: 1;
         margin-left: auto;
@@ -511,7 +600,7 @@ main {
         width: 10vw;
         height: 10vw;
         margin-left: 2vw;
-        border: 1px solid;
+        border: 0.2vw solid;
         border-radius: 10px;
     }
 
@@ -534,7 +623,7 @@ main {
         background-color: white;
         width: 88%;
         height: 40%;
-        border: 1px solid black;
+        border: 0.2vw solid black;
         border-radius: 8px;
         flex-grow: 1;
         margin-left: auto;
@@ -617,7 +706,7 @@ main {
 
     html,
     body {
-        background: linear-gradient(0deg, #ffcfff 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
+        background: linear-gradient(0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
         margin: 0;
         font-family: "Century Gothic";
         height: 100%;
@@ -696,7 +785,8 @@ main {
         outline: 2px solid #000000;
         border-radius: 20px;
         max-width: 800px;
-        width: 40vw;
+        width: 50vw;
+        height: 2vw;
         align-items: center;
         display: flex;
         margin-top: 0vw;
@@ -742,12 +832,14 @@ main {
         background-color: white;
         width: 80%;
         height: 40vw;
-        border: 1px solid black;
+        border: 0.2vw solid black;
         border-radius: 8px;
         flex-grow: 1;
         margin-left: auto;
         margin-right: auto;
         margin-bottom: 3%;
+        box-shadow: 0em 0em 0.5em rgba(95, 150, 250, 0.8);
+
     }
 
     footer {
@@ -782,15 +874,17 @@ main {
         width: 5vw;
         height: 5vw;
         margin-left: 1vw;
-        border: 1px solid;
+        border: 0.2vw solid;
         border-radius: 10px;
     }
 
     .icon {
-        margin-top: 0vw;
+        position: absolute;
+        margin-top: -4vw;
         width: 2.5vw;
         height: 2.5vw;
-        margin-left: 74vw;
+        /* margin-right: -124vw; */
+        margin-left: 36vw;
         cursor: pointer;
     }
 
@@ -806,15 +900,15 @@ main {
         background-color: white;
         width: 60%;
         height: 55%;
-        border: 1px solid black;
+        border: 0.2vw solid black;
         border-radius: 8px;
         flex-grow: 1;
         margin-left: auto;
         margin-right: 3vw;
         margin-bottom: 3%;
-        margin-top: -35vw;
+        margin-top: -32.25vw;
         text-align: left;
-        font-size: 14px;
+        font-size: 1.2vw;
         padding-left: 5px;
         overflow: scroll;
     }
@@ -846,7 +940,7 @@ main {
     .imgTxt {
         justify-content: center;
         align-items: flex-start;
-        margin-right: 55vw;
+        margin-left: 0vw;
         display: flex;
         flex-wrap: wrap;
         width: 28vw;
@@ -865,17 +959,18 @@ main {
         grid-template-columns: 1fr 1fr;
         grid-gap: 0.5vw;
         margin: auto;
-        width: 25vw;
-        height: 10vw;
-        margin-right: 15vw;
+        width: 20vw;
+        /* height: 10vw; */
+        margin-left: 40vw;
+        margin-right: 0;
         margin-top: -2vw;
     }
 
     .stat {
         background: #F3F9FF;
         padding: 0.5vw;
-        height: 5vw;
-        width: 12vw;
+        height: 4vw;
+        width: 8vw;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -886,18 +981,19 @@ main {
 
     .stat h3 {
         padding-top: 0vw;
-        font-size: 1.5vw;
+        font-size: 1vw;
         margin: auto;
         white-space: pre-wrap;
     }
 
     .stat p {
         margin: 0px;
-        font-size: 1.5vw;
+        font-size: 1vw;
     }
 
     .borderedimg {
         height: 15vw;
+        width: 23vw;
         border: 2px solid black;
         border-radius: 20px;
         margin-left: 3vw;
@@ -905,54 +1001,167 @@ main {
 
     .cadre {
         background-color: white;
-        border: 1px solid black;
-        width:90%;
+        border: 0.2vw solid black;
+        width: 70vw;
         border-radius: 8px;
-        padding:2vw;
-        display:flex;
+        padding: 2vw;
+        display: flex;
         flex-wrap: wrap;
     }
-    
+
     .editinput {
-        border: 1px solid black;
+        border: 0.2vw solid black;
         border-radius: 4vw;
-        width:20vw;
+        width: 15vw;
         margin-bottom: 2vw;
-        padding-left:2vw;
-        padding-right:2vw;
+        padding: 1vw;
+        font-size: 1em;
     }
-    
+
+    .fileinput {
+        border: 0.2vw solid black;
+        border-radius: 4vw;
+        width: 15vw;
+        margin-bottom: 2vw;
+        background-color: rgb(241, 241, 241);
+    }
+
     .wrap {
-        display:inline-block;
-        width:30vw;
+        display: inline-block;
+        width: 20vw;
+        height: 6vw;
+        margin: 0vw;
     }
-    
+
     main {
-        margin-top:0vw;
-        margin-bottom:5vw;
+        margin-top: 0vw;
+        margin-bottom: 5vw;
+    }
+
+    label {
+        font-weight: bold;
     }
 
     .align-left {
-        width:35vw;
-        width:fit-content;
+        width: 15vw;
     }
 
-    .part1{
-        width:30vw;
+    input::file-selector-button {
+        background-color: rgb(241, 241, 241);
+        border: none;
+    }
+
+    .part1 {
+        width: 90vw;
+        height: 20vw;
+        margin: 2vw;
+        display: flex;
+    }
+
+    .center {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
     .part2 {
         justify-content: center;
-        width:60vw;
+        width: 89vw;
+        display: flex;
+        flex-wrap: wrap;
     }
 
     #description2 {
-        border: 1px solid black;
-        border-radius:8px;
+        border: 0.2vw solid black;
+        border-radius: 1vw;
+        padding: 0.5vw;
+        width: 65vw;
+        height: 10vw;
+    }
+
+    .descriptioncontainer {
+        width: 70vw;
+        margin-top: 2vw;
     }
 
     #showmorebtn {
-        margin-bottom:4vw;
+        margin-bottom: 4vw;
+    }
+
+    .combobox {
+        border: 2px solid black;
+        border-radius: 4vw;
+        font-size: 1.3vw;
+        text-align: center;
+    }
+
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 1.5vw;
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .filter {
+        flex-wrap: wrap;
+        margin-top: 1.5vw;
+        margin-right: 2vw;
+        margin-left: 2vw;
+    }
+
+    .filter label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #confirmer,
+    #annuler,
+    #supprimer {
+        margin: 0px 5%;
+        font-size: 1.2vw;
+    }
+
+    #confirmer {
+        background-color: #E1FFD3;
+        color: #05D115;
+        outline: 2px solid #05D115;
+    }
+
+    #annuler {
+        background-color: #EBEBEB;
+        color: #222222;
+        outline: 2px solid #222222;
+    }
+
+    #supprimer {
+        background-color: #F6CCCC;
+        color: #DF4B4B;
+        outline: 2px solid #DF4B4B;
+    }
+
+    #confirmer:hover {
+        background-color: #05D115;
+        color: #E1FFD3;
+    }
+
+    #annuler:hover {
+        background-color: #222222;
+        color: #EBEBEB;
+    }
+
+    #supprimer:hover {
+        background-color: #DF4B4B;
+        color: #F6CCCC;
+    }
+
+    .appliquer {
+        width: 90%;
     }
 
 }

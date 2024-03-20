@@ -45,50 +45,58 @@
       <form id="form_modif">
         <div class="cadre">
           <div class="part1">
-            <div class="align-left">
-              <label for="name">Nom</label>
-              <input type="text" id="name" class="editinput">
+            <div class="center">
+              <div class="wrap">
+                <label for="name">Nom</label>
+                <input type="text" id="name" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="address">Adresse</label>
+                <input type="text" id="address" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="website">Site web</label>
+                <input type="text" id="website" class="editinput">
+              </div>
             </div>
-            <div class="align-left">
-              <label for="email">Email</label>
-              <input type="email" id="email" class="editinput">
+            <div class="center">
+              <div class="align-left">
+                <label for="logo">Logo</label>
+                <input type="file" id="logo" class="fileinput">
+              </div>
+              <div class="align-left">
+                <label for="banner">Bannière</label>
+                <input type="file" id="banner" class="fileinput">
+              </div>
             </div>
-            <div class="align-left">
-              <label for="address">Adresse</label>
-              <input type="text" id="address" class="editinput">
-            </div>
-            <div class="align-left">
-              <label for="website">Site web</label>
-              <input type="text" id="website" class="editinput">
-            </div>
-            <div class="align-left">
-              <label for="logo">Logo</label>
-              <input type="file" id="logo">
-            </div>
-            <div class="align-left">
-              <label for="banner">Bannière</label>
-              <input type="file" id="banner">
-            </div>
-            <div class="wrap">
-              <label for="collab">Collaborateurs</label>
-              <input type="text" id="collab" class="editinput">
-            </div>
-            <div class="wrap">
-              <label for="creationdate">Année de création</label>
-              <input type="text" id="creationdate" class="editinput">
-            </div>
-            <div class="wrap">
-              <label for="avgage">Age moyen</label>
-              <input type="text" id="avgage" class="editinput">
-            </div>
-            <div class="wrap">
-              <label for="revenue">Chiffre d'affaires</label>
-              <input type="text" id="revenue" class="editinput">
+            <div class="center">
+              <div class="wrap">
+                <label for="collab">Collaborateurs</label>
+                <input type="text" id="collab" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="creationdate">Année de création</label>
+                <input type="text" id="creationdate" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="avgage">Age moyen</label>
+                <input type="text" id="avgage" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="revenue">Chiffre d'affaires</label>
+                <input type="text" id="revenue" class="editinput">
+              </div>
             </div>
           </div>
           <div class="part2">
-            <label for="description2">Description</label>
-            <textarea type="text" id="description2" placeholder="Inserer votre texte..."></textarea>
+            <div class="descriptioncontainer">
+              <label for="description2">Description</label>
+              <textarea type="text" id="description2" placeholder="Inserer votre texte..."></textarea>
+            </div>
 
             <div class="appliquer">
               <button type="reset" id="supprimer">Supprimer</button>
