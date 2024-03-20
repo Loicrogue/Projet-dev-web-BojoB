@@ -35,7 +35,7 @@ function templateCompte(CompteID) {
           <div class="sous_part1_rechercher">
               <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
               <p id="nomPrenom">Prénom Nom</p>
-              <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
+              <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" href="creer_modif_suppr_etudiant.php">
           </div>
           <div class="sous_part1_rechercher">
               <div>

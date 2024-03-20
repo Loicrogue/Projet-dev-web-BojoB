@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-19 14:42:53
+/* Smarty version 4.5.1, created on 2024-03-19 16:15:56
   from 'C:\www\a\Projet_web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_65f9965d45b5b0_19049506',
+  'unifunc' => 'content_65f9ac2c143141_22033107',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_65f9965d45b5b0_19049506 (Smarty_Internal_Template $_smarty_tpl) {
+function content_65f9ac2c143141_22033107 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
