@@ -195,7 +195,7 @@ input{
 .confirm{
     border-radius: 0.8em;
     border: solid #4adc43 0.1em;
-    background: #afffab;
+    background: #ebffea;
     color:#4adc43;
     font-weight: bold;
     font-size: 5vw;
@@ -204,7 +204,7 @@ input{
 
 .confirm:hover{
     background: #4adc43;
-    color:#afffab;
+    color:#ebffea;
 }
 
 .cancel{
@@ -394,7 +394,7 @@ input{
     .cont{
         font-size: 20px;
         text-align:left;
-        padding: 1.5em;   /* haut droite bas gauche */
+        padding: 1.5em;
 
     }
     

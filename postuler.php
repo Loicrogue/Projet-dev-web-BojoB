@@ -4,7 +4,8 @@
     $title = 'Postuler';
     $CSS_file = 'style_postuler';
     $script_JS = 'script';
-    $content = '<div class="cont">
+    $content = '
+    <div class="cont">
     <div>
       <h3>Programmeur python</h3>
       <label>Chez Aztek</label>

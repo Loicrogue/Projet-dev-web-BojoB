@@ -20,7 +20,7 @@
           <img src="images/logo.png" alt="logo" class="logo phone">
     
           <a href="#" class="pc">Trouver une entreprise</a>
-          <a href="#" class="pc actif">Trouver un job</a>
+          <a href="#" class="pc">Trouver un job</a>
           <a href="#" class="pc">Gérer un profil</a>
           <a href="#" class="pc">Offres enregistrés</a>
     
