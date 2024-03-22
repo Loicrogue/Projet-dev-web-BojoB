@@ -16,22 +16,22 @@ function AddStars(note, id) {
   const dest = document.getElementById("stars" + (id));
   const template = document.createElement("div");
   if (note == 0) {
-    template.innerHTML = '<img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
   }
   else if (note == 1) {
-    template.innerHTML = '<img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
   }
   else if (note == 2) {
-    template.innerHTML = '<img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
   }
   else if (note == 3) {
-    template.innerHTML = '<img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
   }
   else if (note == 4) {
-    template.innerHTML = '<img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
   }
   else if (note == 5) {
-    template.innerHTML = '<img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star"><img draggable="false" src="images/star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star">';
   }
 
   dest.appendChild(template);
@@ -40,25 +40,25 @@ function AddStars(note, id) {
 function templateEntreprise(icon, banner, name, mail, address, city, website, description, nbCollab, creationDate, nbCandidats, revenue, id) {
   return `
   <div class="alignelements">
-    <img src="images/`+ icon + `.png" draggable="false" class="borderedicon">
+    <img src="/images/`+ icon + `.png" draggable="false" class="borderedicon">
     <h3 class="sectiontitle">`+ name + `</h3>
   </div>
-  <img src="images/`+ banner + `.png" draggable="false" class="pc borderedimg">
+  <img src="/images/`+ banner + `.png" draggable="false" class="pc borderedimg">
   <div class="stars" id="stars`+ id + `">
   </div>
   <div class="imgTxt">
-    <img src="images/mail.png" draggable="false" class="star">
+    <img src="/images/mail.png" draggable="false" class="star">
     <p class="mediumtext">`+ mail + `</p>
   </div>
   <div class="imgTxt">
-    <img src="images/building.png" draggable="false" class="star">
+    <img src="/images/building.png" draggable="false" class="star">
     <div class="adress">
       <p class="mediumtext">`+ address + `\n</p>
       <p class="mediumtext">`+ city + `</p>
     </div>
   </div>
   <div class="imgTxt">
-    <img src="images/internet.png" draggable="false" class="star">
+    <img src="/images/internet.png" draggable="false" class="star">
     <p class="mediumtext">` + website + `</p>
   </div>
   <div class="description">
@@ -83,7 +83,7 @@ function templateEntreprise(icon, banner, name, mail, address, city, website, de
       <p>` + revenue + `€</p>
     </div>
   </div>
-  <img src="images/pencil.png" draggable="false" class="icon" id="edit`+ id + `">
+  <img src="/images/pencil.png" draggable="false" class="icon" id="edit`+ id + `">
   `;
 }
 
@@ -190,12 +190,12 @@ function toggleMenu() {
 
 function ModifEntreprise(mode, id) {
   if (mode == "add") {
-    window.location.href = "editEntreprise.html";
+    window.location.href = "edit";
     localStorage.setItem("editEntrepriseMode", mode);
     console.log("Entering company creator")
   }
   else if (mode == "edit") {
-    window.location.href = "editEntreprise.html";
+    window.location.href = "edit";
     localStorage.setItem("editEntrepriseMode", mode);
     localStorage.setItem("selectedEntrepriseID", id);
     console.log("Entering editor of company " + id)
@@ -227,7 +227,7 @@ function FillInputsEntreprise(id) {
 }
 
 // Chercher entreprise
-if (window.location.pathname == "/Projet-dev-web/entreprise.html") {
+if (window.location.pathname == "/entreprise/index") {
   AddFilter("secteur", secteurs);
   AddFilter("ville", localite);
   AddFilter("note", note);
@@ -236,7 +236,7 @@ if (window.location.pathname == "/Projet-dev-web/entreprise.html") {
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page
     document.getElementById("sectioncontainer").innerHTML = "";
-    entrepriseID = 0;
+    entrepriseID = 1;
 
     apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read?'
 
@@ -268,7 +268,7 @@ if (window.location.pathname == "/Projet-dev-web/entreprise.html") {
 
 }
 // Modifier / Créer entreprise
-else if (window.location.pathname == "/Projet-dev-web/editEntreprise.html") {
+else if (window.location.pathname == "/entreprise/edit") {
   console.log("mode : " + localStorage.getItem("editEntrepriseMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
 
   if (localStorage.getItem("editEntrepriseMode") == "edit") {
@@ -309,7 +309,7 @@ else if (window.location.pathname == "/Projet-dev-web/editEntreprise.html") {
   // Take over form submission
   document.getElementById("annuler").addEventListener("click", (event) => {
     console.log("annuler");
-    window.location.href = "entreprise.html";
+    window.location.href = "index";
   });
 
   // Take over form submission
@@ -317,7 +317,7 @@ else if (window.location.pathname == "/Projet-dev-web/editEntreprise.html") {
 
     if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
       console.log("supprimer");
-      window.location.href = "entreprise.html";
+      window.location.href = "index";
     }
 
   });

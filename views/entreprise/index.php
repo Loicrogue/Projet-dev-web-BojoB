@@ -4,22 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/style.css">
   <title>BojoB.fr</title>
-  <script src="assets/javascript.js" defer></script>
+  <script src="/assets/javascript.js" defer></script>
 
 </head>
 
 <body>
   <header>
     <nav>
-      <a href="index.html" class="home pc tablette"><img src="images/home.png" class="menu-button" draggable="false"
+      <a href="index.html" class="home pc tablette"><img src="/images/home.png" class="menu-button" draggable="false"
           alt="Home"></a>
 
-      <a href="#" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" draggable="false"
+      <a href="#" class="home phone" onclick="toggleMenu()"><img src="/images/menu.png" draggable="false"
           class="menu-button" alt="Home"></a>
-      <img src="images/logo.png" alt="logo" draggable="false" class="logo phone">
+      <img src="/images/logo.png" alt="logo" draggable="false" class="logo phone">
 
       <a href="#" class="pc actif">Trouver une entreprise</a>
       <a href="#" class="pc ">Trouver un job</a>
@@ -31,7 +31,7 @@
       <a href="#" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="images/gear.png" draggable="false" alt="Settings"
+      <a href="#"><img src="/images/gear.png" draggable="false" alt="Settings"
           class="rotating-image settings-button"></a>
     </nav>
 
@@ -45,9 +45,9 @@
   <br>
   <form class="filters" id="form">
     <div class="search-container">
-      <img src="images/loupe.png" draggable="false" alt="Loupe" id="searchButton">
+      <img src="/images/loupe.png" draggable="false" alt="Loupe" id="searchButton">
       <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-      <img src="images/cross.png" draggable="false" alt="Croix" id="resetButton"
+      <img src="/images/cross.png" draggable="false" alt="Croix" id="resetButton"
         onclick="document.getElementById('form').reset()">
     </div>
     <div id="filters" class="filters">

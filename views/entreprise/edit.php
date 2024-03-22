@@ -4,20 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/style.css">
   <title>BojoB.fr</title>
-  <script src="assets/javascript.js" defer></script>
+  <script src="/assets/javascript.js" defer></script>
 </head>
 
 <body>
   <header>
     <nav>
-      <a href="#" class="home pc tablette"><img src="images/home.png" class="menu-button" alt="Home"></a>
+      <a href="#" class="home pc tablette"><img src="/images/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="#" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" class="menu-button"
+      <a href="#" class="home phone" onclick="toggleMenu()"><img src="/images/menu.png" class="menu-button"
           alt="Home"></a>
-      <img src="images/logo.png" alt="logo" class="logo phone">
+      <img src="/images/logo.png" alt="logo" class="logo phone">
 
       <a href="entreprise.html" class="pc actif">Trouver une entreprise</a>
       <a href="#" class="pc ">Trouver un job</a>
@@ -29,7 +29,7 @@
       <a href="#" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="images/gear.png" alt="Settings" class="rotating-image settings-button"></a>
+      <a href="#"><img src="/images/gear.png" alt="Settings" class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">
