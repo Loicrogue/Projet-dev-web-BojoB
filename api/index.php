@@ -25,6 +25,7 @@ try {
 
         //echo json_encode($_POST, JSON_UNESCAPED_UNICODE);
 
+
         /*
         foreach($_POST as $key => $value) { // pour les parametres des requetes post
             if ($key != "demande") {
@@ -219,5 +220,6 @@ function sendResponse($response)
 
 function CheckConnexion($Connexion)
 {
+    //var_dump( $Connexion );
     echo $Connexion ? "true" : "false";
 }

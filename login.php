@@ -2,7 +2,7 @@
 header("Access-Control-Allow-Origin: *"); // ressource accessible par n'importe quelle origine.
 session_start();
 
-var_dump($_SESSION);
+//var_dump($_SESSION);
 ?>
 
 <!DOCTYPE html>
@@ -19,7 +19,7 @@ var_dump($_SESSION);
 
 <body>
 
-    <form action="https://bojob.ani-bankai.fun/API_projet/API/connexion" method="post">
+    <form action="http://localhost/Projet_/Projet-dev-web/api/connexion" method="post">
         <h2>Bienvenue sur Bojob,
             Connectez-vous afin de continuer.</h2>
 

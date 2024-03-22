@@ -64,6 +64,7 @@ class Entreprise extends BdBase {
         if(isset($param["note"])) {
             $this->stat = $param["note"];
         }
+        
     }
 
 // méthode de requete
