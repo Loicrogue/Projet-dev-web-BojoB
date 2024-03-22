@@ -1,10 +1,12 @@
 let entrepriseID = 0;
 let userPerms = 2; // 0 = Etudiant, 1 = Pilote, 2 = Admin
 
-let secteurs = ["Tous", "Informatique", "BTP", "Marketing"];
-let localite = ["Toutes", "Marseille", "Aix-en-Provence", "Paris"];
+let secteurs = ["Tous"];
+let localite = ["Toutes"];
 let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
+
+let apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read';
 
 function test() {
   alert("pouet");
@@ -38,25 +40,25 @@ function AddStars(note, id) {
 function templateEntreprise(icon, banner, name, mail, address, city, website, description, nbCollab, creationDate, nbCandidats, revenue, id) {
   return `
   <div class="alignelements">
-    <img src="images/`+ icon + `.png" class="borderedicon">
+    <img src="images/`+ icon + `.png" draggable="false" class="borderedicon">
     <h3 class="sectiontitle">`+ name + `</h3>
   </div>
-  <img src="images/`+ banner + `.png" class="pc borderedimg">
+  <img src="images/`+ banner + `.png" draggable="false" class="pc borderedimg">
   <div class="stars" id="stars`+ id + `">
   </div>
   <div class="imgTxt">
-    <img src="images/mail.png" class="star">
+    <img src="images/mail.png" draggable="false" class="star">
     <p class="mediumtext">`+ mail + `</p>
   </div>
   <div class="imgTxt">
-    <img src="images/building.png" class="star">
+    <img src="images/building.png" draggable="false" class="star">
     <div class="adress">
       <p class="mediumtext">`+ address + `\n</p>
       <p class="mediumtext">`+ city + `</p>
     </div>
   </div>
   <div class="imgTxt">
-    <img src="images/internet.png" class="star">
+    <img src="images/internet.png" draggable="false" class="star">
     <p class="mediumtext">` + website + `</p>
   </div>
   <div class="description">
@@ -81,13 +83,11 @@ function templateEntreprise(icon, banner, name, mail, address, city, website, de
       <p>` + revenue + `€</p>
     </div>
   </div>
-  <img src="images/pencil.png" class="icon" id="edit`+ id + `">
+  <img src="images/pencil.png" draggable="false" class="icon" id="edit`+ id + `">
   `;
 }
 
 function AddEntreprise() {
-
-  const apiUrl = 'https://bojob.ani-bankai.fun/API_projet/API/entreprises/read';
 
   fetch(apiUrl)
     .then((response) => {
@@ -98,7 +98,11 @@ function AddEntreprise() {
       const template = document.createElement("section");
       template.setAttribute("id", "entreprise" + entrepriseID)
 
-      template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
+      try {
+        template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
+      } catch (error) {
+        return;
+      }
       dest.appendChild(template);
       let j = entrepriseID
       setTimeout(function () {
@@ -108,7 +112,6 @@ function AddEntreprise() {
       CheckPerms(entrepriseID);
       entrepriseID++;
     });
-
 }
 
 function AddMoreEntreprise(nb) {
@@ -117,21 +120,38 @@ function AddMoreEntreprise(nb) {
   }
 }
 
-function AddFilter(name, display, table) {
-  const dest = document.getElementById("filters");
-  const template = document.createElement("div");
-  template.setAttribute("class", "filter")
-  template.innerHTML = `
-        <label name="`+ name + `">` + display + `</label>
-        <select name="`+ name + `" id="` + name + `" class="combobox">
-        </select>
-  `;
-  let s = ""
-  for (let i = 0; i < table.length; i++) {
-    s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+function AddFilter(name, table) {
+  if (name != "note" && name != "nbpostul") {
+    const url = "http://localhost/Projet-dev-web/api/" + name;
+
+    fetch(url)
+      .then((response) => {
+        return response.json();
+      })
+      .then((data) => {
+        for (let i = 0; i < data.length; i++) {
+          if (name == "secteur") {
+            table.push(data[i].activite);
+          }
+          else if (name == "ville") {
+            table.push(data[i].nom_ville);
+          }
+        }
+
+        let s = ""
+        for (let i = 0; i < table.length; i++) {
+          s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+        }
+        document.getElementById(name).innerHTML = s;
+      });
   }
-  dest.appendChild(template);
-  document.getElementById(name).innerHTML = s;
+  else {
+    let s = ""
+    for (let i = 0; i < table.length; i++) {
+      s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+    }
+    document.getElementById(name).innerHTML = s;
+  }
 
 }
 
@@ -185,21 +205,122 @@ function ModifEntreprise(mode, id) {
   }
 }
 
+function FillInputsEntreprise(id) {
 
+  fetch(apiUrl)
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      document.getElementById("name").value = data[id].nom_entreprise;
+      document.getElementById("email").value = data[id].mail;
+      document.getElementById("address").value = data[id].adresse;
+      document.getElementById("website").value = data[id].Web;
+      // document.getElementById("logo").file   = data[id].chemin_logo;
+      // document.getElementById("banner").value = data[id].chemin_banniere;
+      document.getElementById("collab").value = data[id].nb_collab;
+      document.getElementById("creationdate").value = data[id].date_creation;
+      // document.getElementById("avgage").value = data[id].nb_candidature;
+      document.getElementById("revenue").value = data[id].CA;
+      document.getElementById("description2").value = data[id].description_;
+    });
+}
+
+// Chercher entreprise
 if (window.location.pathname == "/Projet-dev-web/entreprise.html") {
-  AddFilter("secteur", "Secteur", secteurs);
-  AddFilter("localite", "Localité", localite);
-  AddFilter("note", "Note", note);
-  AddFilter("nbpostul", "Candidats", nbpostul);
+  AddFilter("secteur", secteurs);
+  AddFilter("ville", localite);
+  AddFilter("note", note);
   AddMoreEntreprise(5);
 
+  document.getElementById("form").addEventListener('change', function () {
+    // Reset la page
+    document.getElementById("sectioncontainer").innerHTML = "";
+    entrepriseID = 0;
+
+    apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read?'
+
+    secteurFilter = document.getElementById("secteur").value;
+    villeFilter = document.getElementById("ville").value;
+    noteFilter = document.getElementById("note").value;
+
+    if (noteFilter != "Pas de filtre") {
+      if (noteFilter == "Décroissant") {
+        console.log("efe");
+        apiUrl = "http://localhost/Projet-dev-web/api/entreprises/stat?";
+      }
+      else if (noteFilter == "Croissant")
+        apiUrl = "http://localhost/Projet-dev-web/api/entreprises/statinv?";
+    }
+    if (secteurFilter != "Tous") {
+      apiUrl += ("secteur=" + secteurFilter + "&");
+    }
+    if (villeFilter != "Toutes") {
+      apiUrl += ("ville=" + villeFilter + "&");
+    }
+    if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
+      apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read';
+    }
+
+    AddMoreEntreprise(5);
+
+  });
+
 }
+// Modifier / Créer entreprise
 else if (window.location.pathname == "/Projet-dev-web/editEntreprise.html") {
   console.log("mode : " + localStorage.getItem("editEntrepriseMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
-  if (localStorage.getItem("editEntrepriseMode") == "edit")
+
+  if (localStorage.getItem("editEntrepriseMode") == "edit") {
     document.getElementById("edittitle").textContent = "Modifier une entreprise";
+    FillInputsEntreprise(localStorage.getItem("selectedEntrepriseID"));
+  }
   else
     document.getElementById("edittitle").textContent = "Créer une entreprise";
+
+  const form = document.querySelector("#form_modif");
+
+  function sendData() {
+
+    try {
+      console.log("post");
+      fetch("http://localhost/Projet-dev-web/api/entreprises/update", {
+        method: "POST",
+        body: JSON.stringify({
+          ID_entreprise: 1,
+          nom: "Acmee Corp"
+        }),
+        headers: {
+          "Content-type": "application/json;"
+        }
+      });
+      //window.location.href = "entreprise.html";
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  // Take over form submission
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendData();
+  });
+
+  // Take over form submission
+  document.getElementById("annuler").addEventListener("click", (event) => {
+    console.log("annuler");
+    window.location.href = "entreprise.html";
+  });
+
+  // Take over form submission
+  document.getElementById("supprimer").addEventListener("click", (event) => {
+
+    if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
+      console.log("supprimer");
+      window.location.href = "entreprise.html";
+    }
+
+  });
 }
 
 

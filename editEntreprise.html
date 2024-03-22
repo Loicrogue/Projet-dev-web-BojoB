@@ -19,8 +19,8 @@
           alt="Home"></a>
       <img src="images/logo.png" alt="logo" class="logo phone">
 
-      <a href="entreprise.html" class="pc">Trouver une entreprise</a>
-      <a href="#" class="pc actif">Trouver un job</a>
+      <a href="entreprise.html" class="pc actif">Trouver une entreprise</a>
+      <a href="#" class="pc ">Trouver un job</a>
       <a href="#" class="pc">Gérer un profil</a>
       <a href="#" class="pc">Offres enregistrés</a>
 
@@ -42,7 +42,7 @@
   <div class="sectioncontainer"> <!-- Début -->
     <main>
       <h2 id="edittitle"></h2>
-      <form id="form_modif">
+      <form id="form_modif" action="http://localhost/Projet-dev-web/api/entreprises/update" method="post">
         <div class="cadre">
           <div class="part1">
             <div class="center">
@@ -82,10 +82,10 @@
                 <label for="creationdate">Année de création</label>
                 <input type="text" id="creationdate" class="editinput">
               </div>
-              <div class="wrap">
+              <!-- <div class="wrap">
                 <label for="avgage">Age moyen</label>
                 <input type="text" id="avgage" class="editinput">
-              </div>
+              </div> -->
               <div class="wrap">
                 <label for="revenue">Chiffre d'affaires</label>
                 <input type="text" id="revenue" class="editinput">
@@ -95,7 +95,7 @@
           <div class="part2">
             <div class="descriptioncontainer">
               <label for="description2">Description</label>
-              <textarea type="text" id="description2" placeholder="Inserer votre texte..."></textarea>
+              <textarea type="text" id="description2" placeholder="Insérez votre texte..."></textarea>
             </div>
 
             <div class="appliquer">

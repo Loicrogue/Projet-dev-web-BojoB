@@ -1,0 +1,307 @@
+<?php 
+
+/* cree class bdd autre fichier */
+
+require_once("./class/BdBase.php");
+/*
+function getConnexion(){ // a ajuster par rapport au host
+    return new PDO("mysql:host=129.151.245.210;dbname=bojob;charset=utf8","bojob","D3sZaxBKdAwEzLxZ");
+}*/
+/*
+function sendJSON($infos){ // fonction d'envoi en JSON.
+    header("Access-Control-Allow-Origin: *"); // ressource accessible par n'importe quelle origine.
+    header("Content-Type: application/json"); // corps de la réponse au format JSON
+    echo json_encode($infos,JSON_UNESCAPED_UNICODE); // encode en prenant en compte les caractères unicode.
+}*/
+
+class Entreprise extends BdBase {
+
+// variable
+    private $req;
+    private $data;
+
+    private $nom = null;
+    private $secteur = NULL;
+    private $ville = null;
+    private $offre = null;
+    private $place_offre = null;
+    private $salaire = null;
+    private $etat = null;
+    private $description = null;
+    private $chemin_logo = null;
+    private $chemin_baniere = null;
+    private $ID_entreprise = null;
+    private $ID_secteur = null;
+    private $ID_ville = null;
+
+// constructeur
+    public function __construct($param)
+    {
+        parent::__construct();
+
+        if(isset($param["nom"])) {
+            $this->nom = $param["nom"];
+        }
+
+        if(isset($param["secteur"])) {
+            $this->secteur = $param["secteur"];
+        }
+
+        if(isset($param["ville"])) {
+            $this->ville = $param["ville"];
+        }
+
+        if(isset($param["offre"])) {
+            $this->offre = $param["offre"];
+        }
+
+        if(isset($param["place_offre"])) {
+            $this->place_offre = $param["place_offre"];
+        }
+
+        if(isset($param["salaire"])) {
+            $this->salaire = $param["salaire"];
+        }
+
+        if(isset($param["etat"])) {
+            $this->etat = $param["etat"];
+        }
+
+        if(isset($param["note"])) {
+            $this->stat = $param["note"];
+        }
+    }
+
+// méthode de requete
+    public function Read() {
+
+        
+        $this->req = "SELECT AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
+        FROM entreprise
+        LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN evaluation ON evaluation.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN secteur ON possede.ID_secteur = secteur.ID_secteur
+        LEFT JOIN localise ON localise.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN ville ON ville.ID_ville = localise.ID_ville
+        LEFT JOIN offre_stage ON offre_stage.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
+        WHERE
+        (:nom IS NULL OR entreprise.nom_entreprise = :nom) AND
+        (:secteur IS NULL OR secteur.activite = :secteur) AND
+        (:ville IS NULL OR ville.nom_ville = :ville) AND
+        (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
+        (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
+        (:salaire IS NULL OR offre_stage.salaire = :salaire) AND
+        (:etat IS NULL OR entreprise.etat = :etat)
+        GROUP BY entreprise.nom_entreprise, offre_stage.nom_stage";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':secteur', $this->secteur);
+        $stmt->bindParam(':ville', $this->ville);
+        $stmt->bindParam(':offre', $this->offre);
+        $stmt->bindParam(':place_offre', $this->place_offre);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    
+    public function create() {
+
+        $this->req = "INSERT INTO Entreprise VALUES
+        (:nom, :mail, :web, :nb_collab, :date_creation, :age_moyen, :CA, :etat, :description_, :chemin_logo, :chemin_baniere);
+        
+        insert into possede values
+        (:ID_entreprise, :ID_secteur);
+        
+        insert into localise values
+        (:ID_entreprise, :ID_ville);";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':mail', $this->secteur);
+        $stmt->bindParam(':web', $this->ville);
+        $stmt->bindParam(':nb_collab', $this->offre);
+        $stmt->bindParam(':date_creation', $this->place_offre);
+        $stmt->bindParam(':age_moyen', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+        $stmt->bindParam(':description_', $this->description);
+        $stmt->bindParam(':chemin_logo', $this->chemin_logo);
+        $stmt->bindParam(':chemin_baniere', $this->chemin_baniere);
+        $stmt->bindParam(':ID_entreprise', $this->ID_entreprise);
+        $stmt->bindParam(':ID_secteur', $this->ID_secteur);
+        $stmt->bindParam(':ID_ville', $this->ID_ville);
+
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+    public function update() {  // requete a ajuster dans votre cas
+        $this->req = 'UPDATE entreprise set 
+    
+        nom_entreprise = :nom,
+        mail = :mail,
+        web = :web,
+        nb_collab = :nb_collab,
+        date_creation = :date_creation,
+        age_moyen = :age_moyen,
+        CA = :CA,
+        etat = :etat,
+        description_ = :description_:,
+        chemin_logo = :chemin_logo,
+        chemin_banniere = :chemin_baniere
+
+        where ID_entreprise = :ID_entreprise;
+        
+        update localise set
+        ID_ville = :ID_ville
+        where
+        ID_entreprise = :ID_entreprise;
+        
+        update possede set
+        ID_secteur = :ID_secteur
+        where
+        ID_entreprise = :ID_entreprise;';
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':mail', $this->secteur);
+        $stmt->bindParam(':web', $this->ville);
+        $stmt->bindParam(':nb_collab', $this->offre);
+        $stmt->bindParam(':date_creation', $this->place_offre);
+        $stmt->bindParam(':age_moyen', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+        $stmt->bindParam(':description_', $this->description);
+        $stmt->bindParam(':chemin_logo', $this->chemin_logo);
+        $stmt->bindParam(':chemin_baniere', $this->chemin_baniere);
+        $stmt->bindParam(':ID_entreprise', $this->ID_entreprise);
+        $stmt->bindParam(':ID_secteur', $this->ID_secteur);
+        $stmt->bindParam(':ID_ville', $this->ID_ville);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+    public function evaluate() {
+
+        $this->req = '';
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+    public function delete() {
+
+        $this->req = '';
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+
+    public function stat() { // cette requete a 3 version, voir requete sql
+
+        $this->req = "SELECT count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
+        FROM entreprise
+        LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN evaluation ON evaluation.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN secteur ON possede.ID_secteur = secteur.ID_secteur
+        LEFT JOIN localise ON localise.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN ville ON ville.ID_ville = localise.ID_ville
+        LEFT JOIN offre_stage ON offre_stage.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
+        WHERE
+        (:nom IS NULL OR entreprise.nom_entreprise = :nom) AND
+        (:secteur IS NULL OR secteur.activite = :secteur) AND
+        (:ville IS NULL OR ville.nom_ville = :ville) AND
+        (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
+        (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
+        (:salaire IS NULL OR offre_stage.salaire = :salaire) AND
+        (:etat IS NULL OR entreprise.etat = :etat)
+        GROUP BY entreprise.nom_entreprise, offre_stage.nom_stage
+        order by moyenne_note desc, total desc";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':secteur', $this->secteur);
+        $stmt->bindParam(':ville', $this->ville);
+        $stmt->bindParam(':offre', $this->offre);
+        $stmt->bindParam(':place_offre', $this->place_offre);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function statinv() { // cette requete a 3 version, voir requete sql
+
+        $this->req = "SELECT count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
+        FROM entreprise
+        LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN evaluation ON evaluation.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN secteur ON possede.ID_secteur = secteur.ID_secteur
+        LEFT JOIN localise ON localise.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN ville ON ville.ID_ville = localise.ID_ville
+        LEFT JOIN offre_stage ON offre_stage.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
+        WHERE
+        (:nom IS NULL OR entreprise.nom_entreprise = :nom) AND
+        (:secteur IS NULL OR secteur.activite = :secteur) AND
+        (:ville IS NULL OR ville.nom_ville = :ville) AND
+        (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
+        (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
+        (:salaire IS NULL OR offre_stage.salaire = :salaire) AND
+        (:etat IS NULL OR entreprise.etat = :etat)
+        GROUP BY entreprise.nom_entreprise, offre_stage.nom_stage
+        order by moyenne_note asc, total asc";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':secteur', $this->secteur);
+        $stmt->bindParam(':ville', $this->ville);
+        $stmt->bindParam(':offre', $this->offre);
+        $stmt->bindParam(':place_offre', $this->place_offre);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+// méthode appelé par la méthode requete afin de fonctionner.
+    public function prepaRequete($stmt) {
+
+        //$pdo = getConnexion();
+        //$stmt = $pdo->prepare($this->req); // on prepare la requete.
+
+        $stmt->execute(); // execution de la requete.
+        $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $stmt->closeCursor();
+    }
+}
+
+
+
+
+
+
+
