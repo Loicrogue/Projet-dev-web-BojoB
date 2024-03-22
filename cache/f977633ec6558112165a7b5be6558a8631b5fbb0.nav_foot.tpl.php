@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-19 16:15:56
+/* Smarty version 4.5.1, created on 2024-03-22 14:55:17
   from 'C:\www\a\Projet_web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_65f9ac2c143141_22033107',
+  'unifunc' => 'content_65fd8dc50ee7c0_04926897',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_65f9ac2c143141_22033107 (Smarty_Internal_Template $_smarty_tpl) {
+function content_65fd8dc50ee7c0_04926897 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -83,6 +83,41 @@ function content_65f9ac2c143141_22033107 (Smarty_Internal_Template $_smarty_tpl)
         </div>
         
         <div class="sectioncontainer" id="sectioncontainer">
+
+            <div class="cadre1" id="1">
+                <div class="part1_rechercher">
+                    <div class="sous_part1_rechercher">
+                        <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
+                        <p id="nomPrenom">Prénom Nom</p>
+                        <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
+                    </div>
+                    <div class="sous_part1_rechercher">
+                        <div>
+                            <img src="images/profil.png" alt="Profil" id="profil">
+                        </div>
+            
+                        <div class="sous_sous_part1_rechercher">
+                            <div class="part_mail">
+                                <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
+                                <p><input type="text" id="mail_rechercher" placeholder="ex : prenom.nom@exemple.fr"></p>
+                            </div>
+                            <div>
+                                <p><input type="text" id="age_rechercher" placeholder="age : 18 ans"></p>
+                            </div>
+                            <div>
+                                <p><input type="text" id="type_rechercher" placeholder="ex : Pilote"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="part2_rechercher">
+                    <label for="description_rechercher">Description</label>
+                    <textarea id="description_rechercher" placeholder="Exemple de texte..." rows="10"></textarea>
+                </div>
+                <div class="part3_rechercher">
+                    <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
+                </div>
+            </div>
             
         </div>
 
