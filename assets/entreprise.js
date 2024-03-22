@@ -23,6 +23,7 @@ function AddStars(note, id) {
   dest.appendChild(template);
 }
 
+
 topEntreprise();
 topOffres();
 
@@ -67,7 +68,7 @@ function topEntreprise() {
 function topOffres() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "http://localhost/Projet/api/offres/stat");
+    req.open("GET", "http://localhost/Projet_/Projet-dev-web/api/stat");
     req.send();
     req.responseType = "json";
 
@@ -125,3 +126,48 @@ function toggleMenu() {
   var menu = document.getElementById("menu");
   menu.style.display = (menu.style.display === "block") ? "none" : "block";
 }
+
+
+// test pop up 
+
+
+
+let testProfile = document.getElementById("tet");
+let random = document.getElementById("popup");
+//testProfile.style.display = "block";
+testProfile.addEventListener("click", profile);
+
+let depopProfile = document.getElementById("popup__close");
+depopProfile.addEventListener("click", profileDepop);
+
+function profile() {
+  random.style.display = "block";
+}
+
+function profileDepop() {
+  random.style.display = "none";
+}
+
+/*
+$(document).ready(function () {
+	var popup = $("#popup"),
+		doc = $(document),
+		showPopup = function (event) {
+			popup.fadeIn(200);
+			event.preventDefault();
+		},
+		hidePopup = function (event) {
+			popup.hide();
+			event.preventDefault();
+		};
+
+	doc.on("click", "#open-popup", showPopup);
+	doc.on("click", ".popup__close", hidePopup);
+
+	doc.keypress(function (event) {
+		if (event.keyCode === 27) {
+			// esc key
+			hidePopup();
+		}
+	});
+});*/

@@ -33,6 +33,8 @@ class Entreprise extends BdBase {
     {
         parent::__construct();
 
+        //var_dump($_POST);
+
         if(isset($param["nom"])) {
             $this->nom = $param["nom"];
         }
@@ -64,6 +66,53 @@ class Entreprise extends BdBase {
         if(isset($param["note"])) {
             $this->stat = $param["note"];
         }
+
+// pour le post
+
+        if(isset($_POST["nom"])) {
+            $this->nom = $_POST["nom"];
+        }
+        if(isset($_POST["email"])) {
+            $this->email = $_POST["email"];
+        }
+        if(isset($_POST["adresse"])) {
+            $this->adresse = $_POST["adresse"];
+        }
+        if(isset($_POST["site"])) {
+            $this->site = $_POST["site"];
+        }
+        if(isset($_POST["logo"])) {
+            $this->logo = $_POST["logo"];
+        }
+        if(isset($_POST["banniere"])) {
+            $this->banniere = $_POST["banniere"];
+        }
+        if(isset($_POST["collaborateurs"])) {
+            $this->collaborateurs = $_POST["collaborateurs"];
+        }
+        if(isset($_POST["creation"])) {
+            $this->creation = $_POST["creation"];
+        }
+        if(isset($_POST["CA"])) {
+            $this->CA = $_POST["CA"];
+        }
+        if(isset($_POST["description"])) {
+            $this->description = $_POST["description"];
+        }
+
+        //var_dump($this->description);
+        /*
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+*/
         
     }
 
@@ -71,7 +120,7 @@ class Entreprise extends BdBase {
     public function Read() {
 
         
-        $this->req = "SELECT AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
+        $this->req = "SELECT entreprise.ID_entreprise, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise
         LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
         LEFT JOIN evaluation ON evaluation.ID_entreprise = entreprise.ID_entreprise
@@ -139,6 +188,7 @@ class Entreprise extends BdBase {
 
 
     public function update() {  // requete a ajuster dans votre cas
+        //var_dump($_POST); // ca marche bien
         $this->req = 'UPDATE entreprise set 
     
         nom_entreprise = :nom,

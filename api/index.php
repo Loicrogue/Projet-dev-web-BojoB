@@ -67,7 +67,7 @@ try {
                         break;
 
                     case "update":
-                        $reqEntreprise = new Entreprise($parametre);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->update();
                         break;
 
