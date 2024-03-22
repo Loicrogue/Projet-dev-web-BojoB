@@ -6,7 +6,7 @@ let localite = ["Toutes"];
 let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 
-let apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read';
+let apiUrl = 'http://bojob.fr/api/entreprises/read';
 
 function test() {
   alert("pouet");
@@ -40,10 +40,10 @@ function AddStars(note, id) {
 function templateEntreprise(icon, banner, name, mail, address, city, website, description, nbCollab, creationDate, nbCandidats, revenue, id) {
   return `
   <div class="alignelements">
-    <img src="/images/`+ icon + `.png" draggable="false" class="borderedicon">
+    <img src="`+ icon +`" draggable="false" class="borderedicon">
     <h3 class="sectiontitle">`+ name + `</h3>
   </div>
-  <img src="/images/`+ banner + `.png" draggable="false" class="pc borderedimg">
+  <img src="`+ banner + `" draggable="false" class="pc borderedimg">
   <div class="stars" id="stars`+ id + `">
   </div>
   <div class="imgTxt">
@@ -122,7 +122,7 @@ function AddMoreEntreprise(nb) {
 
 function AddFilter(name, table) {
   if (name != "note" && name != "nbpostul") {
-    const url = "http://localhost/Projet-dev-web/api/" + name;
+    const url = "http://bojob.fr/api/" + name;
 
     fetch(url)
       .then((response) => {
@@ -190,12 +190,12 @@ function toggleMenu() {
 
 function ModifEntreprise(mode, id) {
   if (mode == "add") {
-    window.location.href = "edit";
+    window.location.href = "entreprise/edit";
     localStorage.setItem("editEntrepriseMode", mode);
     console.log("Entering company creator")
   }
   else if (mode == "edit") {
-    window.location.href = "edit";
+    window.location.href = "entreprise/edit";
     localStorage.setItem("editEntrepriseMode", mode);
     localStorage.setItem("selectedEntrepriseID", id);
     console.log("Entering editor of company " + id)
@@ -227,7 +227,7 @@ function FillInputsEntreprise(id) {
 }
 
 // Chercher entreprise
-if (window.location.pathname == "/entreprise/index") {
+if (window.location.pathname == "/entreprise/index" || window.location.pathname == "/entreprise") {
   AddFilter("secteur", secteurs);
   AddFilter("ville", localite);
   AddFilter("note", note);
@@ -236,9 +236,9 @@ if (window.location.pathname == "/entreprise/index") {
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page
     document.getElementById("sectioncontainer").innerHTML = "";
-    entrepriseID = 1;
+    entrepriseID = 0;
 
-    apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read?'
+    apiUrl = 'http://bojob.fr/api/entreprises/read?'
 
     secteurFilter = document.getElementById("secteur").value;
     villeFilter = document.getElementById("ville").value;
@@ -247,10 +247,10 @@ if (window.location.pathname == "/entreprise/index") {
     if (noteFilter != "Pas de filtre") {
       if (noteFilter == "Décroissant") {
         console.log("efe");
-        apiUrl = "http://localhost/Projet-dev-web/api/entreprises/stat?";
+        apiUrl = "http://bojob.fr/api/entreprises/stat?";
       }
       else if (noteFilter == "Croissant")
-        apiUrl = "http://localhost/Projet-dev-web/api/entreprises/statinv?";
+        apiUrl = "http://bojob.fr/api/entreprises/statinv?";
     }
     if (secteurFilter != "Tous") {
       apiUrl += ("secteur=" + secteurFilter + "&");
@@ -259,7 +259,7 @@ if (window.location.pathname == "/entreprise/index") {
       apiUrl += ("ville=" + villeFilter + "&");
     }
     if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
-      apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read';
+      apiUrl = 'http://bojob.fr/api/entreprises/read';
     }
 
     AddMoreEntreprise(5);
@@ -284,7 +284,7 @@ else if (window.location.pathname == "/entreprise/edit") {
 
     try {
       console.log("post");
-      fetch("http://localhost/Projet-dev-web/api/entreprises/update", {
+      fetch("http://bojob.fr/api/entreprises/update", {
         method: "POST",
         body: JSON.stringify({
           ID_entreprise: 1,
@@ -309,7 +309,7 @@ else if (window.location.pathname == "/entreprise/edit") {
   // Take over form submission
   document.getElementById("annuler").addEventListener("click", (event) => {
     console.log("annuler");
-    window.location.href = "index";
+    window.location.href = "/";
   });
 
   // Take over form submission
@@ -317,7 +317,7 @@ else if (window.location.pathname == "/entreprise/edit") {
 
     if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
       console.log("supprimer");
-      window.location.href = "index";
+      window.location.href = "/";
     }
 
   });

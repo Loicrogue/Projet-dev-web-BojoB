@@ -927,6 +927,8 @@ main {
 
     .smalltxt {
         font-size: x-small;
+        margin: 0;
+        padding-bottom: 1vw;
     }
 
     .addbtn {
@@ -937,6 +939,7 @@ main {
         min-width: 10px;
         margin-left: auto;
         margin-right: auto;
+        margin-bottom: 1.5vw;
     }
 
     .borderedicon {
@@ -1120,7 +1123,7 @@ main {
     }
 
     .align-left {
-        width: 15vw;
+        width: 16vw;
     }
 
     input::file-selector-button {
@@ -1131,7 +1134,7 @@ main {
 
     .part1 {
         width: 90vw;
-        height: 20vw;
+        height: 27vw;
         margin: 2vw;
         margin-top: 0vw;
         display: flex;
@@ -1141,6 +1144,7 @@ main {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
+        width: 22vw;
     }
 
     .part2 {
