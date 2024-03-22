@@ -67,8 +67,11 @@ try {
                         break;
 
                     case "update":
+                        //var_dump($_POST);
                         $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->update();
+                        
+                        sendResponse($response);
                         break;
 
                     case "evaluate":

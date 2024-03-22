@@ -6,6 +6,8 @@ let localite = ["Toutes"];
 let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 
+let IDSelect = 0;
+
 let apiUrl = 'http://localhost/Projet_/Projet-dev-web/api/entreprises/read';
 
 function test() {
@@ -122,7 +124,7 @@ function AddMoreEntreprise(nb) {
 
 function AddFilter(name, table) {
     if (name != "note" && name != "nbpostul") {
-        const url = "http://localhost/Projet-dev-web/api/" + name;
+        const url = "http://localhost/Projet_/Projet-dev-web/api/" + name;
 
         fetch(url)
             .then((response) => {
@@ -212,6 +214,7 @@ function FillInputsEntreprise(id) {
             return response.json();
         })
         .then((data) => {
+            IDSelect = data[id].ID_entreprise;
             document.getElementById("name").value = data[id].nom_entreprise;
             document.getElementById("email").value = data[id].mail;
             document.getElementById("address").value = data[id].adresse;
@@ -294,7 +297,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
             //const ID = localStorage.getItem("selectedEntrepriseID");
 
             const nom = form.querySelector("input[name='Nom']").value;
-            const email = form.querySelector("input[type='email']").value;
+            const mail = form.querySelector("input[type='email']").value;
             const adresse = form.querySelector("input[name='adresse']").value;
             const site = form.querySelector("input[name='site']").value;
             //const logo = form.querySelector("input[name='logo']").value;
@@ -304,29 +307,30 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
             const CA = form.querySelector("input[name='CA']").value;
             const description = form.querySelector("textarea[name='description']").value;
 
+            const ID_entreprise = IDSelect;
             // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
             //console.log(nom, email, CA, description);
 
             //alert(login, password);
-            sendData(nom, email, adresse, site, collaborateurs, creation, CA, description);
+            sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
         });
     });
 
     // moi
 
-    function sendData(nom, email, adresse, site, collaborateurs, creation, CA, description) {
+    function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description) {
 
         try {
-            console.log("post");
+            //console.log("post");
             fetch("http://localhost/Projet_/Projet-dev-web/api/entreprises/update", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    ID_entreprise: 1,
+                    ID_entreprise: ID_entreprise,
                     nom: nom,
-                    email: email,
+                    mail: mail,
                     adresse: adresse,
                     site: site,
                     collaborateurs: collaborateurs,
@@ -337,6 +341,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
                 }),
             })
                 .then(response => {
+                    console.log(response);
                     if (!response.ok) {
                         throw new Error(`Erreur: ${response.status}`);
                     }
@@ -344,13 +349,14 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
                 })
                 .then(text => {
                     console.log(text); // Affiche le texte reçu de la réponse
-
+                    window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
+/*
                     if (text === "true") {
                         window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
                     }
                     else {
                         console.log("La réponse n'est pas true.");
-                    }
+                    }*/
                 })
 
 
@@ -361,10 +367,11 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
     }
 
     // Take over form submission
+    /*
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         sendData();
-    });
+    });*/
 
     // Take over form submission
     document.getElementById("annuler").addEventListener("click", (event) => {
