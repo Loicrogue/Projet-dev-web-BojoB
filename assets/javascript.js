@@ -5,6 +5,7 @@ let secteurs = ["Tous"];
 let localite = ["Toutes"];
 let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
+let selectedID = 0;
 
 let apiUrl = 'http://bojob.fr/api/entreprises/read';
 
@@ -212,6 +213,7 @@ function FillInputsEntreprise(id) {
       return response.json();
     })
     .then((data) => {
+      selectedID = data[id].ID_entreprise;
       document.getElementById("name").value = data[id].nom_entreprise;
       document.getElementById("email").value = data[id].mail;
       document.getElementById("address").value = data[id].adresse;
