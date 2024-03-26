@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-20 21:41:18
+/* Smarty version 4.5.1, created on 2024-03-22 22:38:43
   from 'C:\www\Projet Web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_65fb49ee052987_00522367',
+  'unifunc' => 'content_65fdfa63651977_67569617',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_65fb49ee052987_00522367 (Smarty_Internal_Template $_smarty_tpl) {
+function content_65fdfa63651977_67569617 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -84,7 +84,7 @@ function content_65fb49ee052987_00522367 (Smarty_Internal_Template $_smarty_tpl)
         
         <div class="sectioncontainer" id="sectioncontainer">
 
-            <div class="cadre1" id="0">
+            <div class="cadre1" id="1">
                 <div class="part1_rechercher">
                     <div class="sous_part1_rechercher">
                         <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
@@ -118,7 +118,7 @@ function content_65fb49ee052987_00522367 (Smarty_Internal_Template $_smarty_tpl)
                     <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
                 </div>
             </div>
-
+            
         </div>
 
     </main>
