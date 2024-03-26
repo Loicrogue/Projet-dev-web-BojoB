@@ -189,7 +189,7 @@ function toggleMenu() {
   menu.style.display = (menu.style.display === "block") ? "none" : "block";
 }
 
-function ModifEntreprise(mode, id) {
+function ModifEntreprise(mode, id) { // modes : edit | add
   if (mode == "add") {
     window.location.href = "entreprise/edit";
     localStorage.setItem("editEntrepriseMode", mode);
@@ -248,7 +248,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
 
     if (noteFilter != "Pas de filtre") {
       if (noteFilter == "Décroissant") {
-        console.log("efe");
+
         apiUrl = "http://bojob.fr/api/entreprises/stat?";
       }
       else if (noteFilter == "Croissant")
