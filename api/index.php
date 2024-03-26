@@ -15,27 +15,23 @@ try {
         $url = explode("/", filter_var($_GET['demande'], FILTER_SANITIZE_URL));
 
         $parametreGet = []; // pour get
-        $parametrePost = []; // pour post
+        //$parametrePost = []; // pour post
 
-        if ($_GET != null) {
-            foreach ($_GET as $key => $value) { // pour les parametres des requetes get
-                if ($key != "demande") {
-                    $parametreGet[$key] = $value;
-                }
+        foreach ($_GET as $key => $value) { // pour les parametres des requetes get
+            if ($key != "demande") {
+                $parametreGet[$key] = $value;
             }
         }
 
-        // echo json_encode($_POST, JSON_UNESCAPED_UNICODE);
+        //echo json_encode($_POST, JSON_UNESCAPED_UNICODE);
 
-        if ($_POST != null) {
-            foreach ($_POST as $key => $value) { // pour les parametres des requetes post
-                if ($key != "demande") {
-                    $parametrePost[$key] = $value;
-                }
+
+        /*
+        foreach($_POST as $key => $value) { // pour les parametres des requetes post
+            if ($key != "demande") {
+                $parametrePost[$key] = $value;
             }
-            echo ('prout');
-
-        }
+        }*/
 
 
 
@@ -71,8 +67,11 @@ try {
                         break;
 
                     case "update":
-                        $reqEntreprise = new Entreprise($parametrePost);
+                        //var_dump($_POST);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->update();
+                        
+                        sendResponse($response);
                         break;
 
                     case "evaluate":
@@ -91,10 +90,17 @@ try {
                         //echo json_encode($response, JSON_UNESCAPED_UNICODE);
                         sendResponse($response);
                         break;
-
-                    case "statinv":
+                    
+                    case "byNote":
                         $reqStat = new Entreprise($parametreGet);
-                        $response = $reqStat->statinv();
+                        $response = $reqStat->triNote();
+                        //echo json_encode($response, JSON_UNESCAPED_UNICODE);
+                        sendResponse($response);
+                        break;
+
+                    case "byNoteDesc":
+                        $reqStat = new Entreprise($parametreGet);
+                        $response = $reqStat->triNoteInv();
                         //echo json_encode($response, JSON_UNESCAPED_UNICODE);
                         sendResponse($response);
                         break;
@@ -231,5 +237,6 @@ function sendResponse($response)
 
 function CheckConnexion($Connexion)
 {
+    //var_dump( $Connexion );
     echo $Connexion ? "true" : "false";
 }

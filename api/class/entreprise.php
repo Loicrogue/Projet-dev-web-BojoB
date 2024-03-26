@@ -14,68 +14,129 @@ function sendJSON($infos){ // fonction d'envoi en JSON.
     echo json_encode($infos,JSON_UNESCAPED_UNICODE); // encode en prenant en compte les caractères unicode.
 }*/
 
-class Entreprise extends BdBase {
+class Entreprise extends BdBase
+{
 
-// variable
+    // variable
     private $req;
     private $data;
 
-    private $nom = null;
+    private $nom = null;// update + normal
     private $secteur = NULL;
     private $ville = null;
     private $offre = null;
     private $place_offre = null;
     private $salaire = null;
     private $etat = null;
-    private $description = null;
     private $chemin_logo = null;
     private $chemin_baniere = null;
-    private $ID_entreprise = null;
     private $ID_secteur = null;
     private $ID_ville = null;
+    private $ID_entreprise = null;// update
+    private $description = null;  // update
+    private $CA = null;// update
+    private $mail = null;// update
+    private $site = null;// update
+    private $collaborateurs = null;// update
+    private $creation = null;// update
 
-// constructeur
+    // constructeur
+
     public function __construct($param)
     {
         parent::__construct();
 
-        if(isset($param["nom"])) {
+        //var_dump($_POST);
+
+        if (isset ($param["nom"])) {
             $this->nom = $param["nom"];
         }
 
-        if(isset($param["secteur"])) {
+        if (isset ($param["secteur"])) {
             $this->secteur = $param["secteur"];
         }
 
-        if(isset($param["ville"])) {
+        if (isset ($param["ville"])) {
             $this->ville = $param["ville"];
         }
 
-        if(isset($param["offre"])) {
+        if (isset ($param["offre"])) {
             $this->offre = $param["offre"];
         }
 
-        if(isset($param["place_offre"])) {
+        if (isset ($param["place_offre"])) {
             $this->place_offre = $param["place_offre"];
         }
 
-        if(isset($param["salaire"])) {
+        if (isset ($param["salaire"])) {
             $this->salaire = $param["salaire"];
         }
 
-        if(isset($param["etat"])) {
+        if (isset ($param["etat"])) {
             $this->etat = $param["etat"];
         }
 
-        if(isset($param["note"])) {
+        if (isset ($param["note"])) {
             $this->stat = $param["note"];
         }
+
+        // pour le post
+
+        if (isset ($_POST["ID_entreprise"])) {
+            $this->ID_entreprise = $_POST["ID_entreprise"];
+        }
+        if (isset ($_POST["nom"])) {
+            $this->nom = $_POST["nom"];
+        }
+        if (isset ($_POST["mail"])) {
+            $this->mail = $_POST["mail"];
+        }/*
+      if(isset($_POST["adresse"])) {
+          $this->adresse = $_POST["adresse"];
+      }*/
+        if (isset ($_POST["site"])) {
+            $this->site = $_POST["site"];
+        }/*
+      if(isset($_POST["logo"])) {
+          $this->logo = $_POST["logo"];
+      }
+      if(isset($_POST["banniere"])) {
+          $this->banniere = $_POST["banniere"];
+      }*/
+        if (isset ($_POST["collaborateurs"])) {
+            $this->collaborateurs = $_POST["collaborateurs"];
+        }
+        if (isset ($_POST["creation"])) {
+            $this->creation = $_POST["creation"];
+        }
+        if (isset ($_POST["CA"])) {
+            $this->CA = $_POST["CA"];
+        }
+        if (isset ($_POST["description"])) {
+            $this->description = $_POST["description"];
+        }
+
+        //var_dump($this->description);
+        /*
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+        $this->username = $_POST["login"];
+        $this->password = $_POST["password"];
+*/
+
     }
 
-// méthode de requete
-    public function Read() {
+    // méthode de requete
+    public function Read()
+    {
 
-        
+
         $this->req = "SELECT entreprise.ID_entreprise, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise
         LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
@@ -143,7 +204,11 @@ class Entreprise extends BdBase {
     }
 
 
-    public function update() {  // requete a ajuster dans votre cas
+    public function update()
+    {  // requete a ajuster dans votre cas
+        //var_dump($_POST); // ca marche bien
+
+
         $this->req = 'UPDATE entreprise set 
     
         nom_entreprise = :nom,
@@ -151,15 +216,15 @@ class Entreprise extends BdBase {
         web = :web,
         nb_collab = :nb_collab,
         date_creation = :date_creation,
-        age_moyen = :age_moyen,
+        #age_moyen = :age_moyen,
         CA = :CA,
-        etat = :etat,
-        description_ = :description_:,
-        chemin_logo = :chemin_logo,
-        chemin_banniere = :chemin_baniere
+        #etat = :etat,
+        description_ = :description_
+        #chemin_logo = :chemin_logo,
+        #chemin_banniere = :chemin_baniere
 
         where ID_entreprise = :ID_entreprise;
-        
+        /*
         update localise set
         ID_ville = :ID_ville
         where
@@ -168,30 +233,42 @@ class Entreprise extends BdBase {
         update possede set
         ID_secteur = :ID_secteur
         where
-        ID_entreprise = :ID_entreprise;';
+        ID_entreprise = :ID_entreprise;*/';
 
         $stmt = $this->conn->prepare($this->req);
 
-        $stmt->bindParam(':nom', $this->nom);
-        $stmt->bindParam(':mail', $this->secteur);
-        $stmt->bindParam(':web', $this->ville);
-        $stmt->bindParam(':nb_collab', $this->offre);
-        $stmt->bindParam(':date_creation', $this->place_offre);
+        $stmt->bindParam(':nom', $this->nom, PDO::PARAM_STR);
+        $stmt->bindParam(':mail', $this->mail, PDO::PARAM_STR);
+        $stmt->bindParam(':web', $this->site, PDO::PARAM_STR);
+        $stmt->bindParam(':nb_collab', $this->collaborateurs, PDO::PARAM_INT);
+        $stmt->bindParam(':date_creation', $this->creation, PDO::PARAM_STR);
+        $stmt->bindParam(':description_', $this->description, PDO::PARAM_STR);
+        $stmt->bindParam(':ID_entreprise', $this->ID_entreprise, PDO::PARAM_INT);
+        $stmt->bindParam(':CA', $this->CA, PDO::PARAM_INT);
+        //$stmt->bindParam(':ID_ville', $this->etat);
         $stmt->bindParam(':age_moyen', $this->salaire);
         $stmt->bindParam(':etat', $this->etat);
-        $stmt->bindParam(':description_', $this->description);
-        $stmt->bindParam(':chemin_logo', $this->chemin_logo);
-        $stmt->bindParam(':chemin_baniere', $this->chemin_baniere);
-        $stmt->bindParam(':ID_entreprise', $this->ID_entreprise);
-        $stmt->bindParam(':ID_secteur', $this->ID_secteur);
-        $stmt->bindParam(':ID_ville', $this->ID_ville);
+        $stmt->bindParam(':chemin_logo', $this->etat);
+        $stmt->bindParam(':chemin_baniere', $this->etat);
+/*
+        var_dump($this->nom);
+        var_dump($this->mail);
+        var_dump($this->site);
+        var_dump($this->collaborateurs);
+        var_dump($this->creation);
+        var_dump($this->description);
+        var_dump($this->ID_entreprise);
+        var_dump($this->CA);
+*/
+        
 
         $this->prepaRequete($stmt);
-        return $this->data;
+        return "ok";
     }
 
 
-    public function evaluate() {
+    public function evaluate()
+    {
 
         $this->req = '';
 
@@ -212,7 +289,37 @@ class Entreprise extends BdBase {
         return $this->data;
     }
 
+    public function triNote()
+    { // cette requete a 3 version, voir requete sql
 
+        $this->req = "SELECT count(evaluation.note) as total, avg(evaluation.note) AS moyenne_note,
+        entreprise.nom_entreprise, ville.nom_ville, entreprise.description_
+        
+        from entreprise
+        
+        left join possede on possede.ID_entreprise = entreprise.ID_entreprise
+        left join secteur on possede.ID_secteur = secteur.ID_secteur
+        left join evaluation on evaluation.ID_entreprise = entreprise.ID_entreprise
+        left join localise on localise.ID_entreprise = entreprise.ID_entreprise
+        left join ville on ville.ID_ville = localise.ID_ville
+        
+        group by entreprise.nom_entreprise
+        order by moyenne_note desc, total desc";
+
+        $stmt = $this->conn->prepare($this->req);
+
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':secteur', $this->secteur);
+        $stmt->bindParam(':ville', $this->ville);
+        $stmt->bindParam(':offre', $this->offre);
+        $stmt->bindParam(':place_offre', $this->place_offre);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
 
     public function stat() { // cette requete a 3 version, voir requete sql
 
@@ -238,6 +345,7 @@ class Entreprise extends BdBase {
 
         $stmt = $this->conn->prepare($this->req);
 
+
         $stmt->bindParam(':nom', $this->nom);
         $stmt->bindParam(':secteur', $this->secteur);
         $stmt->bindParam(':ville', $this->ville);
@@ -250,7 +358,8 @@ class Entreprise extends BdBase {
         return $this->data;
     }
 
-    public function statinv() { // cette requete a 3 version, voir requete sql
+
+    public function triNoteInv() { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise
@@ -287,19 +396,19 @@ class Entreprise extends BdBase {
     }
 
 
-// méthode appelé par la méthode requete afin de fonctionner.
-    public function prepaRequete($stmt) {
+    // méthode appelé par la méthode requete afin de fonctionner.
+    public function prepaRequete($stmt)
+    {
 
-        //$pdo = getConnexion();
-        //$stmt = $pdo->prepare($this->req); // on prepare la requete.
-
-        $stmt->execute(); // execution de la requete.
+        try {
+            $stmt->execute(); // execution de la requete.
+        } catch (Exception $e) {
+            var_dump($e);
+        }
         $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $stmt->closeCursor();
     }
 }
-
-
 
 
 
