@@ -23,12 +23,12 @@ function Ajouter() {
   CompteID++;
 };
 
-function templateCompte(CompteID) {
+function templateCompte(CompteID, description, nom, prenom) {
   return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
           <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
-          <p id="nomPrenom">Prénom Nom</p>
+          <p id="nomPrenom">lalala</p>
           <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
       </div>
       <div class="sous_part1_rechercher">
@@ -52,7 +52,7 @@ function templateCompte(CompteID) {
   </div>
   <div class="part2_rechercher">
       <label for="description_rechercher">Description</label>
-      <textarea id="description_rechercher" placeholder="Exemple de texte..." rows="10"></textarea>
+      <textarea id="description_rechercher" placeholder="`+ description + `" rows="10"></textarea>
   </div>
   <div class="part3_rechercher">
       <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
