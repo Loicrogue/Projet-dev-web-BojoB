@@ -1,10 +1,10 @@
 <?php
 session_start();
-
+var_dump($_SESSION);
 header("Access-Control-Allow-Origin: *");
 
 if (!isset ($_SESSION['login'])) {
-    header("Location: http://localhost/Projet_/Projet-dev-web/login.php"); // redirection
+    header("Location: /Projet_/Projet-dev-web/login.php"); // redirection
     exit; // arrêt du script
 }
 ?>
@@ -30,7 +30,7 @@ if (!isset ($_SESSION['login'])) {
                     alt="Home"></a>
             <img src="images/logo.png" alt="logo" class="logo phone">
 
-            <a href="http://localhost/Projet_/Projet-dev-web/entreprise.php" class="pc">Trouver une entreprise</a>
+            <a href="/Projet_/Projet-dev-web/entreprise.php" class="pc">Trouver une entreprise</a>
             <span><a href="#" class="pc">Trouver un job</a></span>
             <a href="#" class="pc">Gérer un profil</a>
             <a href="#" class="pc">Offres enregistrés</a>
@@ -73,7 +73,7 @@ if (!isset ($_SESSION['login'])) {
                        
                         $utilisateur = $_SESSION["login"];
                         echo "<p>Bienvenue, $utilisateur !</p>";
-                        echo '<a href="http://localhost/Projet_/Projet-dev-web/logout.php">Se déconnecter</a>';
+                        echo '<a href="/Projet_/Projet-dev-web/logout.php">Se déconnecter</a>';
                         
                     } else {
                         // Utilisateur non connecté
