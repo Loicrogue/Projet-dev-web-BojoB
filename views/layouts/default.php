@@ -1,10 +1,22 @@
+<?php
+session_start();
+
+header("Access-Control-Allow-Origin: *");
+//var_dump($_SESSION);
+//session_destroy();
+if (!isset ($_SESSION['login'])) {
+    header("Location: /login"); // redirection
+    exit; // arrêt du script
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/styleEntreprise.css">
     <title>BojoB.fr</title>
     <script src="/assets/javascript.js" defer></script>
 </head>

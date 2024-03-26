@@ -29,6 +29,6 @@ if ($params[0] != '') {
         echo "La page demandée n'existe pas";
     }
 } else {
-    header("Location: /entreprise");
+    header("Location: /login");
     exit();
 }

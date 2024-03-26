@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function() {
 function connexion(login, password) {
     try {
         console.log("je suis juste avant le post api");
-        fetch("http://localhost/Projet_/Projet-dev-web/api/connexion", {
+        fetch("/api/connexion", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -75,7 +75,7 @@ function connexion(login, password) {
                 if (text === "true") {
                     //console.log("mais je crois que ca marche !!");
                     //console.log("je change de page");
-                    window.location.replace("http://localhost/Projet_/Projet-dev-web/compte.php");
+                    window.location.replace("/accueil");
                 }
                 else {
                     console.log("La réponse n'est pas true.");

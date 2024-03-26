@@ -7,7 +7,7 @@ let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 let selectedID = 0;
 
-let apiUrl = 'http://bojob.fr/api/entreprises/read';
+let apiUrl = 'https://bojob.fr/api/entreprises/read';
 
 function test() {
   alert("pouet");
@@ -123,7 +123,7 @@ function AddMoreEntreprise(nb) {
 
 function AddFilter(name, table) {
   if (name != "note" && name != "nbpostul") {
-    const url = "http://bojob.fr/api/" + name;
+    const url = "https://bojob.fr/api/" + name;
 
     fetch(url)
       .then((response) => {
@@ -240,7 +240,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     document.getElementById("sectioncontainer").innerHTML = "";
     entrepriseID = 0;
 
-    apiUrl = 'http://bojob.fr/api/entreprises/read?'
+    apiUrl = 'https://bojob.fr/api/entreprises/read?'
 
     secteurFilter = document.getElementById("secteur").value;
     villeFilter = document.getElementById("ville").value;
@@ -249,10 +249,10 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     if (noteFilter != "Pas de filtre") {
       if (noteFilter == "Décroissant") {
 
-        apiUrl = "http://bojob.fr/api/entreprises/stat?";
+        apiUrl = "https://bojob.fr/api/entreprises/stat?";
       }
       else if (noteFilter == "Croissant")
-        apiUrl = "http://bojob.fr/api/entreprises/statinv?";
+        apiUrl = "https://bojob.fr/api/entreprises/statinv?";
     }
     if (secteurFilter != "Tous") {
       apiUrl += ("secteur=" + secteurFilter + "&");
@@ -261,7 +261,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
       apiUrl += ("ville=" + villeFilter + "&");
     }
     if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
-      apiUrl = 'http://bojob.fr/api/entreprises/read';
+      apiUrl = 'https://bojob.fr/api/entreprises/read';
     }
 
     AddMoreEntreprise(5);
@@ -317,7 +317,7 @@ else if (window.location.pathname == "/entreprise/edit") {
 
     try {
       //console.log("post");
-      fetch("http://localhost/Projet_/Projet-dev-web/api/entreprises/update", {
+      fetch("/api/entreprises/update", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -344,14 +344,14 @@ else if (window.location.pathname == "/entreprise/edit") {
         })
         .then(text => {
           console.log(text); // Affiche le texte reçu de la réponse
-          window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
+          window.location.replace("/entreprise");
           /*
-                              if (text === "true") {
-                                  window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
-                              }
-                              else {
-                                  console.log("La réponse n'est pas true.");
-                              }*/
+          if (text === "true") {
+              window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
+          }
+          else {
+              console.log("La réponse n'est pas true.");
+          }*/
         })
 
 
@@ -371,7 +371,7 @@ else if (window.location.pathname == "/entreprise/edit") {
   // Take over form submission
   document.getElementById("annuler").addEventListener("click", (event) => {
     console.log("annuler");
-    window.location.href = "entreprise.php";
+    window.location.href = "/entreprise";
   });
 
   // Take over form submission
@@ -379,8 +379,8 @@ else if (window.location.pathname == "/entreprise/edit") {
 
     if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
       console.log("supprimer");
-      window.location.href = "entreprise.php";
+      window.location.href = "/entreprise";
     }
 
   });
-} l
+}
