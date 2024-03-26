@@ -10,6 +10,6 @@ abstract class Controller{
 
         $content = ob_get_clean();
 
-        require_once(ROOT.'views/layouts/login.php');
+        require_once(ROOT.'views/layouts/default.php');
     }
 }
