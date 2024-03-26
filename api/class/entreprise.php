@@ -80,6 +80,8 @@ class Entreprise extends BdBase
 
         // pour le post
 
+        //var_dump($_POST);
+
         if (isset ($_POST["ID_entreprise"])) {
             $this->ID_entreprise = $_POST["ID_entreprise"];
         }
@@ -151,7 +153,7 @@ class Entreprise extends BdBase
         (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
         (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
         (:salaire IS NULL OR offre_stage.salaire = :salaire) AND
-        (:etat IS NULL OR entreprise.etat = :etat)
+        ('1' IS NULL OR entreprise.etat = '1')
         GROUP BY entreprise.nom_entreprise, offre_stage.nom_stage";
 
         $stmt = $this->conn->prepare($this->req);
@@ -162,7 +164,7 @@ class Entreprise extends BdBase
         $stmt->bindParam(':offre', $this->offre);
         $stmt->bindParam(':place_offre', $this->place_offre);
         $stmt->bindParam(':salaire', $this->salaire);
-        $stmt->bindParam(':etat', $this->etat);
+        //$stmt->bindParam(':etat', $this->etat);
 
         $this->prepaRequete($stmt);
         return $this->data;
@@ -172,31 +174,34 @@ class Entreprise extends BdBase
     public function create()
     {
 
-        $this->req = "INSERT INTO Entreprise VALUES
-        (:nom, :mail, :web, :nb_collab, :date_creation, :age_moyen, :CA, :etat, :description_, :chemin_logo, :chemin_baniere);
+        $this->req = "INSERT INTO Entreprise (nom_entreprise, mail, web, nb_collab, date_creation, age_moyen, CA, etat, description_, chemin_logo, chemin_banniere) 
+        values (:nom, :mail, :web, :nb_collab, :date_creation, '32', :CA, '1', :description_, 'blabla', 'blbblb');";
         
+        /* 
         insert into possede values
         (:ID_entreprise, :ID_secteur);
         
         insert into localise values
         (:ID_entreprise, :ID_ville);";
-
+        */
         $stmt = $this->conn->prepare($this->req);
 
         $stmt->bindParam(':nom', $this->nom);
-        $stmt->bindParam(':mail', $this->secteur);
-        $stmt->bindParam(':web', $this->ville);
-        $stmt->bindParam(':nb_collab', $this->offre);
-        $stmt->bindParam(':date_creation', $this->place_offre);
-        $stmt->bindParam(':age_moyen', $this->salaire);
-        $stmt->bindParam(':etat', $this->etat);
-        $stmt->bindParam(':description_', $this->etat);
-        $stmt->bindParam(':chemin_logo', $this->etat);
-        $stmt->bindParam(':chemin_baniere', $this->etat);
+        $stmt->bindParam(':mail', $this->mail);
+        $stmt->bindParam(':web', $this->site);
+        $stmt->bindParam(':nb_collab', $this->collaborateurs);
+        $stmt->bindParam(':date_creation', $this->creation);
+        //$stmt->bindParam(':age_moyen', $this->salaire);
+        $stmt->bindParam(':CA', $this->CA);
+        $stmt->bindParam(':description_', $this->description);
+        //$stmt->bindParam(':chemin_logo', $this->etat);
+        //$stmt->bindParam(':chemin_banniere', $this->etat);
+        
+        /*
         $stmt->bindParam(':ID_entreprise', $this->etat);
         $stmt->bindParam(':ID_secteur', $this->etat);
         $stmt->bindParam(':ID_ville', $this->etat);
-
+        */
 
         $this->prepaRequete($stmt);
         return $this->data;
@@ -280,12 +285,16 @@ class Entreprise extends BdBase
 
     public function delete()
     {
-
-        $this->req = '';
+        //var_dump("aaaaaa");
+        $this->req = "UPDATE entreprise 
+        SET etat = '0' 
+        where ID_entreprise = :ID_entreprise;";
 
         $stmt = $this->conn->prepare($this->req);
+        $stmt->bindParam(':ID_entreprise', $this->ID_entreprise);
 
         $this->prepaRequete($stmt);
+
         return $this->data;
     }
 

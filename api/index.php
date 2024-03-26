@@ -62,7 +62,7 @@ try {
                         break;
 
                     case "create":
-                        $reqEntreprise = new Entreprise($parametre);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->create();
                         break;
 
@@ -80,7 +80,7 @@ try {
                         break;
 
                     case "delete":
-                        $reqEntreprise = new Entreprise($parametre);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->delete();
                         break;
 

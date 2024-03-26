@@ -2,12 +2,10 @@
 session_start();
 
 header("Access-Control-Allow-Origin: *");
-var_dump($_SESSION);
-//session_destroy();
-if(!isset($_SESSION['login']))
-{
-header("Location: http://localhost/Projet_/Projet-dev-web/login.php"); // redirection
-exit; // arrêt du script
+
+if (!isset ($_SESSION['login'])) {
+    header("Location: http://localhost/Projet_/Projet-dev-web/login.php"); // redirection
+    exit; // arrêt du script
 }
 ?>
 
@@ -32,11 +30,12 @@ exit; // arrêt du script
                     alt="Home"></a>
             <img src="images/logo.png" alt="logo" class="logo phone">
 
-            <a href="#" class="pc">Trouver une entreprise</a>
+            <a href="http://localhost/Projet_/Projet-dev-web/entreprise.php" class="pc">Trouver une entreprise</a>
             <span><a href="#" class="pc">Trouver un job</a></span>
             <a href="#" class="pc">Gérer un profil</a>
             <a href="#" class="pc">Offres enregistrés</a>
-            <a href="#" id="open-popup"><img id="tet" src="images/settings.png" alt="Settings" class="rotating-image settings-button"></a>
+            <a href="#" id="open-popup"><img id="tet" src="images/settings.png" alt="Settings"
+                    class="rotating-image settings-button"></a>
         </nav>
 
         <div class="menu phone" id="menu">
@@ -57,25 +56,38 @@ exit; // arrêt du script
 
         <!-- debut du test -->
 
-        
+
 
         <div class="popup" id="popup">
             <div class="popup__inner">
                 <header class="popup__header">
                     <kbd>esc</kbd><a href="#" id="popup__close" class="popup__close"></a>
                 </header>
-                <!--
-    
-    -->
                 <section>
+                    <h2 class="profile__name">test</h2>
 
-                    <h2 class="profile__name">Bart Veneman</h2>
+                    <?php
+
+                    if (isset ($_SESSION['login'])) {
+                        // Utilisateur connecté
+                       
+                        $utilisateur = $_SESSION["login"];
+                        echo "<p>Bienvenue, $utilisateur !</p>";
+                        echo '<a href="http://localhost/Projet_/Projet-dev-web/logout.php">Se déconnecter</a>';
+                        
+                    } else {
+                        // Utilisateur non connecté
+                        //echo "<p>Vous n'êtes pas connecté.</p>";
+                        //echo '<a href="connexion.php">Se connecter</a>';
+                        //header("Location: http://localhost/Projet_/Projet-dev-web/login.php");
+                    }
+                    ?>
 
                 </section>
             </div><!-- /popup__inner -->
         </div><!-- /popup -->
 
-<!-- fin du test -->
+        <!-- fin du test -->
 
     </header>
 

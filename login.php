@@ -1,6 +1,7 @@
 <?php
 header("Access-Control-Allow-Origin: *"); // ressource accessible par n'importe quelle origine.
 session_start();
+//var_dump($_SESSION);
 
 //var_dump($_SESSION);
 ?>

@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="assets/styleEntreprise.css">
   <title>BojoB.fr</title>
   <script src="assets/javascript.js" defer></script>
+  <script src="assets/addEntreprise.js" defer></script>
+  <script src="assets/deleteEntreprise.js" defer></script>
 </head>
 
 <body>

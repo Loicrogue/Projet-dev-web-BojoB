@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="assets/styleEntreprise.css">
   <title>BojoB.fr</title>
   <script src="assets/javascript.js" defer></script>
+  
 
 </head>
 

@@ -30,7 +30,7 @@ topOffres();
 function topEntreprise() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "http://localhost/Projet/api/entreprises/stat");
+    req.open("GET", "http://localhost/Projet_/Projet-dev-web/api/entreprises/stat");
     req.send();
     req.responseType = "json";
 
@@ -68,7 +68,7 @@ function topEntreprise() {
 function topOffres() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "http://localhost/Projet_/Projet-dev-web/api/stat");
+    req.open("GET", "http://localhost/Projet_/Projet-dev-web/api/offres/stat");
     req.send();
     req.responseType = "json";
 
@@ -76,7 +76,9 @@ function topOffres() {
       if (req.readyState == 4 && req.status == 200) {
 
         let data = req.response;
+        console.log("aaa");
         console.log(data);
+        console.log("bbb");
 
         
         let nom1 = document.getElementById("entreprise1");

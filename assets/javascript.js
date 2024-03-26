@@ -6,7 +6,7 @@ let localite = ["Toutes"];
 let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 
-let IDSelect = 0;
+let IDSelect;
 
 let apiUrl = 'http://localhost/Projet_/Projet-dev-web/api/entreprises/read';
 
@@ -230,7 +230,7 @@ function FillInputsEntreprise(id) {
 }
 
 // Chercher entreprise
-if (window.location.pathname == "/Projet_/Projet-dev-web/Entreprise.php") {
+if (window.location.pathname == "/Projet_/Projet-dev-web/entreprise.php") {
     AddFilter("secteur", secteurs);
     AddFilter("ville", localite);
     AddFilter("note", note);
@@ -290,30 +290,35 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
 
     document.addEventListener("DOMContentLoaded", function () {
         const form = document.querySelector("form");
+        
 
-        form.addEventListener("submit", function (event) {
-            event.preventDefault(); // Empêche l'envoi du formulaire par défaut
+        if (localStorage.getItem("editEntrepriseMode") == "edit") {
+            alert("tg je modif");
+            form.addEventListener("submit", function (event) {
+                event.preventDefault(); // Empêche l'envoi du formulaire par défaut
 
-            //const ID = localStorage.getItem("selectedEntrepriseID");
+                //const ID = localStorage.getItem("selectedEntrepriseID");
 
-            const nom = form.querySelector("input[name='Nom']").value;
-            const mail = form.querySelector("input[type='email']").value;
-            const adresse = form.querySelector("input[name='adresse']").value;
-            const site = form.querySelector("input[name='site']").value;
-            //const logo = form.querySelector("input[name='logo']").value;
-            //const banniere = form.querySelector("input[name='banniere']").value;
-            const collaborateurs = form.querySelector("input[name='collaborateur']").value;
-            const creation = form.querySelector("input[name='creation']").value;
-            const CA = form.querySelector("input[name='CA']").value;
-            const description = form.querySelector("textarea[name='description']").value;
+                const nom = form.querySelector("input[name='Nom']").value;
+                const mail = form.querySelector("input[type='email']").value;
+                const adresse = form.querySelector("input[name='adresse']").value;
+                const site = form.querySelector("input[name='site']").value;
+                //const logo = form.querySelector("input[name='logo']").value;
+                //const banniere = form.querySelector("input[name='banniere']").value;
+                const collaborateurs = form.querySelector("input[name='collaborateur']").value;
+                const creation = form.querySelector("input[name='creation']").value;
+                const CA = form.querySelector("input[name='CA']").value;
+                const description = form.querySelector("textarea[name='description']").value;
 
-            const ID_entreprise = IDSelect;
-            // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
-            //console.log(nom, email, CA, description);
+                const ID_entreprise = IDSelect;
+                // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
+                //console.log(nom, email, CA, description);
 
-            //alert(login, password);
-            sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
-        });
+                //alert(login, password);
+                sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
+            });
+        }
+
     });
 
     // moi
@@ -350,13 +355,13 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
                 .then(text => {
                     console.log(text); // Affiche le texte reçu de la réponse
                     window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
-/*
-                    if (text === "true") {
-                        window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
-                    }
-                    else {
-                        console.log("La réponse n'est pas true.");
-                    }*/
+                    /*
+                                        if (text === "true") {
+                                            window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
+                                        }
+                                        else {
+                                            console.log("La réponse n'est pas true.");
+                                        }*/
                 })
 
 
@@ -383,9 +388,11 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
     document.getElementById("supprimer").addEventListener("click", (event) => {
 
         if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
-            console.log("supprimer");
+            console.log("c moiii : ", IDSelect);
+            deleteEntreprise(IDSelect);
             window.location.href = "entreprise.php";
-        }
 
+            
+        }
     });
 }
