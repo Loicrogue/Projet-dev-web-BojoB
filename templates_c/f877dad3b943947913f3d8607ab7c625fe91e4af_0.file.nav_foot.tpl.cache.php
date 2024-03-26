@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-19 09:58:59
+/* Smarty version 4.5.1, created on 2024-03-20 10:39:03
   from 'C:\www\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_65f953d3911458_25291525',
+  'unifunc' => 'content_65faaeb70b7ce5_10035930',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'f877dad3b943947913f3d8607ab7c625fe91e4af' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\templates\\nav_foot.tpl',
-      1 => 1710838738,
+      1 => 1710927540,
       2 => 'file',
     ),
   ),
@@ -20,8 +20,8 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_65f953d3911458_25291525 (Smarty_Internal_Template $_smarty_tpl) {
-$_smarty_tpl->compiled->nocache_hash = '27591124965f953d38d2651_25920378';
+function content_65faaeb70b7ce5_10035930 (Smarty_Internal_Template $_smarty_tpl) {
+$_smarty_tpl->compiled->nocache_hash = '154866955865faaeb6c844c2_74222864';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -50,7 +50,7 @@ $_smarty_tpl->compiled->nocache_hash = '27591124965f953d38d2651_25920378';
           <img src="images/logo.png" alt="logo" class="logo phone">
     
           <a href="#" class="pc">Trouver une entreprise</a>
-          <a href="#" class="pc actif">Trouver un job</a>
+          <a href="#" class="pc">Trouver un job</a>
           <a href="#" class="pc">Gérer un profil</a>
           <a href="#" class="pc">Offres enregistrés</a>
     
