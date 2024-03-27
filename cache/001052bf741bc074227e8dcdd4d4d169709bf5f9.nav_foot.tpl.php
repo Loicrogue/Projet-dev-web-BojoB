@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 10:41:01
+/* Smarty version 4.5.1, created on 2024-03-27 11:35:42
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6603e9adb491b9_14432558',
+  'unifunc' => 'content_6603f67ed574a6_19448045',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6603e9adb491b9_14432558 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6603f67ed574a6_19448045 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -63,7 +63,7 @@ function content_6603e9adb491b9_14432558 (Smarty_Internal_Template $_smarty_tpl)
 
     <div class="sectioncontainer">                <!-- Début -->
     <h1>Rechercher un compte</h1>
-       <div class="sectioncontainer"> <!-- Début -->
+       <div class="sectioncontainer1"> <!-- Début -->
     <main>
         <form id="form_recherche">
             <div class="search-container">
@@ -82,7 +82,7 @@ function content_6603e9adb491b9_14432558 (Smarty_Internal_Template $_smarty_tpl)
             <button id="Ajouter" onclick="Ajouter()">Ajouter un compte</button>
         </div>
         
-        <div class="sectioncontainer" id="sectioncontainer">
+        <div class="sectioncontainer2" id="sectioncontainer2">
 
             <div class="cadre1" id="1">
                 <div class="part1_rechercher">
@@ -99,7 +99,7 @@ function content_6603e9adb491b9_14432558 (Smarty_Internal_Template $_smarty_tpl)
                         <div class="sous_sous_part1_rechercher">
                             <div class="part_mail">
                                 <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
-                                <p><input type="text" id="mail_rechercher" placeholder="ex : prenom.nom@exemple.fr"></p>
+                                <p><input type="text" id="mail_rechercher" placeholder="prenom.nom@exemple.fr"></p>
                             </div>
                             <div>
                                 <p><input type="text" id="age_rechercher" placeholder="age : 18 ans"></p>

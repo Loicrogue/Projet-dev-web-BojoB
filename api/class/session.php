@@ -1,6 +1,6 @@
 <?php
 session_start();
-var_dump($_SESSION);
+//var_dump($_SESSION);
 require_once("./class/BdBase.php");
 
 class Authentication extends BdBase 
@@ -34,23 +34,17 @@ class Authentication extends BdBase
 
 
         if ($this->Login()) {
-            //$_SESSION['user'] = true;
+            
             // Authentification reussie, vous pouvez rediriger l'utilisateur vers une page securisee, par exemple.
             $_SESSION['login'] = $this->username;
-            var_dump($_SESSION);
-
-            //echo $_SESSION['ID_User'];
-            //var_dump($_SESSION['login']); 
             
             return true;
 
         } else {
             // Authentification echouee
-            //$_SESSION['user'] = false;
             
             return false;
         }
-        //Login($this->username, $this->password);
     }
 
 
@@ -68,6 +62,10 @@ class Authentication extends BdBase
     
         // Verifier si le mot de passe est correct
         if ($user['Mot_de_passe'] == $this->password) {
+
+            $_SESSION['type_utilisateur'] = $user['type_utilisateur'];
+            //$_SESSION['type_utilisateur'] = $user['type_utilisateur'];
+
             $this->data = $user;
             //$_SESSION['ID_User'] = $stmt->fetch()["ID_utilisateur"];
             

@@ -43,7 +43,9 @@ try {
                 require_once ("./class/session.php");
 
                 $reqConnexion = new Authentication(); // parametre a verifier ca amrche
+
                 $Connexion = $reqConnexion->connexion(); // mais pas la
+
                 CheckConnexion($Connexion);
 
 
