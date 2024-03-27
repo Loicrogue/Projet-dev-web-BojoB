@@ -358,7 +358,7 @@ label
     margin: 0% 0% 0% 5%;
 }
 
-#crayon1
+.crayon
 {
     margin-left: 5%;
 }
@@ -411,7 +411,7 @@ label
 
 .part3_rechercher{
     margin: 1.4% 1.4% 0% 0%;
-    display: none;
+    display: block;
 }
 
 /*============Modifier un compte============*/
@@ -449,7 +449,7 @@ label
     margin: 5% 5% 0% 5%;
 }
 
-#nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
+.nom_modif_cree, .prenom_modif_cree, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
 {
     width: 88%;
     height: 30px;
@@ -508,8 +508,8 @@ label
     outline: 2px solid #000000;
 }
 
-#nom:focus-within, 
-#prenom:focus-within, 
+.nom_modif_cree:focus-within, 
+.prenom_modif_cree:focus-within, 
 #age:focus-within, 
 #email:focus-within, 
 #mdp:focus-within, 
@@ -669,7 +669,7 @@ input:not([type="file"]){
         flex-direction: column;
     }
 
-    #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
+    .nom_modif_cree, .prenom_modif_cree, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
     {
         width: 95%;
     }
@@ -823,7 +823,7 @@ input:not([type="file"]){
         margin: 5% 5% 0% 5%;
     }
 
-    #nom, #prenom, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
+    .nom_modif_cree, .prenom_modif_cree, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
     {
         width: 95%;
     }

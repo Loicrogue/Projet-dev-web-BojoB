@@ -115,6 +115,7 @@ class Entreprise extends BdBase
         if (isset ($_POST["description"])) {
             $this->description = $_POST["description"];
         }
+        
 
         //var_dump($this->description);
         /*

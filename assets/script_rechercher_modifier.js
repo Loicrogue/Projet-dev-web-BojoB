@@ -37,13 +37,14 @@ function Ajouter() {
   CompteID++;
 };*/
 
-function templateCompte(description, nom, prenom, mail, age, user) {
+function templateCompte(id, description, nom, prenom, mail, age, user) {
+  console.log("XXXXX", id);
   return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
           <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
           <p id="nomPrenom">`+ nom + ` ` + prenom + `</p>
-          <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
+          
       </div>
       <div class="sous_part1_rechercher">
           <div>
@@ -69,7 +70,7 @@ function templateCompte(description, nom, prenom, mail, age, user) {
       <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
   </div>
   <div class="part3_rechercher">
-      <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
+      <img src="images/crayon.png" class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
   </div>
   `;
 }
@@ -109,7 +110,7 @@ function AddCompte() {
             console.log("ca marche pas");
         }
 
-        template.innerHTML = templateCompte(data[CompteID].description_, data[CompteID].nom, data[CompteID].prenom, data[CompteID].mail, data[CompteID].age, type_user);
+        template.innerHTML = templateCompte(CompteID, data[CompteID].description_, data[CompteID].nom, data[CompteID].prenom, data[CompteID].mail, data[CompteID].age, type_user);
         //template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
        
         dest.appendChild(template);
@@ -267,16 +268,15 @@ function ModifCompte(mode, id) { // modes : edit | add
     console.log("Entering company creator")
   }
   else if (mode == "edit") {
-    window.location.href = "entreprise/edit";
-    localStorage.setItem("editEntrepriseMode", mode);
-    localStorage.setItem("selectedEntrepriseID", id);
+    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
+    localStorage.setItem("editCompteMode", mode);
+    localStorage.setItem("selectedCompteID", id);
     console.log("Entering editor of company " + id)
   }
   else {
     console.log("Error : No mode selected");
   }
 }
-
 
 
 function FillInputsCompte(id) {
@@ -287,23 +287,20 @@ function FillInputsCompte(id) {
     })
     .then((data) => {
       CompteID = data[id].ID_entreprise;
-      document.getElementById("name").value = data[id].nom_entreprise;
+      document.getElementById("name").value = data[id].nom;
+      document.getElementById("name2").value = data[id].prenom;
       document.getElementById("email").value = data[id].mail;
-      document.getElementById("address").value = data[id].adresse;
-      document.getElementById("website").value = data[id].Web;
-      // document.getElementById("logo").file   = data[id].chemin_logo;
-      // document.getElementById("banner").value = data[id].chemin_banniere;
-      document.getElementById("collab").value = data[id].nb_collab;
-      document.getElementById("creationdate").value = data[id].date_creation;
-      // document.getElementById("avgage").value = data[id].nb_candidature;
-      document.getElementById("revenue").value = data[id].CA;
-      document.getElementById("description2").value = data[id].description_;
+      document.getElementById("age").value = data[id].age;
+      document.getElementById("typeCompte").value = data[id].type_utilisateur;
+      // document.getElementById("").file   = data[id].;
+      document.getElementById("mdp").value = data[id].Mot_de_passe;
+      document.getElementById("description_modif").value = data[id].description_;
     });
 }
 
 
 
-// Chercher entreprise
+// Chercher entreprise TU DOIS VOIR ICI POUR LES FILTRES LOIC ET DEMANDE A ARNAUD OU MOI SI TU COMPREND PAS
 if (window.location.pathname == "/entreprise/index" || window.location.pathname == "/entreprise") {
   AddFilter("secteur", secteurs);
   AddFilter("ville", localite);
@@ -348,15 +345,15 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
 
 
 // Modifier / Créer entreprise
-else if (window.location.pathname == "/entreprise/edit") {
-  console.log("mode : " + localStorage.getItem("editEntrepriseMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
+else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php") {
+  console.log("mode : " + localStorage.getItem("editCompteMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
 
   if (localStorage.getItem("editCompteMode") == "edit") {
-    document.getElementById("edittitle").textContent = "Modifier une entreprise";
-    FillInputsEntreprise(localStorage.getItem("selectedEntrepriseID"));
+    document.getElementById("edittitle").textContent = "Modifier un compte";
+    FillInputsCompte(localStorage.getItem("selectedCompteID"));
   }
   else
-    document.getElementById("edittitle").textContent = "Créer une entreprise";
+    document.getElementById("edittitle").textContent = "Créer un compte";
 
   const form = document.querySelector("#form_modif");
   // moi
@@ -364,7 +361,7 @@ else if (window.location.pathname == "/entreprise/edit") {
   document.addEventListener("DOMContentLoaded", function () {
     const form = document.querySelector("form");
 
-    /*
+    
     form.addEventListener("submit", function (event) {
       event.preventDefault(); // Empêche l'envoi du formulaire par défaut
 
@@ -387,7 +384,7 @@ else if (window.location.pathname == "/entreprise/edit") {
 
       //alert(login, password);
       sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
-    });*/
+    });
   });
 
 

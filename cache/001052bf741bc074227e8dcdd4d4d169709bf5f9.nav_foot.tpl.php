@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 15:27:28
+/* Smarty version 4.5.1, created on 2024-03-27 16:37:29
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_66042cd07de7c9_05191332',
+  'unifunc' => 'content_66043d39ed9d67_45323086',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_66042cd07de7c9_05191332 (Smarty_Internal_Template $_smarty_tpl) {
+function content_66043d39ed9d67_45323086 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -27,7 +27,7 @@ function content_66042cd07de7c9_05191332 (Smarty_Internal_Template $_smarty_tpl)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="stylesheet" href="assets/style_rechercher_modifier.css">
-    <title>Bojob - Modifier un compte</title>
+    <title>Bojob - </title>
     <script src="assets/script_rechercher_modifier.js" defer></script>
 
 </head>
@@ -62,19 +62,22 @@ function content_66042cd07de7c9_05191332 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Modifier un compte</h1>
+    <h1></h1>
        <div class="sectioncontainer">                <!-- Début -->
+    
+    <p id="edittitle" titre a voir </p>
     <main>
+        
         <form action="" method="POST" id="form_modif">
             <div class="cadre2">
                 <div class="part1_modif">
                     <div>
                         <label for="nom">Nom</label>
-                        <input type="text" id="nom">
+                        <input type="text" class="nom_modif_cree" id="name">
                     </div>
                     <div>
                         <label for="prenom">Prénom</label>
-                        <input type="text" id="prenom">
+                        <input type="text" class="prenom_modif_cree" id="name2">
                     </div>
                     <div>
                         <label for="age">Age</label>
