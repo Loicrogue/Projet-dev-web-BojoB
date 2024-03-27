@@ -25,6 +25,7 @@ try {
 
         //echo json_encode($_POST, JSON_UNESCAPED_UNICODE);
 
+
         /*
         foreach($_POST as $key => $value) { // pour les parametres des requetes post
             if ($key != "demande") {
@@ -42,9 +43,7 @@ try {
                 require_once ("./class/session.php");
 
                 $reqConnexion = new Authentication(); // parametre a verifier ca amrche
-
                 $Connexion = $reqConnexion->connexion(); // mais pas la
-
                 CheckConnexion($Connexion);
 
 
@@ -61,13 +60,16 @@ try {
                         break;
 
                     case "create":
-                        $reqEntreprise = new Entreprise($parametre);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->create();
                         break;
 
                     case "update":
-                        $reqEntreprise = new Entreprise($parametre);
+                        //var_dump($_POST);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->update();
+                        
+                        sendResponse($response);
                         break;
 
                     case "evaluate":
@@ -76,13 +78,27 @@ try {
                         break;
 
                     case "delete":
-                        $reqEntreprise = new Entreprise($parametre);
+                        $reqEntreprise = new Entreprise($parametreGet);
                         $response = $reqEntreprise->delete();
                         break;
 
                     case "stat":
                         $reqStat = new Entreprise($parametreGet);
                         $response = $reqStat->stat();
+                        //echo json_encode($response, JSON_UNESCAPED_UNICODE);
+                        sendResponse($response);
+                        break;
+                    
+                    case "byNote":
+                        $reqStat = new Entreprise($parametreGet);
+                        $response = $reqStat->triNote();
+                        //echo json_encode($response, JSON_UNESCAPED_UNICODE);
+                        sendResponse($response);
+                        break;
+
+                    case "byNoteDesc":
+                        $reqStat = new Entreprise($parametreGet);
+                        $response = $reqStat->triNoteInv();
                         //echo json_encode($response, JSON_UNESCAPED_UNICODE);
                         sendResponse($response);
                         break;
@@ -143,16 +159,7 @@ try {
                 if (empty ($url[1])) {
 
                     require_once ("./class/pilotes.php");
-                    switch ($url[1]) {
-                        case "read":
-                            $reqPilotes = new Pilote($parametreGet);
-                            $response = $reqPilotes->Read();
-                            sendResponse($response);    
-                            break;
 
-                        default:
-                        throw new Exception("Erreur de requete.");
-                    }
 
 
                 } else {
@@ -228,5 +235,6 @@ function sendResponse($response)
 
 function CheckConnexion($Connexion)
 {
+    //var_dump( $Connexion );
     echo $Connexion ? "true" : "false";
 }
