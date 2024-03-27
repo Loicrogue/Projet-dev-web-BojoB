@@ -143,7 +143,16 @@ try {
                 if (empty ($url[1])) {
 
                     require_once ("./class/pilotes.php");
+                    switch ($url[1]) {
+                        case "read":
+                            $reqPilotes = new Pilote($parametreGet);
+                            $response = $reqPilotes->Read();
+                            sendResponse($response);    
+                            break;
 
+                        default:
+                        throw new Exception("Erreur de requete.");
+                    }
 
 
                 } else {
