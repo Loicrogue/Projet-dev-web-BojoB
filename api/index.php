@@ -156,19 +156,21 @@ try {
                 }
                 break;
 
-
+            
             case "pilotes": // recherche pilote
-                if (empty ($url[1])) {
-
-                    require_once ("./class/pilotes.php");
-
-
-
-                } else {
-                    throw new Exception("Vous n'avez pas renseigné le numéro de formation");
-                }
-                break;
-
+                require_once ("./class/pilotes.php");
+                
+                require_once ("./class/entreprise.php");
+                switch ($url[1]) {
+                        case "read":
+                            $reqPilote = new Pilote($parametreGet);
+                            $response = $reqPilote->Read();
+                            sendResponse($response);
+                            break;
+                        default:
+                        throw new Exception("Erreur de requete.");
+                    }
+                    break;
 
             case "etudiants": // recherche etudiant
                 if (empty ($url[1])) {

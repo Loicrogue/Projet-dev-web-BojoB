@@ -20,7 +20,7 @@
             </div>
         </form>
         <div class="addCompte">
-            <button id="Ajouter" onclick="Ajouter()">Ajouter un compte</button>
+            <button id="Ajouter" onclick="AddMoreCompte(5)">Ajouter un compte</button>
         </div>
         
         <div class="sectioncontainer2" id="sectioncontainer2">

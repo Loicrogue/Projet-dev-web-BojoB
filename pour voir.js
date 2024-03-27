@@ -234,6 +234,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
   AddFilter("ville", localite);
   AddFilter("note", note);
   AddMoreEntreprise(5);
+  
 
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page

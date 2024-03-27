@@ -1,13 +1,20 @@
-let entrepriseID = 0;
-let userPerms = 2; // 0 = Etudiant, 1 = Pilote, 2 = Admin
 
+
+function toggleMenu() {
+  var menu = document.getElementById("menu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+//let entrepriseID = 0;
+let userPerms = 2; // 0 = Etudiant, 1 = Pilote, 2 = Admin
+/*
 let secteurs = ["Tous"];
 let localite = ["Toutes"];
 let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 let IDSelect = 0;
-
-let apiUrl = '/Projet/Projet-dev-web/api/entreprises/pilotes';
+*/
+let apiUrl = '/Projet_/Projet-dev-web/api/pilotes/read';
 
 /*Changer de page*/
 function Modifier() {
@@ -18,23 +25,24 @@ function Annuler() {
   window.location.href = "rechercher_compte.php";
 };
 
-let CompteID = 2;
+let CompteID = 0;
+/*
 function Ajouter() {
-  const dest = document.getElementById("sectioncontainer");
+  const dest = document.getElementById("sectioncontainer2");
   const template = document.createElement("div");
   template.className = "cadre1";
   template.id = CompteID;
   template.innerHTML = templateCompte(CompteID, "test", "test", "tesaat", "@tamere", 422, 'je suis un user');
   dest.appendChild(template);
   CompteID++;
-};
+};*/
 
-function templateCompte(CompteID, description, nom, prenom, mail, age, user) {
+function templateCompte(description, nom, prenom, mail, age, user) {
   return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
           <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
-          <p id="nomPrenom">`+ nom, prenom +`</p>
+          <p id="nomPrenom">`+ nom + ` ` + prenom + `</p>
           <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
       </div>
       <div class="sous_part1_rechercher">
@@ -45,10 +53,10 @@ function templateCompte(CompteID, description, nom, prenom, mail, age, user) {
           <div class="sous_sous_part1_rechercher">
               <div class="part_mail">
                   <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
-                  <p>Mail : `+ mail +`</p>
+                  <p>Mail : `+ mail + `</p>
               </div>
               <div>
-                  <p> Age : `+ age + `</p>
+                  <p> Age : `+ parseInt(age) + `</p>
               </div>
               <div>
                   <p>Type d'utilisateur : `+ user + `</p>
@@ -58,7 +66,7 @@ function templateCompte(CompteID, description, nom, prenom, mail, age, user) {
   </div>
   <div class="part2_rechercher">
       <label for="description_rechercher">Description</label>
-      <textarea id="description_rechercher" placeholder="`+ description + `" rows="10"></textarea>
+      <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
   </div>
   <div class="part3_rechercher">
       <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
@@ -74,30 +82,52 @@ function AddCompte() {
       return response.json();
     })
     .then((data) => {
-      const dest = document.getElementById("sectioncontainer");
-      const template = document.createElement("section");
-      template.setAttribute("id", "entreprise" + entrepriseID)
+      //console.log(data);
+      const dest = document.getElementById("sectioncontainer2");
+      const template = document.createElement("div");
+      template.className = "cadre1";
+      //template.setAttribute("id", "entreprise" + CreateID);
 
       try {
-        template.innerHTML = templateCompte(CompteID, "test", "test", "tesaat", "@tamere", 422, 'je suis un user');
+        let type_user;
+
+        switch (parseInt(data[CompteID].type_utilisateur)) {
+
+          case 0:
+            type_user = "Etudiant";
+            break;
+
+          case 1:
+            type_user = "Pilote";
+            break;
+
+          case 2:
+            type_user = "Admin";
+            break;
+
+          default:
+            console.log("ca marche pas");
+        }
+
+        console.log(CompteID);
+        template.innerHTML = templateCompte(data[CompteID].description_, data[CompteID].nom, data[CompteID].prenom, data[CompteID].mail, data[CompteID].age, type_user);
+        //template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
+       
+        dest.appendChild(template);
+        CheckPerms(CompteID);
+        CompteID++;
+
       } catch (error) {
         return;
       }
-      dest.appendChild(template);
-      let j = entrepriseID
-      setTimeout(function () {
-        AddStars(Math.floor(data[j].moyenne_note), j);
 
-      }, 10);
-      CheckPerms(entrepriseID);
-      entrepriseID++;
     });
 }
 
 
 function AddMoreCompte(nb) {
   for (let i = 0; i < nb; i++) {
-    AddEntreprise();
+    AddCompte();
   }
 }
 
@@ -136,20 +166,23 @@ function AddFilter(name, table) {
 
 }
 
-function CheckPerms(entrepriseID) {
+function CheckPerms(CompteID) {
   switch (userPerms) {
     case 0: // Etudiant 
-      document.getElementById("edit" + entrepriseID).className = "hidden";
-      document.getElementById("addbtn").className = "hidden";
+      //document.getElementById("edit" + CompteID).className = "hidden";
+      //document.getElementById("addbtn").className = "hidden";
       break;
     case 1: // Pilote
-      document.getElementById("edit" + entrepriseID).className = "hidden";
-      document.getElementById("addbtn").className = "hidden";
+      //document.getElementById("edit" + CompteID).className = "hidden";
+      //document.getElementById("addbtn").className = "hidden";
       break;
     case 2: // Admin
-      document.getElementById("edit" + entrepriseID).className = "icon";
-      document.getElementById("addbtn").className = "addbtn";
+      //document.getElementById("edit" + CompteID).className = "icon";
+      //document.getElementById("addbtn").className = "addbtn";
       break;
+    
+    default:
+      return;
   }
 }
 
@@ -157,13 +190,8 @@ function CheckPerms(entrepriseID) {
 window.onclick = e => {
   const regexEdit = /edit\d/;
   if (regexEdit.test(e.target.id)) {
-    ModifEntreprise("edit", e.target.id.replace(/^\D+/g, ''));
+    ModifCompte("edit", e.target.id.replace(/^\D+/g, ''));
   }
-}
-
-function toggleMenu() {
-  var menu = document.getElementById("menu");
-  menu.style.display = (menu.style.display === "block") ? "none" : "block";
 }
 
 /*
@@ -210,42 +238,46 @@ function FillInputsEntreprise(id) {
 
 
 // Chercher entreprise
-if (window.location.pathname == "/entreprise/index" || window.location.pathname == "/entreprise") {
-  AddFilter("secteur", secteurs);
-  AddFilter("ville", localite);
-  AddFilter("note", note);
-  AddMoreEntreprise(5);
+if (window.location.pathname == "http://localhost/Projet_/Projet-dev-web/rechercher_compte.php?" || window.location.pathname == "http://localhost/Projet_/Projet-dev-web/rechercher_compte.php?") {
 
-  document.getElementById("form").addEventListener('change', function () {
-    // Reset la page
-    document.getElementById("sectioncontainer").innerHTML = "";
-    entrepriseID = 0;
-
-    apiUrl = 'https://bojob.fr/api/entreprises/read?'
-
-    secteurFilter = document.getElementById("secteur").value;
-    villeFilter = document.getElementById("ville").value;
-    noteFilter = document.getElementById("note").value;
-
-    if (noteFilter != "Pas de filtre") {
-      if (noteFilter == "Décroissant") {
-
-        apiUrl = "https://bojob.fr/api/entreprises/stat?";
+  /*
+    AddFilter("secteur", secteurs);
+    AddFilter("ville", localite);
+    AddFilter("note", note);
+    */
+  AddMoreCompte(5);
+  /*
+    document.getElementById("form").addEventListener('change', function () {
+      // Reset la page
+      document.getElementById("sectioncontainer2").innerHTML = "";
+      //entrepriseID = 0;
+  
+      /*
+      apiUrl = 'https://bojob.fr/api/entreprises/read?'
+      
+      secteurFilter = document.getElementById("secteur").value;
+      villeFilter = document.getElementById("ville").value;
+      noteFilter = document.getElementById("note").value;
+  
+      if (noteFilter != "Pas de filtre") {
+        if (noteFilter == "Décroissant") {
+  
+          apiUrl = "https://bojob.fr/api/entreprises/stat?";
+        }
+        else if (noteFilter == "Croissant")
+          apiUrl = "https://bojob.fr/api/entreprises/statinv?";
       }
-      else if (noteFilter == "Croissant")
-        apiUrl = "https://bojob.fr/api/entreprises/statinv?";
-    }
-    if (secteurFilter != "Tous") {
-      apiUrl += ("secteur=" + secteurFilter + "&");
-    }
-    if (villeFilter != "Toutes") {
-      apiUrl += ("ville=" + villeFilter + "&");
-    }
-    if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
-      apiUrl = 'https://bojob.fr/api/entreprises/read';
-    }
+      if (secteurFilter != "Tous") {
+        apiUrl += ("secteur=" + secteurFilter + "&");
+      }
+      if (villeFilter != "Toutes") {
+        apiUrl += ("ville=" + villeFilter + "&");
+      }
+      if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
+        apiUrl = 'https://bojob.fr/api/entreprises/read';
+      }*/
 
-    AddMoreEntreprise(5);
+  //AddMoreEntreprise(5);
 
-});
-}
+};
+

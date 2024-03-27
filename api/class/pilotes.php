@@ -2,7 +2,7 @@
 
 require_once("./class/BdBase.php");
 
-class pilote extends BdBase {
+class Pilote extends BdBase {
 
 // variable
     private $req;
@@ -18,7 +18,7 @@ class pilote extends BdBase {
 // méthode de requete
     public function Read() {
 
-        $this->req = "";
+        $this->req = "SELECT * from utilisateur";
 
         $stmt = $this->conn->prepare($this->req);
 
