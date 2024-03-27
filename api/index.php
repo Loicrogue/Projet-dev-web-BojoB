@@ -90,6 +90,20 @@ try {
                         //echo json_encode($response, JSON_UNESCAPED_UNICODE);
                         sendResponse($response);
                         break;
+                    
+                    case "byNote":
+                        $reqStat = new Entreprise($parametreGet);
+                        $response = $reqStat->triNote();
+                        //echo json_encode($response, JSON_UNESCAPED_UNICODE);
+                        sendResponse($response);
+                        break;
+
+                    case "byNoteDesc":
+                        $reqStat = new Entreprise($parametreGet);
+                        $response = $reqStat->triNoteInv();
+                        //echo json_encode($response, JSON_UNESCAPED_UNICODE);
+                        sendResponse($response);
+                        break;
 
                     default:
                         throw new Exception("Erreur de requete.");

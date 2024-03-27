@@ -8,11 +8,8 @@ let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 
 let IDSelect;
 
-let apiUrl = 'http://localhost/Projet_/Projet-dev-web/api/entreprises/read';
+let apiUrl = '/Projet_/Projet-dev-web/api/entreprises/read';
 
-function test() {
-    alert("pouet");
-}
 
 function AddStars(note, id) {
     const dest = document.getElementById("stars" + (id));
@@ -124,7 +121,7 @@ function AddMoreEntreprise(nb) {
 
 function AddFilter(name, table) {
     if (name != "note" && name != "nbpostul") {
-        const url = "http://localhost/Projet_/Projet-dev-web/api/" + name;
+        const url = "/Projet_/Projet-dev-web/api/" + name;
 
         fetch(url)
             .then((response) => {
@@ -241,19 +238,21 @@ if (window.location.pathname == "/Projet_/Projet-dev-web/entreprise.php") {
         document.getElementById("sectioncontainer").innerHTML = "";
         entrepriseID = 0;
 
-        apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read?'
+        apiUrl = '/Projet_/Projet-dev-web/api/entreprises/read?'
 
         secteurFilter = document.getElementById("secteur").value;
         villeFilter = document.getElementById("ville").value;
         noteFilter = document.getElementById("note").value;
+        searchFilter = document.getElementById("searchInput").value;
+        
 
         if (noteFilter != "Pas de filtre") {
             if (noteFilter == "Décroissant") {
                 console.log("efe");
-                apiUrl = "http://localhost/Projet-dev-web/api/entreprises/stat?";
+                apiUrl = "/Projet_/Projet-dev-web/api/entreprises/byNote?";
             }
             else if (noteFilter == "Croissant")
-                apiUrl = "http://localhost/Projet-dev-web/api/entreprises/statinv?";
+                apiUrl = "/Projet_/Projet-dev-web/api/entreprises/byNoteDesc?";
         }
         if (secteurFilter != "Tous") {
             apiUrl += ("secteur=" + secteurFilter + "&");
@@ -261,9 +260,14 @@ if (window.location.pathname == "/Projet_/Projet-dev-web/entreprise.php") {
         if (villeFilter != "Toutes") {
             apiUrl += ("ville=" + villeFilter + "&");
         }
-        if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
-            apiUrl = 'http://localhost/Projet-dev-web/api/entreprises/read';
+        if (searchFilter != "") {
+            apiUrl += ("nom=" + searchFilter + "&");
         }
+        if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre" && searchFilter == "") {
+            apiUrl = '/Projet_/Projet-dev-web/api/entreprises/read';
+        }
+
+
 
         AddMoreEntreprise(5);
 
@@ -327,7 +331,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
 
         try {
             //console.log("post");
-            fetch("http://localhost/Projet_/Projet-dev-web/api/entreprises/update", {
+            fetch("/Projet_/Projet-dev-web/api/entreprises/update", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -354,7 +358,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/editEntreprise.php
                 })
                 .then(text => {
                     console.log(text); // Affiche le texte reçu de la réponse
-                    window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
+                    window.location.replace("/Projet_/Projet-dev-web/Entreprise.php");
                     /*
                                         if (text === "true") {
                                             window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");

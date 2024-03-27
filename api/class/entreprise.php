@@ -323,6 +323,82 @@ class Entreprise extends BdBase
         return $this->data;
     }
 
+    public function triNote() { // cette requete a 3 version, voir requete sql
+
+        $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
+        FROM entreprise
+        LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN evaluation ON evaluation.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN secteur ON possede.ID_secteur = secteur.ID_secteur
+        LEFT JOIN localise ON localise.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN ville ON ville.ID_ville = localise.ID_ville
+        LEFT JOIN offre_stage ON offre_stage.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
+        WHERE
+        (:nom IS NULL OR entreprise.nom_entreprise = :nom) AND
+        (:secteur IS NULL OR secteur.activite = :secteur) AND
+        (:ville IS NULL OR ville.nom_ville = :ville) AND
+        (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
+        (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
+        (:salaire IS NULL OR offre_stage.salaire = :salaire) AND
+        (:etat IS NULL OR entreprise.etat = :etat)
+        GROUP BY entreprise.nom_entreprise, offre_stage.nom_stage
+        order by moyenne_note desc, total desc";
+
+        $stmt = $this->conn->prepare($this->req);
+
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':secteur', $this->secteur);
+        $stmt->bindParam(':ville', $this->ville);
+        $stmt->bindParam(':offre', $this->offre);
+        $stmt->bindParam(':place_offre', $this->place_offre);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+    public function triNoteInv() { // cette requete a 3 version, voir requete sql
+
+        $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
+        FROM entreprise
+        LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN evaluation ON evaluation.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN secteur ON possede.ID_secteur = secteur.ID_secteur
+        LEFT JOIN localise ON localise.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN ville ON ville.ID_ville = localise.ID_ville
+        LEFT JOIN offre_stage ON offre_stage.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
+        WHERE
+        (:nom IS NULL OR entreprise.nom_entreprise = :nom) AND
+        (:secteur IS NULL OR secteur.activite = :secteur) AND
+        (:ville IS NULL OR ville.nom_ville = :ville) AND
+        (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
+        (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
+        (:salaire IS NULL OR offre_stage.salaire = :salaire) AND
+        (:etat IS NULL OR entreprise.etat = :etat)
+        GROUP BY entreprise.nom_entreprise, offre_stage.nom_stage
+        order by moyenne_note asc, total asc";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':secteur', $this->secteur);
+        $stmt->bindParam(':ville', $this->ville);
+        $stmt->bindParam(':offre', $this->offre);
+        $stmt->bindParam(':place_offre', $this->place_offre);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':etat', $this->etat);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+
+
 
     // méthode appelé par la méthode requete afin de fonctionner.
     public function prepaRequete($stmt)
