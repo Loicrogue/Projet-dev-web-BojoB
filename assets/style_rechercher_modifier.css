@@ -79,13 +79,7 @@ body {
     flex-direction: column;
 }
 
-.sectioncontainer{
-    justify-content:center;
-	align-items:flex-start;
-    padding-bottom: 0.5%;
-    flex: 1 0 auto;
-    margin-top: 19vw;
-}
+
 
 footer {
     background-color:#262626;
@@ -183,9 +177,7 @@ a {
         padding: 5%;
     }
 
-    .sectioncontainer{
-        margin-top:0px
-    }
+    
 }
 
 @media screen and (min-width: 769px) {              /* mode PC */
@@ -244,12 +236,16 @@ a {
         padding: 1em 1em 1em 1em;
     }
 
-    .sectioncontainer{
-        margin-top:0px
-    }
+    
 }
 /*Fin Navbar Footer*/
-
+.sectioncontainer{
+    justify-content:center;
+	align-items:flex-start;
+    padding-bottom: 0.5%;
+    flex: 1 0 auto;
+    margin-top: 19vw;
+}
 
 main h1{  /*Titre Page*/
     text-align: center;
@@ -380,7 +376,7 @@ label
     background-color: transparent;
     border: none;
     border-radius: 5px;
-    width: 170px;
+    width: 100%;
 }
 
 #age_rechercher, #type_rechercher
@@ -425,7 +421,7 @@ label
     border-radius: 20px;
     margin: 5% auto;
     justify-content: center;
-    width: 96%;
+    width: 90%;
     background-color: rgb(224, 251, 255);
 }
 
@@ -443,9 +439,8 @@ label
 }
 
 .part1_modif{ /*zone champ formulaire*/
-    
-    margin: 20px 20px;
-    width: 95%;
+    margin: 5% 5%;
+    width: 90%;
 }
 
 .part1_rechercher
@@ -477,7 +472,7 @@ label
 
 .part2_modif
 {
-    width: 90%;
+    width: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -502,8 +497,8 @@ label
 
 #description_modif
 {
-    width: 95%;
-    margin: 2% 0% 2% 5%;
+    width: 90%;
+    margin: 4%;
     padding: 10px 5px;
     justify-content: flex-start;
     -webkit-user-drag: none;
@@ -578,7 +573,7 @@ label
 .appliquer
 {
     margin: 5% 5% 3% 5%;
-    width: 100%;
+    width: 90%;
     display: flex;
     justify-content: center;
 }
@@ -592,6 +587,10 @@ input:not([type="file"]){
     
     main h2{  /*Titre Page*/
         font-size: 7vw;
+    }
+
+    .sectioncontainer{
+        margin-top: 0px;
     }
 
     /*============Rechercher un compte============*/
@@ -682,7 +681,7 @@ input:not([type="file"]){
 
     #description_modif
     {
-        width: 96%;
+        width: 89%;
         padding: 10px;
     }
 
@@ -698,6 +697,10 @@ input:not([type="file"]){
     main h2{  /*Titre Page*/
         font-size: 4vw;
         margin: 2% 0%;
+    }
+
+    .sectioncontainer{
+        margin-top: 0px;
     }
 
     /*============Rechercher un compte============*/
@@ -811,6 +814,7 @@ input:not([type="file"]){
     .part1_modif
     {
         width: 30%;
+        margin: 2% 2%;
     }
 
     .part1_rechercher

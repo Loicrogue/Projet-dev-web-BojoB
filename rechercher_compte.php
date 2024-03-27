@@ -4,7 +4,7 @@
     $title = 'Rechercher un compte';
     $CSS_file = 'style_rechercher_modifier';
     $script_JS = 'script_rechercher_modifier';
-    $content = '<div class="sectioncontainer"> <!-- Début -->
+    $content = '<div class="sectioncontainer1"> <!-- Début -->
     <main>
         <form id="form_recherche">
             <div class="search-container">
@@ -23,7 +23,7 @@
             <button id="Ajouter" onclick="Ajouter()">Ajouter un compte</button>
         </div>
         
-        <div class="sectioncontainer" id="sectioncontainer">
+        <div class="sectioncontainer2" id="sectioncontainer2">
 
             <div class="cadre1" id="1">
                 <div class="part1_rechercher">
@@ -40,7 +40,7 @@
                         <div class="sous_sous_part1_rechercher">
                             <div class="part_mail">
                                 <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
-                                <p><input type="text" id="mail_rechercher" placeholder="ex : prenom.nom@exemple.fr"></p>
+                                <p><input type="text" id="mail_rechercher" placeholder="prenom.nom@exemple.fr"></p>
                             </div>
                             <div>
                                 <p><input type="text" id="age_rechercher" placeholder="age : 18 ans"></p>

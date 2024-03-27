@@ -11,11 +11,11 @@ let apiUrl = '/Projet/Projet-dev-web/api/entreprises/pilotes';
 
 /*Changer de page*/
 function Modifier() {
-  window.location.href = "creer_modif_suppr_etudiant.php";
+  window.location.href = "creer_modif_suppr_compte.php";
 };
 
 function Annuler() {
-  window.location.href = "rechercher_etudiant.php";
+  window.location.href = "rechercher_compte.php";
 };
 
 let CompteID = 2;
