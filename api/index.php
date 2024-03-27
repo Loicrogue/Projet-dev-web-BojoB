@@ -200,7 +200,7 @@ try {
                 }
                 break;
 
-            case "ville":
+            case "favori":
                 if (empty ($url[1])) {
 
                     require_once ("./class/ville.php");

@@ -2,7 +2,7 @@
 
 require_once("./class/BdBase.php");
 
-class Ville extends BdBase {
+class Favori extends BdBase {
 
 // variable
     private $req;
@@ -18,7 +18,7 @@ class Ville extends BdBase {
 // méthode de requete
     public function Read() {
 
-        $this->req = "SELECT * from ville;";
+        $this->req = "";
 
         $stmt = $this->conn->prepare($this->req);
 
