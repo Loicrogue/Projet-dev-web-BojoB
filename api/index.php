@@ -159,8 +159,6 @@ try {
             
             case "pilotes": // recherche pilote
                 require_once ("./class/pilotes.php");
-                
-                require_once ("./class/entreprise.php");
                 switch ($url[1]) {
                         case "read":
                             $reqPilote = new Pilote($parametreGet);
@@ -201,16 +199,16 @@ try {
                 break;
 
             case "favori":
-                if (empty ($url[1])) {
+                switch ($url[1]) {
+                    case "read":
+                    require_once ("./class/favori.php");
 
-                    require_once ("./class/ville.php");
-
-                    $reqSecteur = new Ville();
-                    $response = $reqSecteur->Read();
+                    $reqFavori = new Favori();
+                    $response = $reqFavori->Read();
                     sendResponse($response);
-
-                } else {
-                    throw new Exception("Vous n'avez pas renseigné le numéro de ville");
+                    break;
+                default:
+                throw new Exception("Erreur de requete.");
                 }
                 break;
 
