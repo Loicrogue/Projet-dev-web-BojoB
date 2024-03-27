@@ -1,18 +1,18 @@
 
 {extends file="views/templates/nav_foot.tpl"}
 
-{block name="css"}styleEntreprise{/block}
+{block name="css"}entreprise{/block}
 
-{block name="script"}javascript{/block}
+{block name="script"}entreprise{/block}
 
 
 {block name="content"}
 <br>
 <form class="filters" id="form">
   <div class="search-container">
-    <img src="/images/loupe.png" draggable="false" alt="Loupe" id="searchButton">
+    <img src="/images/icons/loupe.png" draggable="false" alt="Loupe" id="searchButton">
     <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-    <img src="/images/cross.png" draggable="false" alt="Croix" id="resetButton"
+    <img src="/images/icons/cross.png" draggable="false" alt="Croix" id="resetButton"
       onclick="document.getElementById('form').reset()">
   </div>
   <div id="filters" class="filters">

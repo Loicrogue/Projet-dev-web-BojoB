@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-26 16:53:24
+/* Smarty version 4.5.1, created on 2024-03-27 14:48:05
   from 'C:\www\Projet-dev-web\views\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6602ef74c68715_31685223',
+  'unifunc' => 'content_66042395a6abc3_59007742',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '313d50172e4c3ac17cd933e46a83086295c7b139' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\nav_foot.tpl',
-      1 => 1711468401,
+      1 => 1711547276,
       2 => 'file',
     ),
   ),
@@ -20,10 +20,10 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_6602ef74c68715_31685223 (Smarty_Internal_Template $_smarty_tpl) {
+function content_66042395a6abc3_59007742 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_loadInheritance();
 $_smarty_tpl->inheritance->init($_smarty_tpl, false);
-$_smarty_tpl->compiled->nocache_hash = '2823186686602ef74c2ba25_63701238';
+$_smarty_tpl->compiled->nocache_hash = '70324346866042395a45f53_09869996';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,20 +31,23 @@ $_smarty_tpl->compiled->nocache_hash = '2823186686602ef74c2ba25_63701238';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="stylesheet" href="/assets/<?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_16563523576602ef74c666c2_47096476', "css");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_45173548166042395a5f1a3_49063637', "css");
 ?>
 .css">
+  <link rel="stylesheet" href="/assets/popup.css">
   <title>Bojob.fr - <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_11541064066602ef74c674b7_28275004', "title");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_148118898366042395a5fbe7_57725862', "title");
 ?>
 </title>
   <?php echo '<script'; ?>
  src="/assets/<?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_15255037506602ef74c67c45_60840967', "script");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_43703206166042395a60352_03109133', "script");
 ?>
 .js" defer><?php echo '</script'; ?>
+>
+    <?php echo '<script'; ?>
+ src="/assets/popup.js" defer><?php echo '</script'; ?>
 >
 
 </head>
@@ -52,9 +55,9 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_15255037506602ef74
 <body>
   <header>
     <nav>
-      <a href="/accueil" class="home pc tablette"><img src="images/home.png" class="menu-button" alt="Home"></a>
+      <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" class="menu-button"
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
           alt="Home"></a>
       <img src="images/logo.png" alt="logo" class="logo phone">
 
@@ -68,7 +71,7 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_15255037506602ef74
       <a href="#" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="images/settings.png" alt="Settings" class="rotating-image settings-button"></a>
+      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">
@@ -77,10 +80,40 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_15255037506602ef74
       <a href="#">🔎Profil</a>
       <a href="#">💾Offres</a>
     </div>
+
+    <!-- debut du test -->
+
+    <?php $_smarty_tpl->_assignInScope('utilisateur', $_SESSION['login']);?>
+
+
+    <div class="popup" id="popup">
+      <div class="popup__inner">
+        <header class="popup__header">
+          <kbd>esc</kbd><a href="#" id="popup__close" class="popup__close"></a>
+        </header>
+        <div>
+          <h2 class="profile__name">Compte</h2>
+
+
+          <?php if ($_smarty_tpl->tpl_vars['utilisateur']->value != '') {?>
+            <p>Bienvenue, <?php echo $_smarty_tpl->tpl_vars['utilisateur']->value;?>
+ !</p>
+            <a href="/logout" class="logout">Se déconnecter</a>
+
+          <?php } else { ?>
+                      <?php }?>
+
+
+        </div>
+      </div><!-- /popup__inner -->
+    </div><!-- /popup -->
+
+    <!-- fin du test -->
+
   </header>
 
   <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_17921365636602ef74c68225_37260858', "content");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_5211816266042395a6a5e4_78320411', "content");
 ?>
 
 
@@ -94,12 +127,12 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_17921365636602ef74
 
 </html><?php }
 /* {block "css"} */
-class Block_16563523576602ef74c666c2_47096476 extends Smarty_Internal_Block
+class Block_45173548166042395a5f1a3_49063637 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'css' => 
   array (
-    0 => 'Block_16563523576602ef74c666c2_47096476',
+    0 => 'Block_45173548166042395a5f1a3_49063637',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -107,12 +140,12 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 }
 /* {/block "css"} */
 /* {block "title"} */
-class Block_11541064066602ef74c674b7_28275004 extends Smarty_Internal_Block
+class Block_148118898366042395a5fbe7_57725862 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'title' => 
   array (
-    0 => 'Block_11541064066602ef74c674b7_28275004',
+    0 => 'Block_148118898366042395a5fbe7_57725862',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -122,12 +155,12 @@ default<?php
 }
 /* {/block "title"} */
 /* {block "script"} */
-class Block_15255037506602ef74c67c45_60840967 extends Smarty_Internal_Block
+class Block_43703206166042395a60352_03109133 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'script' => 
   array (
-    0 => 'Block_15255037506602ef74c67c45_60840967',
+    0 => 'Block_43703206166042395a60352_03109133',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -135,12 +168,12 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 }
 /* {/block "script"} */
 /* {block "content"} */
-class Block_17921365636602ef74c68225_37260858 extends Smarty_Internal_Block
+class Block_5211816266042395a6a5e4_78320411 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'content' => 
   array (
-    0 => 'Block_17921365636602ef74c68225_37260858',
+    0 => 'Block_5211816266042395a6a5e4_78320411',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {

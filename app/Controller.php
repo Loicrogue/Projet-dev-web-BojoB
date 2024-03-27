@@ -6,7 +6,7 @@ abstract class Controller
         extract($data);
 
         // On démarre le buffer
-        //ob_start();
+        
 
         // Inistialisation de Smarty (moteur de template)
         require_once ('Smarty/libs/Smarty.class.php');
@@ -17,10 +17,25 @@ abstract class Controller
         $smarty->template_dir = 'views/templates';
         $smarty->compile_dir = 'views/templates_c';
 
-        $smarty->display(ROOT . "views/" . strtolower(get_class($this)) . "/" . $fichier . ".tpl");
+        try {
+            $smarty->display(ROOT . "views/" . strtolower(get_class($this)) . "/" . $fichier . ".tpl");
+        } catch(SmartyException $e) {
+            require_once(ROOT.'/views/logout/logout.php');
+        }
 
         //$content = ob_get_clean();
 
-        //require_once(ROOT.'views/layouts/default.php');
+        //
+    }
+
+    public function checkIfLoggedIn()
+    {
+        session_start();
+        header("Access-Control-Allow-Origin: *");
+
+        if (!isset ($_SESSION['login'])) {
+            header("Location: /login"); // redirection
+            exit; // arrêt du script
+        }
     }
 }

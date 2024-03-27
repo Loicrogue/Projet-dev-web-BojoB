@@ -289,7 +289,7 @@ class Entreprise extends BdBase
         return $this->data;
     }
 
-    public function triNote()
+    public function stat()
     { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT count(evaluation.note) as total, avg(evaluation.note) AS moyenne_note,
@@ -321,7 +321,7 @@ class Entreprise extends BdBase
         return $this->data;
     }
 
-    public function stat() { // cette requete a 3 version, voir requete sql
+    public function triNote() { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise

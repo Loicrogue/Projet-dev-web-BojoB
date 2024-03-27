@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-26 16:53:51
+/* Smarty version 4.5.1, created on 2024-03-27 13:41:31
   from 'C:\www\Projet-dev-web\views\login\index.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6602ef8f8602e0_69152659',
+  'unifunc' => 'content_660413fbaa7e69_49218270',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,20 +18,19 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     '3a8bb3464b3de06b4e2789d00b9d243f73c62c64' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\login.tpl',
-      1 => 1711465954,
+      1 => 1711534171,
       2 => 'file',
     ),
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6602ef8f8602e0_69152659 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660413fbaa7e69_49218270 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="stylesheet" href="/assets/login.css">
   <title>Bojob.fr - login</title>
   <script src="/assets/login.js" defer></script>

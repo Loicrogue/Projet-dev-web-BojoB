@@ -1,6 +1,6 @@
 {extends file="views/templates/nav_foot.tpl"}
 
-{block name="css"}style{/block}
+{block name="css"}accueil{/block}
 
 {block name="script"}accueil{/block}
 

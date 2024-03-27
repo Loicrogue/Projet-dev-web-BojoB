@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 08:12:31
+/* Smarty version 4.5.1, created on 2024-03-27 10:16:50
   from 'C:\www\Projet-dev-web\views\entreprise\edit.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6603c6df682d44_67621243',
+  'unifunc' => 'content_6603e4028ee526_04573758',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'e0f86e9b0c9ef2d37b5ba50af6cca8dcd465dc0d' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\entreprise\\edit.tpl',
-      1 => 1711523547,
+      1 => 1711531008,
       2 => 'file',
     ),
   ),
@@ -20,65 +20,65 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_6603c6df682d44_67621243 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6603e4028ee526_04573758 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_loadInheritance();
 $_smarty_tpl->inheritance->init($_smarty_tpl, true);
-$_smarty_tpl->compiled->nocache_hash = '10882595526603c6df3bac63_76547509';
+$_smarty_tpl->compiled->nocache_hash = '3299986346603e4028b1683_24871718';
 ?>
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_652197996603c6df680696_49066364', "css");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_14829645356603e4028ecb01_98566631', "css");
 ?>
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_10916047936603c6df681dc2_73727764', "script");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_2100570526603e4028ed904_12295861', "script");
 ?>
 
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_5755058646603c6df6825f8_52587445', "content");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_7080824256603e4028edfa5_11416983', "content");
 $_smarty_tpl->inheritance->endChild($_smarty_tpl, "views/templates/nav_foot.tpl");
 }
 /* {block "css"} */
-class Block_652197996603c6df680696_49066364 extends Smarty_Internal_Block
+class Block_14829645356603e4028ecb01_98566631 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'css' => 
   array (
-    0 => 'Block_652197996603c6df680696_49066364',
+    0 => 'Block_14829645356603e4028ecb01_98566631',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 ?>
-styleEntreprise<?php
+entreprise<?php
 }
 }
 /* {/block "css"} */
 /* {block "script"} */
-class Block_10916047936603c6df681dc2_73727764 extends Smarty_Internal_Block
+class Block_2100570526603e4028ed904_12295861 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'script' => 
   array (
-    0 => 'Block_10916047936603c6df681dc2_73727764',
+    0 => 'Block_2100570526603e4028ed904_12295861',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 ?>
-javascript<?php
+entreprise<?php
 }
 }
 /* {/block "script"} */
 /* {block "content"} */
-class Block_5755058646603c6df6825f8_52587445 extends Smarty_Internal_Block
+class Block_7080824256603e4028edfa5_11416983 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'content' => 
   array (
-    0 => 'Block_5755058646603c6df6825f8_52587445',
+    0 => 'Block_7080824256603e4028edfa5_11416983',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -106,7 +106,8 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
               </div>
               <div class="wrap">
                 <label for="city">Ville</label>
-                <input type="text" name="site" id="city" class="editinput">
+                <select type="text" name="ville" id="ville" class="editinput">
+                </select>
               </div>
               <div class="wrap">
                 <label for="website">Site web</label>
@@ -126,7 +127,8 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
             <div class="center">
               <div class="wrap">
                 <label for="secteur">Secteur</label>
-                <input type="text" name="secteur" id="secteur" class="editinput">
+                <select type="text" name="secteur" id="secteur" class="editinput">
+                </select>
               </div>
               <div class="wrap">
                 <label for="collab">Collaborateurs</label>

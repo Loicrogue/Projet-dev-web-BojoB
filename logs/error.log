@@ -384,3 +384,7 @@
 [Wed Mar 27 07:58:37.855137 2024] [ssl:warn] [pid 19868:tid 424] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name
 [Wed Mar 27 07:58:37.896685 2024] [ssl:warn] [pid 19868:tid 424] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name
 [Wed Mar 27 07:58:38.416974 2024] [ssl:warn] [pid 5908:tid 428] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name
+[Wed Mar 27 07:58:38.455725 2024] [ssl:warn] [pid 5908:tid 428] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name
+[Wed Mar 27 08:48:31.370817 2024] [ssl:warn] [pid 8352:tid 424] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name
+[Wed Mar 27 08:48:31.411960 2024] [ssl:warn] [pid 8352:tid 424] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name
+[Wed Mar 27 08:48:31.877064 2024] [ssl:warn] [pid 18392:tid 428] AH01909: bojob.fr:443:0 server certificate does NOT include an ID which matches the server name

@@ -1,8 +1,8 @@
 {extends file="views/templates/nav_foot.tpl"}
 
-{block name="css"}styleEntreprise{/block}
+{block name="css"}entreprise{/block}
 
-{block name="script"}javascript{/block}
+{block name="script"}entreprise{/block}
 
 
 {block name="content"}
@@ -28,7 +28,8 @@
               </div>
               <div class="wrap">
                 <label for="city">Ville</label>
-                <input type="text" name="site" id="city" class="editinput">
+                <select type="text" name="ville" id="ville" class="editinput">
+                </select>
               </div>
               <div class="wrap">
                 <label for="website">Site web</label>
@@ -48,7 +49,8 @@
             <div class="center">
               <div class="wrap">
                 <label for="secteur">Secteur</label>
-                <input type="text" name="secteur" id="secteur" class="editinput">
+                <select type="text" name="secteur" id="secteur" class="editinput">
+                </select>
               </div>
               <div class="wrap">
                 <label for="collab">Collaborateurs</label>

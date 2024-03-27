@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-26 16:52:57
+/* Smarty version 4.5.1, created on 2024-03-27 14:48:05
   from 'C:\www\Projet-dev-web\views\entreprise\index.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6602ef5919e821_88242177',
+  'unifunc' => 'content_660423959d3812_76424635',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'b3362eb6b6d5b759ea3591bbfcd6ed5fb8257dbe' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\entreprise\\index.tpl',
-      1 => 1711468367,
+      1 => 1711547280,
       2 => 'file',
     ),
   ),
@@ -20,66 +20,66 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_6602ef5919e821_88242177 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660423959d3812_76424635 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_loadInheritance();
 $_smarty_tpl->inheritance->init($_smarty_tpl, true);
-$_smarty_tpl->compiled->nocache_hash = '15087475446602ef59164a60_30064518';
+$_smarty_tpl->compiled->nocache_hash = '42918971660423959990f8_52172020';
 ?>
 
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_20275710606602ef5919d317_39664129', "css");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_997176459660423959d21d2_43217863', "css");
 ?>
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_11336231146602ef5919dd28_15980045', "script");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_1352780454660423959d2d16_74081800', "script");
 ?>
 
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_2121028986602ef5919e391_91908790', "content");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_2383153660423959d33a5_70586328', "content");
 $_smarty_tpl->inheritance->endChild($_smarty_tpl, "views/templates/nav_foot.tpl");
 }
 /* {block "css"} */
-class Block_20275710606602ef5919d317_39664129 extends Smarty_Internal_Block
+class Block_997176459660423959d21d2_43217863 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'css' => 
   array (
-    0 => 'Block_20275710606602ef5919d317_39664129',
+    0 => 'Block_997176459660423959d21d2_43217863',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 ?>
-styleEntreprise<?php
+entreprise<?php
 }
 }
 /* {/block "css"} */
 /* {block "script"} */
-class Block_11336231146602ef5919dd28_15980045 extends Smarty_Internal_Block
+class Block_1352780454660423959d2d16_74081800 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'script' => 
   array (
-    0 => 'Block_11336231146602ef5919dd28_15980045',
+    0 => 'Block_1352780454660423959d2d16_74081800',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 ?>
-javascript<?php
+entreprise<?php
 }
 }
 /* {/block "script"} */
 /* {block "content"} */
-class Block_2121028986602ef5919e391_91908790 extends Smarty_Internal_Block
+class Block_2383153660423959d33a5_70586328 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'content' => 
   array (
-    0 => 'Block_2121028986602ef5919e391_91908790',
+    0 => 'Block_2383153660423959d33a5_70586328',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -88,9 +88,9 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 <br>
 <form class="filters" id="form">
   <div class="search-container">
-    <img src="/images/loupe.png" draggable="false" alt="Loupe" id="searchButton">
+    <img src="/images/icons/loupe.png" draggable="false" alt="Loupe" id="searchButton">
     <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-    <img src="/images/cross.png" draggable="false" alt="Croix" id="resetButton"
+    <img src="/images/icons/cross.png" draggable="false" alt="Croix" id="resetButton"
       onclick="document.getElementById('form').reset()">
   </div>
   <div id="filters" class="filters">

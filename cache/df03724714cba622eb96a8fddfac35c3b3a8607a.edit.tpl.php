@@ -1,49 +1,50 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 08:13:55
+/* Smarty version 4.5.1, created on 2024-03-27 13:53:56
   from 'C:\www\Projet-dev-web\views\entreprise\edit.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6603c7338a9c51_56171911',
+  'unifunc' => 'content_660416e447e185_04816363',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'e0f86e9b0c9ef2d37b5ba50af6cca8dcd465dc0d' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\entreprise\\edit.tpl',
-      1 => 1711523547,
+      1 => 1711531008,
       2 => 'file',
     ),
     '313d50172e4c3ac17cd933e46a83086295c7b139' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\nav_foot.tpl',
-      1 => 1711468401,
+      1 => 1711543251,
       2 => 'file',
     ),
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6603c7338a9c51_56171911 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660416e447e185_04816363 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-  <link rel="stylesheet" href="/assets/styleEntreprise.css">
+  <link rel="stylesheet" href="/assets/entreprise.css">
+  <link rel="stylesheet" href="/assets/popup.css">
   <title>Bojob.fr - default</title>
-  <script src="/assets/javascript.js" defer></script>
+  <script src="/assets/entreprise.js" defer></script>
+    <script src="/assets/popup.js" defer></script>
 
 </head>
 
 <body>
   <header>
     <nav>
-      <a href="/accueil" class="home pc tablette"><img src="images/home.png" class="menu-button" alt="Home"></a>
+      <a href="/accueil" class="home pc tablette"><img src="/images/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" class="menu-button"
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/menu.png" class="menu-button"
           alt="Home"></a>
       <img src="images/logo.png" alt="logo" class="logo phone">
 
@@ -57,7 +58,7 @@ function content_6603c7338a9c51_56171911 (Smarty_Internal_Template $_smarty_tpl)
       <a href="#" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="images/settings.png" alt="Settings" class="rotating-image settings-button"></a>
+      <a href="#"><img src="/images/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">
@@ -66,6 +67,31 @@ function content_6603c7338a9c51_56171911 (Smarty_Internal_Template $_smarty_tpl)
       <a href="#">🔎Profil</a>
       <a href="#">💾Offres</a>
     </div>
+
+    <!-- debut du test -->
+
+    
+
+    <div class="popup" id="popup">
+      <div class="popup__inner">
+        <header class="popup__header">
+          <kbd>esc</kbd><a href="#" id="popup__close" class="popup__close"></a>
+        </header>
+        <div>
+          <h2 class="profile__name">Compte</h2>
+
+
+                      <p>Bienvenue, admin !</p>
+            <a href="/logout" class="logout">Se déconnecter</a>
+
+          
+
+        </div>
+      </div><!-- /popup__inner -->
+    </div><!-- /popup -->
+
+    <!-- fin du test -->
+
   </header>
 
   
@@ -91,7 +117,8 @@ function content_6603c7338a9c51_56171911 (Smarty_Internal_Template $_smarty_tpl)
               </div>
               <div class="wrap">
                 <label for="city">Ville</label>
-                <input type="text" name="site" id="city" class="editinput">
+                <select type="text" name="ville" id="ville" class="editinput">
+                </select>
               </div>
               <div class="wrap">
                 <label for="website">Site web</label>
@@ -111,7 +138,8 @@ function content_6603c7338a9c51_56171911 (Smarty_Internal_Template $_smarty_tpl)
             <div class="center">
               <div class="wrap">
                 <label for="secteur">Secteur</label>
-                <input type="text" name="secteur" id="secteur" class="editinput">
+                <select type="text" name="secteur" id="secteur" class="editinput">
+                </select>
               </div>
               <div class="wrap">
                 <label for="collab">Collaborateurs</label>

@@ -1,49 +1,50 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 08:23:33
+/* Smarty version 4.5.1, created on 2024-03-27 14:48:07
   from 'C:\www\Projet-dev-web\views\accueil\index.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6603c975814bb1_84165416',
+  'unifunc' => 'content_660423975c5259_44330576',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '81e13a28ff94a7d43d09515b37bdb8b6ca3e41cb' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\accueil\\index.tpl',
-      1 => 1711468291,
+      1 => 1711547282,
       2 => 'file',
     ),
     '313d50172e4c3ac17cd933e46a83086295c7b139' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\nav_foot.tpl',
-      1 => 1711468401,
+      1 => 1711547276,
       2 => 'file',
     ),
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6603c975814bb1_84165416 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660423975c5259_44330576 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/accueil.css">
+  <link rel="stylesheet" href="/assets/popup.css">
   <title>Bojob.fr - default</title>
   <script src="/assets/accueil.js" defer></script>
+    <script src="/assets/popup.js" defer></script>
 
 </head>
 
 <body>
   <header>
     <nav>
-      <a href="/accueil" class="home pc tablette"><img src="images/home.png" class="menu-button" alt="Home"></a>
+      <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="images/menu.png" class="menu-button"
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
           alt="Home"></a>
       <img src="images/logo.png" alt="logo" class="logo phone">
 
@@ -57,7 +58,7 @@ function content_6603c975814bb1_84165416 (Smarty_Internal_Template $_smarty_tpl)
       <a href="#" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="images/settings.png" alt="Settings" class="rotating-image settings-button"></a>
+      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">
@@ -66,6 +67,31 @@ function content_6603c975814bb1_84165416 (Smarty_Internal_Template $_smarty_tpl)
       <a href="#">🔎Profil</a>
       <a href="#">💾Offres</a>
     </div>
+
+    <!-- debut du test -->
+
+    
+
+    <div class="popup" id="popup">
+      <div class="popup__inner">
+        <header class="popup__header">
+          <kbd>esc</kbd><a href="#" id="popup__close" class="popup__close"></a>
+        </header>
+        <div>
+          <h2 class="profile__name">Compte</h2>
+
+
+                      <p>Bienvenue, admin !</p>
+            <a href="/logout" class="logout">Se déconnecter</a>
+
+          
+
+        </div>
+      </div><!-- /popup__inner -->
+    </div><!-- /popup -->
+
+    <!-- fin du test -->
+
   </header>
 
   
