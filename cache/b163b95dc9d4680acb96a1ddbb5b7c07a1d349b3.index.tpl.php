@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 14:48:13
+/* Smarty version 4.5.1, created on 2024-03-27 16:55:06
   from 'C:\www\Projet-dev-web\views\entreprise\index.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6604239d4f6645_36250007',
+  'unifunc' => 'content_6604415a17fa82_04569435',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,13 +18,13 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
     '313d50172e4c3ac17cd933e46a83086295c7b139' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\nav_foot.tpl',
-      1 => 1711547276,
+      1 => 1711551250,
       2 => 'file',
     ),
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6604239d4f6645_36250007 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6604415a17fa82_04569435 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -46,7 +46,7 @@ function content_6604239d4f6645_36250007 (Smarty_Internal_Template $_smarty_tpl)
 
       <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
           alt="Home"></a>
-      <img src="images/logo.png" alt="logo" class="logo phone">
+      <img src="/images/icons/logo.png" alt="logo" class="logo phone">
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
       <a href="#" class="pc">Trouver un job</a>

@@ -115,6 +115,12 @@ class Entreprise extends BdBase
         if (isset ($_POST["description"])) {
             $this->description = $_POST["description"];
         }
+        if (isset ($_POST["ville"])) {
+            $this->ville = $_POST["ville"];
+        }
+        if (isset ($_POST["secteur"])) {
+            $this->secteur = $_POST["secteur"];
+        }
 
         //var_dump($this->description);
         /*
@@ -221,10 +227,10 @@ class Entreprise extends BdBase
         #etat = :etat,
         description_ = :description_
         #chemin_logo = :chemin_logo,
-        #chemin_banniere = :chemin_baniere
+        #chemin_banniere = :chemin_baniere,
 
         where ID_entreprise = :ID_entreprise;
-        /*
+
         update localise set
         ID_ville = :ID_ville
         where
@@ -233,7 +239,7 @@ class Entreprise extends BdBase
         update possede set
         ID_secteur = :ID_secteur
         where
-        ID_entreprise = :ID_entreprise;*/';
+        ID_entreprise = :ID_entreprise;';
 
         $stmt = $this->conn->prepare($this->req);
 
@@ -245,7 +251,8 @@ class Entreprise extends BdBase
         $stmt->bindParam(':description_', $this->description, PDO::PARAM_STR);
         $stmt->bindParam(':ID_entreprise', $this->ID_entreprise, PDO::PARAM_INT);
         $stmt->bindParam(':CA', $this->CA, PDO::PARAM_INT);
-        //$stmt->bindParam(':ID_ville', $this->etat);
+        $stmt->bindParam(':nom_ville', $this->ville, PDO::PARAM_STR);
+        $stmt->bindParam(':secteur', $this->secteur, PDO::PARAM_STR);
         $stmt->bindParam(':age_moyen', $this->salaire);
         $stmt->bindParam(':etat', $this->etat);
         $stmt->bindParam(':chemin_logo', $this->etat);

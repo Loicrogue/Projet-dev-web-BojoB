@@ -41,10 +41,10 @@ function AddStars(note, id) {
 function templateEntreprise(icon, banner, name, mail, address, city, website, description, nbCollab, creationDate, nbCandidats, revenue, id) {
   return `
   <div class="alignelements">
-    <img src="`+ icon + `" draggable="false" class="borderedicon">
+    <img src="`+ icon + `" draggable="false" class="borderedicon" onerror="this.onerror=null;this.src='/images/logos/cesi.png';">
     <h3 class="sectiontitle">`+ name + `</h3>
   </div>
-  <img src="`+ banner + `" draggable="false" class="pc borderedimg">
+  <img src="`+ banner + `" draggable="false" class="pc borderedimg" onerror="this.onerror=null;this.src='/images/banners/cesi_Lyon.png';">
   <div class="stars" id="stars`+ id + `">
   </div>
   <div class="imgTxt">
@@ -97,7 +97,9 @@ function AddEntreprise() {
     .then((data) => {
       const dest = document.getElementById("sectioncontainer");
       const template = document.createElement("section");
-      template.setAttribute("id", "entreprise" + entrepriseID)
+      template.setAttribute("id", "entreprise" + entrepriseID);
+
+      logo = "";
 
       try {
         template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
@@ -121,31 +123,49 @@ function AddMoreEntreprise(nb) {
   }
 }
 
-function FillTables(name, table) {
-  const url = "https://bojob.fr/api/" + name;
-  fetch(url)
-    .then((response) => {
-      return response.json();
-    })
-    .then((data) => {
-      for (let i = 0; i < data.length; i++) {
-        if (name == "secteur") {
-          table.push(data[i].activite);
-        }
-        else if (name == "ville") {
-          table.push(data[i].nom_ville);
-        }
-      }
-    })
+async function FillTables(name, table) {
+
+
+  // fetch(url)
+  //   .then((response) => {
+  //     return response.json();
+  //   })
+  //   .then((data) => {
+  //     for (let i = 0; i < data.length; i++) {
+  //       if (name == "secteur") {
+  //         table.push(data[i].activite);
+  //       }
+  //       else if (name == "ville") {
+  //         table.push(data[i].nom_ville);
+  //       }
+  //     }
+  //   })
 }
 
-function AddFilter(name, table) {
-  let s = ""
-    for (let i = 0; i < table.length; i++) {
-      s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+async function AddFilter(name, table) {
+
+  if (name != "note") {
+    const url = "https://bojob.fr/api/" + name;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    for (let i = 0; i < data.length; i++) {
+      if (name == "secteur") {
+        table.push(data[i].activite);
+      }
+      else if (name == "ville") {
+        table.push(data[i].nom_ville);
+      }
     }
-    console.log(s);
-    document.getElementById(name).innerHTML = s;
+  }
+
+  let s = ""
+  for (let i = 0; i < table.length; i++) {
+    s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+  }
+  // console.log(s);
+  document.getElementById(name).innerHTML = s;
 
 }
 
@@ -233,14 +253,10 @@ function FillInputsEntreprise(id) {
 
 // Chercher entreprise
 if (window.location.pathname == "/entreprise/index" || window.location.pathname == "/entreprise") {
-  FillTables("secteur", secteurs);
-  FillTables("ville", localite);
-  setTimeout(function () {
-    AddFilter("secteur", secteurs);
-    AddFilter("ville", localite);
-    AddFilter("note", note);
-  }, 30);
-  
+  AddFilter("secteur", secteurs);
+  AddFilter("ville", localite);
+  AddFilter("note", note);
+
   AddMoreEntreprise(5);
 
   document.getElementById("form").addEventListener('change', function () {
@@ -315,19 +331,21 @@ else if (window.location.pathname == "/entreprise/edit") {
       const creation = form.querySelector("input[name='creation']").value;
       const CA = form.querySelector("input[name='CA']").value;
       const description = form.querySelector("textarea[name='description']").value;
+      const ville = form.querySelector("select[name='ville']").value;
+      const secteur = form.querySelector("select[name='secteur']").value;
 
       const ID_entreprise = IDSelect;
       // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
       //console.log(nom, email, CA, description);
 
       //alert(login, password);
-      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
+      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ville, secteur);
     });
   });
 
   // moi
 
-  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description) {
+  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ville, secteur) {
 
     try {
       //console.log("post");
@@ -345,8 +363,9 @@ else if (window.location.pathname == "/entreprise/edit") {
           collaborateurs: collaborateurs,
           creation: creation,
           CA: CA,
-          description: description
-
+          description: description,
+          ville: ville,
+          secteur: secteur
         }),
       })
         .then(response => {

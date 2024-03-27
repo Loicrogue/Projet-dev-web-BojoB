@@ -1,30 +1,30 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 13:53:56
+/* Smarty version 4.5.1, created on 2024-03-27 16:55:10
   from 'C:\www\Projet-dev-web\views\entreprise\edit.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_660416e447e185_04816363',
+  'unifunc' => 'content_6604415e4b0ca8_25754887',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'e0f86e9b0c9ef2d37b5ba50af6cca8dcd465dc0d' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\entreprise\\edit.tpl',
-      1 => 1711531008,
+      1 => 1711547281,
       2 => 'file',
     ),
     '313d50172e4c3ac17cd933e46a83086295c7b139' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\nav_foot.tpl',
-      1 => 1711543251,
+      1 => 1711551250,
       2 => 'file',
     ),
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_660416e447e185_04816363 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6604415e4b0ca8_25754887 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -42,11 +42,11 @@ function content_660416e447e185_04816363 (Smarty_Internal_Template $_smarty_tpl)
 <body>
   <header>
     <nav>
-      <a href="/accueil" class="home pc tablette"><img src="/images/home.png" class="menu-button" alt="Home"></a>
+      <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/menu.png" class="menu-button"
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
           alt="Home"></a>
-      <img src="images/logo.png" alt="logo" class="logo phone">
+      <img src="/images/icons/logo.png" alt="logo" class="logo phone">
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
       <a href="#" class="pc">Trouver un job</a>
@@ -58,7 +58,7 @@ function content_660416e447e185_04816363 (Smarty_Internal_Template $_smarty_tpl)
       <a href="#" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="/images/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
+      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">

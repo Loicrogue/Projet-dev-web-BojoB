@@ -896,6 +896,8 @@ main {
         align-items: flex-start;
         padding-bottom: 0.5%;
         flex: 1 0 auto;
+        min-height:270%;
+        height:fit-content;
     }
 
     section {
@@ -1186,6 +1188,7 @@ main {
         flex-wrap: wrap;
         justify-content: center;
         font-size: 1.5vw;
+        width:60vw;
     }
 
     .filters {
