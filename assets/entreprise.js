@@ -30,7 +30,7 @@ topOffres();
 function topEntreprise() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "http://localhost/Projet/api/entreprises/stat");
+    req.open("GET", "/api/entreprises/stat");
     req.send();
     req.responseType = "json";
 
@@ -68,7 +68,7 @@ function topEntreprise() {
 function topOffres() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "http://localhost/Projet_/Projet-dev-web/api/stat");
+    req.open("GET", "/api/stat");
     req.send();
     req.responseType = "json";
 

@@ -234,6 +234,10 @@ footer {
         display: none;
     }
 
+    .tablette {
+        display: none;
+    }
+
     .pc {
         display: block;
     }
