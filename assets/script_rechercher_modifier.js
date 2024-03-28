@@ -374,12 +374,12 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
       const description_ = form.querySelector("textarea[name='description_']").value;
       const cheminImg = form.querySelector("input[name='photo']").value;
       //const promo = form.querySelector("input[name='promo']").value;
-      const promo = 2;
-      const ID_utilisateur = 1;//IDSelect;
+      const ID_promo = 2;
+      const ID_utilisateur = CompteID;//IDSelect;
       //console.log(type_utilisateur, age, nom, description_);
 
       //alert(login, password);      
-      sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, promo);
+      sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
     });
   });
 
@@ -390,7 +390,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 
 
    //modif mais juste apres
-  function sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, promo) {
+  function sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo) {
     //console.log("mon bb : ", age);
     try {
       //console.log("post");
@@ -410,7 +410,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
           mail: mail,
           description_: description_,
           cheminImg: cheminImg,
-          promo: promo
+          ID_promo: ID_promo
 
         }),
       })
@@ -423,7 +423,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
         })
         .then(text => {
           console.log(text); // Affiche le texte reçu de la réponse
-          //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
+          window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
         })
 
       //window.location.href = "entreprise.html";

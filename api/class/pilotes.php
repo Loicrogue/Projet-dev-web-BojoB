@@ -18,7 +18,7 @@ class Compte extends BdBase
     private $mail;
     private $description_;
     private $cheminImg;
-    private $promo;
+    private $ID_promo;
 
 
     // constructeur
@@ -33,8 +33,8 @@ class Compte extends BdBase
         }
 
 
-        if (isset ($_POST["promo"])) {
-            $this->promo = $_POST["promo"];
+        if (isset ($_POST["ID_promo"])) {
+            $this->ID_promo = $_POST["ID_promo"];
         }
         if (isset ($_POST["description_"])) {
             $this->description_ = $_POST["description_"];
@@ -97,7 +97,7 @@ class Compte extends BdBase
         Mot_de_passe = :mot_de_passe,
         mail = :mail,
         description_ = :description_,
-        #chemin_img = :cheminImg,
+        chemin_img = :cheminImg,
         ID_promo = :ID_promo
 
         WHERE ID_utilisateur = :ID_utilisateur 
@@ -113,21 +113,10 @@ class Compte extends BdBase
         $stmt->bindParam(':mot_de_passe', $this->password);
         $stmt->bindParam(':mail', $this->mail);
         $stmt->bindParam(':description_', $this->description_);
-        //$stmt->bindParam(':cheminImg', $this->cheminImg);
-        $stmt->bindParam(':promo', $this->promo);
+        $stmt->bindParam(':cheminImg', $this->cheminImg);
+        $stmt->bindParam(':ID_promo', $this->ID_promo);
 
-        //var_dump($this);
-        
-        //$this->prepaRequete($stmt);
-        echo("toto");
-        try {
-        var_export($stmt->execute()); // execution de la requete.
-        }
-        catch (PDOException $e) {
-        
-        var_export($e->getMessage());   
-        }
-        echo("toto");
+        $this->prepaRequete($stmt);
     }
 
     public function updatePilote()
@@ -182,7 +171,9 @@ class Compte extends BdBase
     // méthode appelé par la méthode requete afin de fonctionner.
     public function prepaRequete($stmt)
     {
+        
         $stmt->execute(); // execution de la requete.
+        
         $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $stmt->closeCursor();
     }
