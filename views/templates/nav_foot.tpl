@@ -4,7 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/assets/{block name="css"}{/block}.css">
+  <meta name="description" content="Bojob.fr, le site pour trouver un beau job !">
+  {* <link rel="stylesheet" href="/assets/{block name="css"}{/block}.css"> *}
+  <link rel="preload" href="/assets/{block name="css"}{/block}.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/{block name="css"}{/block}.css"></noscript>
   <link rel="stylesheet" href="/assets/popup.css">
   <title>Bojob.fr - {block name="title"}default{/block}</title>
   <script src="/assets/{block name="script"}{/block}.js" defer></script>
@@ -17,8 +20,7 @@
     <nav>
       <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
-          alt="Home"></a>
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button" alt="Home"></a>
       <img src="/images/icons/logo.png" alt="logo" class="logo phone">
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>

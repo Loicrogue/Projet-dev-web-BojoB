@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 15:54:21
+/* Smarty version 4.5.1, created on 2024-03-28 08:31:53
   from 'C:\www\Projet-dev-web\views\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6604331d50bd61_13698288',
+  'unifunc' => 'content_66051ce9d53157_72997042',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '313d50172e4c3ac17cd933e46a83086295c7b139' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\templates\\nav_foot.tpl',
-      1 => 1711551250,
+      1 => 1711611110,
       2 => 'file',
     ),
   ),
@@ -20,10 +20,10 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_6604331d50bd61_13698288 (Smarty_Internal_Template $_smarty_tpl) {
+function content_66051ce9d53157_72997042 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_loadInheritance();
 $_smarty_tpl->inheritance->init($_smarty_tpl, false);
-$_smarty_tpl->compiled->nocache_hash = '19757777076604331d4e0e79_48453950';
+$_smarty_tpl->compiled->nocache_hash = '122706000566051ce9d0fb43_28834781';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -31,18 +31,23 @@ $_smarty_tpl->compiled->nocache_hash = '19757777076604331d4e0e79_48453950';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/assets/<?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_8511129126604331d501b24_64171265', "css");
+  <meta name="description" content="Bojob.fr, le site pour trouver un beau job !">
+    <link rel="preload" href="/assets/<?php 
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_53080083066051ce9d48633_95858632', "css");
 ?>
-.css">
+.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/<?php 
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_85791891966051ce9d49254_94543778', "css");
+?>
+.css"></noscript>
   <link rel="stylesheet" href="/assets/popup.css">
   <title>Bojob.fr - <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_101681676604331d5026c6_22555634', "title");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_138176591666051ce9d49875_29716568', "title");
 ?>
 </title>
   <?php echo '<script'; ?>
  src="/assets/<?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_7279762976604331d502fc0_15186741', "script");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_131898751666051ce9d4a0d2_93506599', "script");
 ?>
 .js" defer><?php echo '</script'; ?>
 >
@@ -57,8 +62,7 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_7279762976604331d5
     <nav>
       <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
-          alt="Home"></a>
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button" alt="Home"></a>
       <img src="/images/icons/logo.png" alt="logo" class="logo phone">
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
@@ -113,7 +117,7 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_7279762976604331d5
   </header>
 
   <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_19500644036604331d50b797_78508501', "content");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_10008514566051ce9d52b23_55524047', "content");
 ?>
 
 
@@ -127,12 +131,25 @@ $_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_19500644036604331d
 
 </html><?php }
 /* {block "css"} */
-class Block_8511129126604331d501b24_64171265 extends Smarty_Internal_Block
+class Block_53080083066051ce9d48633_95858632 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'css' => 
   array (
-    0 => 'Block_8511129126604331d501b24_64171265',
+    0 => 'Block_53080083066051ce9d48633_95858632',
+  ),
+);
+public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
+}
+}
+/* {/block "css"} */
+/* {block "css"} */
+class Block_85791891966051ce9d49254_94543778 extends Smarty_Internal_Block
+{
+public $subBlocks = array (
+  'css' => 
+  array (
+    0 => 'Block_85791891966051ce9d49254_94543778',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -140,12 +157,12 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 }
 /* {/block "css"} */
 /* {block "title"} */
-class Block_101681676604331d5026c6_22555634 extends Smarty_Internal_Block
+class Block_138176591666051ce9d49875_29716568 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'title' => 
   array (
-    0 => 'Block_101681676604331d5026c6_22555634',
+    0 => 'Block_138176591666051ce9d49875_29716568',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -155,12 +172,12 @@ default<?php
 }
 /* {/block "title"} */
 /* {block "script"} */
-class Block_7279762976604331d502fc0_15186741 extends Smarty_Internal_Block
+class Block_131898751666051ce9d4a0d2_93506599 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'script' => 
   array (
-    0 => 'Block_7279762976604331d502fc0_15186741',
+    0 => 'Block_131898751666051ce9d4a0d2_93506599',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -168,12 +185,12 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
 }
 /* {/block "script"} */
 /* {block "content"} */
-class Block_19500644036604331d50b797_78508501 extends Smarty_Internal_Block
+class Block_10008514566051ce9d52b23_55524047 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'content' => 
   array (
-    0 => 'Block_19500644036604331d50b797_78508501',
+    0 => 'Block_10008514566051ce9d52b23_55524047',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {

@@ -1,1 +1,3 @@
 *.log
+cache/*
+views/template_c/*
