@@ -286,7 +286,7 @@ function FillInputsCompte(id) {
       return response.json();
     })
     .then((data) => {
-      CompteID = data[id].ID_entreprise;
+      CompteID = data[id].ID_utilisateur;
       document.getElementById("name").value = data[id].nom;
       document.getElementById("name2").value = data[id].prenom;
       document.getElementById("email").value = data[id].mail;
