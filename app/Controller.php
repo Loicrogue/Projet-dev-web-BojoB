@@ -32,7 +32,6 @@ abstract class Controller
     {
         session_start();
         header("Access-Control-Allow-Origin: *");
-
         if (!isset ($_SESSION['login'])) {
             header("Location: /login"); // redirection
             exit; // arrêt du script

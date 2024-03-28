@@ -311,10 +311,13 @@ else if (window.location.pathname == "/entreprise/edit") {
   if (localStorage.getItem("editEntrepriseMode") == "edit") {
     document.getElementById("edittitle").textContent = "Modifier une entreprise";
     FillInputsEntreprise(localStorage.getItem("selectedEntrepriseID"));
+    document.getElementById("eval").className="hidden";
+    document.getElementById("evallabel").className="hidden";
   }
   else {
     document.getElementById("edittitle").textContent = "Créer une entreprise";
-
+    document.getElementById("eval").className="editinput";
+    document.getElementById("evallabel").className="";
   }
 
   const form = document.querySelector("#form_modif");
@@ -340,19 +343,20 @@ else if (window.location.pathname == "/entreprise/edit") {
       const description = form.querySelector("textarea[name='description']").value;
       const ID_ville = form.querySelector("select[name='ville']").value;
       const ID_secteur = form.querySelector("select[name='secteur']").value;
+      const note = form.querySelector("input[name='note']").value;
 
       const ID_entreprise = IDSelect;
       // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
       //console.log(nom, email, CA, description);
 
       //alert(login, password);
-      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ID_ville, ID_secteur);
+      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ID_ville, ID_secteur, note);
     });
   });
 
   // moi
 
-  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ID_ville, ID_secteur) {
+  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ID_ville, ID_secteur, note) {
     let aurl = "";
     if (localStorage.getItem("editEntrepriseMode") == "edit") {
       aurl = "/api/entreprises/update";
@@ -360,7 +364,6 @@ else if (window.location.pathname == "/entreprise/edit") {
       aurl = "/api/entreprises/create";
     }
     try {
-
       //console.log("post");
       fetch(aurl, {
         method: "POST",
@@ -378,7 +381,8 @@ else if (window.location.pathname == "/entreprise/edit") {
           CA: CA,
           description: description,
           ID_ville: ID_ville,
-          ID_secteur: ID_secteur
+          ID_secteur: ID_secteur,
+          note: note
         }),
       })
         .then(response => {

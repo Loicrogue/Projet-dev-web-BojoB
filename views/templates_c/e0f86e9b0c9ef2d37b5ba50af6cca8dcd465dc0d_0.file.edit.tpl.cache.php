@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-27 16:23:42
+/* Smarty version 4.5.1, created on 2024-03-28 16:38:13
   from 'C:\www\Projet-dev-web\views\entreprise\edit.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_660439feee74c0_23020219',
+  'unifunc' => 'content_66058ee5d2bec8_08172721',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'e0f86e9b0c9ef2d37b5ba50af6cca8dcd465dc0d' => 
     array (
       0 => 'C:\\www\\Projet-dev-web\\views\\entreprise\\edit.tpl',
-      1 => 1711547281,
+      1 => 1711640279,
       2 => 'file',
     ),
   ),
@@ -20,35 +20,35 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   array (
   ),
 ),false)) {
-function content_660439feee74c0_23020219 (Smarty_Internal_Template $_smarty_tpl) {
+function content_66058ee5d2bec8_08172721 (Smarty_Internal_Template $_smarty_tpl) {
 $_smarty_tpl->_loadInheritance();
 $_smarty_tpl->inheritance->init($_smarty_tpl, true);
-$_smarty_tpl->compiled->nocache_hash = '1780668513660439feec2990_22070013';
+$_smarty_tpl->compiled->nocache_hash = '208300370766058ee5cf3575_43510673';
 ?>
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_1523694743660439feee59a2_84773778', "css");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_196390514366058ee5d2a472_12772199', "css");
 ?>
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_15627733660439feee6822_10919461', "script");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_48422583366058ee5d2b2b2_36477109', "script");
 ?>
 
 
 
 <?php 
-$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_818025270660439feee6f18_52511034', "content");
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_134896260266058ee5d2b920_04953578', "content");
 $_smarty_tpl->inheritance->endChild($_smarty_tpl, "views/templates/nav_foot.tpl");
 }
 /* {block "css"} */
-class Block_1523694743660439feee59a2_84773778 extends Smarty_Internal_Block
+class Block_196390514366058ee5d2a472_12772199 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'css' => 
   array (
-    0 => 'Block_1523694743660439feee59a2_84773778',
+    0 => 'Block_196390514366058ee5d2a472_12772199',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -58,12 +58,12 @@ entreprise<?php
 }
 /* {/block "css"} */
 /* {block "script"} */
-class Block_15627733660439feee6822_10919461 extends Smarty_Internal_Block
+class Block_48422583366058ee5d2b2b2_36477109 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'script' => 
   array (
-    0 => 'Block_15627733660439feee6822_10919461',
+    0 => 'Block_48422583366058ee5d2b2b2_36477109',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -73,12 +73,12 @@ entreprise<?php
 }
 /* {/block "script"} */
 /* {block "content"} */
-class Block_818025270660439feee6f18_52511034 extends Smarty_Internal_Block
+class Block_134896260266058ee5d2b920_04953578 extends Smarty_Internal_Block
 {
 public $subBlocks = array (
   'content' => 
   array (
-    0 => 'Block_818025270660439feee6f18_52511034',
+    0 => 'Block_134896260266058ee5d2b920_04953578',
   ),
 );
 public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
@@ -141,6 +141,10 @@ public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
               <div class="wrap">
                 <label for="revenue">Chiffre d'affaires</label>
                 <input type="text" name="CA" id="revenue" class="editinput">
+              </div>
+              <div class="wrap">
+                <label for="eval" id="evallabel">Note initiale</label>
+                <input type="number" name="note" id="eval" class="editinput" min="0" max="5">
               </div>
             </div>
           </div>

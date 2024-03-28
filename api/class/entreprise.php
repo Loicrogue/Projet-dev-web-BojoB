@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 /* cree class bdd autre fichier */
 
 require_once ("./class/BdBase.php");
@@ -39,6 +39,7 @@ class Entreprise extends BdBase
     private $site = null;// update
     private $collaborateurs = null;// update
     private $creation = null;// update
+    private $note = null;// update
 
     // constructeur
 
@@ -122,6 +123,10 @@ class Entreprise extends BdBase
             $this->ID_secteur = $_POST["ID_secteur"];
         }
 
+        if (isset ($_POST["note"])) {
+            $this->note = $_POST["note"];
+        }
+
         //var_dump($this->description);
         /*
         $this->username = $_POST["login"];
@@ -178,6 +183,7 @@ class Entreprise extends BdBase
 
     public function create()
     {
+        var_dump($_POST);
 
         $this->req = "INSERT INTO Entreprise VALUES
         (NULL ,:nom, :mail, :web, :nb_collab, :date_creation, :age_moyen, :CA, 1, :description_, :chemin_logo, :chemin_baniere);
@@ -188,8 +194,8 @@ class Entreprise extends BdBase
         insert into localise values
         ((SELECT MAX(ID_entreprise) FROM Entreprise), :ID_ville);
 
-        -- insert into evaluation values
-        -- (NULL, :note, (SELECT MAX(ID_entreprise), );
+        insert into evaluation values
+        (NULL, :note, (SELECT MAX(ID_entreprise) FROM Entreprise), (SELECT ID_utilisateur FROM utilisateur WHERE (utilisateur.login = :login_)));
         ";
 
         $stmt = $this->conn->prepare($this->req);
@@ -207,6 +213,9 @@ class Entreprise extends BdBase
         $stmt->bindParam(':chemin_baniere', $this->chemin_baniere);
         $stmt->bindParam(':ID_secteur', $this->ID_secteur);
         $stmt->bindParam(':ID_ville', $this->ID_ville);
+        $stmt->bindParam(':note', $this->note);
+        $stmt->bindParam(':login_', $_SESSION['login']);
+        // var_dump($this->note);
 
 
         $this->prepaRequete($stmt);
@@ -243,7 +252,15 @@ class Entreprise extends BdBase
         update possede set
         ID_secteur = :ID_secteur
         where
-        ID_entreprise = :ID_entreprise;';
+        ID_entreprise = :ID_entreprise;
+        
+        update evaluation set
+        note = :note
+        where
+        ID_entreprise = :ID_entreprise;
+        ';
+
+        
 
         $stmt = $this->conn->prepare($this->req);
 
@@ -261,6 +278,7 @@ class Entreprise extends BdBase
         $stmt->bindParam(':etat', $this->etat);
         $stmt->bindParam(':chemin_logo', $this->etat);
         $stmt->bindParam(':chemin_baniere', $this->etat);
+        $stmt->bindParam(':note', $this->note);
         /*
                 var_dump($this->nom);
                 var_dump($this->mail);

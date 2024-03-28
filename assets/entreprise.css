@@ -1087,6 +1087,7 @@ main {
 
     #edittitle {
         font-size: 3em;
+        height:5vw;
     }
 
     .editinput {
