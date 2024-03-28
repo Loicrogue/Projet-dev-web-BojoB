@@ -7,12 +7,45 @@ class Compte extends BdBase {
 // variable
     private $req;
     private $data;
+ 
+
 
 
 // constructeur
     public function __construct($param)
     {
         parent::__construct();
+
+        if (isset ($_POST["prenom"])) {
+            $this->prenom = $_POST["prenom"];
+        }
+        if (isset ($_POST["promo"])) {
+            $this->promo = $_POST["promo"];
+        }
+        if (isset ($_POST["description_"])) {
+            $this->description_ = $_POST["description_"];
+        }
+        if (isset ($_POST["cheminImg"])) {
+            $this->cheminImg = $_POST["cheminImg"];
+        }
+        if (isset ($_POST["mot_de_passe"])) {
+            $this->mot_de_passe = $_POST["mot_de_passe"];
+        }
+        if (isset ($_POST["ID_utilisateur"])) {
+            $this->ID_utilisateur = $_POST["ID_utilisateur"];
+        }
+        if (isset ($_POST["nom"])) {
+            $this->nom = $_POST["nom"];
+        }
+        if (isset ($_POST["mail"])) {
+            $this->mail = $_POST["mail"];
+        }
+        if (isset ($_POST["age"])) {
+            $this->age = $_POST["age"];
+        }
+        if (isset ($_POST["type_utilisateur"])) {
+            $this->type_utilisateur = $_POST["type_utilisateur"];
+        }
     }
 
 // méthode de requete
