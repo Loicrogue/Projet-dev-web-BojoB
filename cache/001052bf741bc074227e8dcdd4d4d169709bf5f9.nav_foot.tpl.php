@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-26 15:26:41
+/* Smarty version 4.5.1, created on 2024-03-28 14:40:25
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6602db21e0fc18_03833631',
+  'unifunc' => 'content_660573493d9581_41911036',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6602db21e0fc18_03833631 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660573493d9581_41911036 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -63,7 +63,7 @@ function content_6602db21e0fc18_03833631 (Smarty_Internal_Template $_smarty_tpl)
 
     <div class="sectioncontainer">                <!-- Début -->
     <h1>Rechercher un compte</h1>
-       <div class="sectioncontainer"> <!-- Début -->
+       <div class="sectioncontainer1"> <!-- Début -->
     <main>
         <form id="form_recherche">
             <div class="search-container">
@@ -79,45 +79,12 @@ function content_6602db21e0fc18_03833631 (Smarty_Internal_Template $_smarty_tpl)
             </div>
         </form>
         <div class="addCompte">
-            <button id="Ajouter" onclick="Ajouter()">Ajouter un compte</button>
+            <button id="Ajouter" onclick="AddMoreCompte(5)">Ajouter un compte</button>
         </div>
         
-        <div class="sectioncontainer" id="sectioncontainer">
+        <div class="sectioncontainer2" id="sectioncontainer2">
 
-            <div class="cadre1" id="1">
-                <div class="part1_rechercher">
-                    <div class="sous_part1_rechercher">
-                        <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
-                        <p id="nomPrenom">Prénom Nom</p>
-                        <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon1" onclick="Modifier()">
-                    </div>
-                    <div class="sous_part1_rechercher">
-                        <div>
-                            <img src="images/profil.png" alt="Profil" id="profil">
-                        </div>
             
-                        <div class="sous_sous_part1_rechercher">
-                            <div class="part_mail">
-                                <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
-                                <p><input type="text" id="mail_rechercher" placeholder="ex : prenom.nom@exemple.fr"></p>
-                            </div>
-                            <div>
-                                <p><input type="text" id="age_rechercher" placeholder="age : 18 ans"></p>
-                            </div>
-                            <div>
-                                <p><input type="text" id="type_rechercher" placeholder="ex : Pilote"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="part2_rechercher">
-                    <label for="description_rechercher">Description</label>
-                    <textarea id="description_rechercher" placeholder="Exemple de texte..." rows="10"></textarea>
-                </div>
-                <div class="part3_rechercher">
-                    <img src="images/crayon.png" alt="Crayon" width="25px" height="25px" id="crayon2" onclick="Modifier()">
-                </div>
-            </div>
             
         </div>
 
