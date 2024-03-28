@@ -1,24 +1,38 @@
-<?php 
+<?php
 
-require_once("./class/BdBase.php");
+require_once ("./class/BdBase.php");
 
-class Compte extends BdBase {
+class Compte extends BdBase
+{
 
-// variable
+    // variable
+
     private $req;
     private $data;
- 
+    private $type_utilisateur;
+    private $ID_utilisateur;
+    private $nom;
+    private $prenom;
+    private $age;
+    private $password;
+    private $mail;
+    private $description_;
+    private $cheminImg;
+    private $promo;
 
 
-
-// constructeur
+    // constructeur
     public function __construct($param)
     {
         parent::__construct();
 
+
+
         if (isset ($_POST["prenom"])) {
             $this->prenom = $_POST["prenom"];
         }
+
+
         if (isset ($_POST["promo"])) {
             $this->promo = $_POST["promo"];
         }
@@ -28,8 +42,8 @@ class Compte extends BdBase {
         if (isset ($_POST["cheminImg"])) {
             $this->cheminImg = $_POST["cheminImg"];
         }
-        if (isset ($_POST["mot_de_passe"])) {
-            $this->mot_de_passe = $_POST["mot_de_passe"];
+        if (isset ($_POST["password"])) {
+            $this->password = $_POST["password"];
         }
         if (isset ($_POST["ID_utilisateur"])) {
             $this->ID_utilisateur = $_POST["ID_utilisateur"];
@@ -48,8 +62,9 @@ class Compte extends BdBase {
         }
     }
 
-// méthode de requete
-    public function Read() {
+    // méthode de requete
+    public function Read()
+    {
 
         $this->req = "SELECT * from utilisateur";
 
@@ -59,8 +74,9 @@ class Compte extends BdBase {
         return $this->data;
     }
 
-    
-    public function create() {
+
+    public function create()
+    {
 
         $this->req = '';
 
@@ -71,18 +87,19 @@ class Compte extends BdBase {
     }
 
 
-    public function updateEtudiant() {  // requete a ajuster dans votre cas
+    public function updateEtudiant()
+    {  
         $this->req = "UPDATE Utilisateur
         SET
         prenom = :prenom,
         nom = :nom,
         age = :age,
-        Mot_de_passe = :mot_de_passe:,
+        Mot_de_passe = :mot_de_passe,
         mail = :mail,
         description_ = :description_,
-        chemin_img = :cheminImg,
+        #chemin_img = :cheminImg,
         ID_promo = :ID_promo
-        
+
         WHERE ID_utilisateur = :ID_utilisateur 
         and type_utilisateur = :type_utilisateur;";
 
@@ -90,21 +107,31 @@ class Compte extends BdBase {
 
         $stmt->bindParam(':type_utilisateur', $this->type_utilisateur);
         $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur);
-        $stmt->bindParam(':nom', $this->nom); 
+        $stmt->bindParam(':nom', $this->nom);
         $stmt->bindParam(':prenom', $this->prenom);
         $stmt->bindParam(':age', $this->age);
-        $stmt->bindParam(':mot_de_passe', $this->password); 
-        $stmt->bindParam(':mail', $this->mail); 
-        $stmt->bindParam(':description_', $this->description_); 
-        $stmt->bindParam(':cheminImg', $this->cheminImg); 
-        $stmt->bindParam(':promo', $this->promo);   
+        $stmt->bindParam(':mot_de_passe', $this->password);
+        $stmt->bindParam(':mail', $this->mail);
+        $stmt->bindParam(':description_', $this->description_);
+        //$stmt->bindParam(':cheminImg', $this->cheminImg);
+        $stmt->bindParam(':promo', $this->promo);
 
-
-        $this->prepaRequete($stmt);
-        return $this->data;
+        //var_dump($this);
+        
+        //$this->prepaRequete($stmt);
+        echo("toto");
+        try {
+        var_export($stmt->execute()); // execution de la requete.
+        }
+        catch (PDOException $e) {
+        
+        var_export($e->getMessage());   
+        }
+        echo("toto");
     }
 
-    public function updatePilote() {  // requete a ajuster dans votre cas
+    public function updatePilote()
+    {  // requete a ajuster dans votre cas
         $this->req = '';
 
         $stmt = $this->conn->prepare($this->req);
@@ -114,7 +141,8 @@ class Compte extends BdBase {
     }
 
 
-    public function evaluate() {
+    public function evaluate()
+    {
 
         $this->req = '';
 
@@ -125,7 +153,8 @@ class Compte extends BdBase {
     }
 
 
-    public function delete() {
+    public function delete()
+    {
 
         $this->req = '';
 
@@ -135,9 +164,10 @@ class Compte extends BdBase {
         return $this->data;
     }
 
-    
 
-    public function stat() { // cette requete a 3 version, voir requete sql
+
+    public function stat()
+    { // cette requete a 3 version, voir requete sql
 
         $this->req = '';
 
@@ -147,14 +177,11 @@ class Compte extends BdBase {
         return $this->data;
     }
 
-    
 
-// méthode appelé par la méthode requete afin de fonctionner.
-    public function prepaRequete($stmt) {
 
-        //$pdo = getConnexion();
-        //$stmt = $pdo->prepare($this->req); // on prepare la requete.
-
+    // méthode appelé par la méthode requete afin de fonctionner.
+    public function prepaRequete($stmt)
+    {
         $stmt->execute(); // execution de la requete.
         $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $stmt->closeCursor();

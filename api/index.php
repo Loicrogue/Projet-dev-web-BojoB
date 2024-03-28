@@ -167,6 +167,7 @@ try {
                             break;
 
                         case "updateEtudiant":
+                            
                             $reqPilote = new Compte($parametreGet);
                             $response = $reqPilote->updateEtudiant();
                             sendResponse($response);

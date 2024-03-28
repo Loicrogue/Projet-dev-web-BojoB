@@ -363,33 +363,25 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 
     
     form.addEventListener("submit", function (event) {
-      event.preventDefault(); // Empêche l'envoi du formulaire par défaut
+      event.preventDefault(); 
 
-      //const ID = localStorage.getItem("selectedEntrepriseID");
-
-      const nom = form.querySelector("input[name='Nom']").value;
+      const type_utilisateur = form.querySelector("input[name='type_utilisateur']").value;
+      const nom = form.querySelector("input[name='nom']").value;
+      const prenom = form.querySelector("input[name='prenom']").value;
+      const age = form.querySelector("input[name='age']").value;
       const mail = form.querySelector("input[type='email']").value;
-      const adresse = form.querySelector("input[name='adresse']").value;
-      const site = form.querySelector("input[name='site']").value;
-      //const logo = form.querySelector("input[name='logo']").value;
-      //const banniere = form.querySelector("input[name='banniere']").value;
-      const collaborateurs = form.querySelector("input[name='collaborateur']").value;
-      const creation = form.querySelector("input[name='creation']").value;
-      const CA = form.querySelector("input[name='CA']").value;
-      const description = form.querySelector("textarea[name='description']").value;
+      const password = form.querySelector("input[type='password']").value;
+      const description_ = form.querySelector("textarea[name='description_']").value;
+      const cheminImg = form.querySelector("input[name='photo']").value;
+      //const promo = form.querySelector("input[name='promo']").value;
+      const promo = 2;
+      const ID_utilisateur = 1;//IDSelect;
+      //console.log(type_utilisateur, age, nom, description_);
 
-      const ID_entreprise = IDSelect;
-      // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
-      //console.log(nom, email, CA, description);
-
-      //alert(login, password);
-      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
+      //alert(login, password);      
+      sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, promo);
     });
   });
-
-
-
-
 
 
 
@@ -397,26 +389,28 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 
 
 
-  /* //modif mais juste apres
-  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description) {
-
+   //modif mais juste apres
+  function sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, promo) {
+    //console.log("mon bb : ", age);
     try {
       //console.log("post");
-      fetch("/api/entreprises/update", {
+      fetch("/Projet_/Projet-dev-web/api/pilotes/updateEtudiant", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          ID_entreprise: ID_entreprise,
+          
+          ID_utilisateur: ID_utilisateur,
+          type_utilisateur: type_utilisateur,
           nom: nom,
+          prenom: prenom,
+          age: age,
+          password: password,
           mail: mail,
-          adresse: adresse,
-          site: site,
-          collaborateurs: collaborateurs,
-          creation: creation,
-          CA: CA,
-          description: description
+          description_: description_,
+          cheminImg: cheminImg,
+          promo: promo
 
         }),
       })
@@ -429,23 +423,15 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
         })
         .then(text => {
           console.log(text); // Affiche le texte reçu de la réponse
-          window.location.replace("/entreprise");
-          /*
-          if (text === "true") {
-              window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
-          }
-          else {
-              console.log("La réponse n'est pas true.");
-          }
+          //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
         })
-
 
       //window.location.href = "entreprise.html";
     } catch (e) {
       console.error(e);
     }
   }
-*/
+
 
   // pas important pour le moment
 

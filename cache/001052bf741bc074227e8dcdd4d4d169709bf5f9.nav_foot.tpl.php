@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-28 14:57:44
+/* Smarty version 4.5.1, created on 2024-03-28 17:06:02
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6605775812a6d4_80989298',
+  'unifunc' => 'content_6605956adec127_00847365',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6605775812a6d4_80989298 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6605956adec127_00847365 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -73,23 +73,23 @@ function content_6605775812a6d4_80989298 (Smarty_Internal_Template $_smarty_tpl)
                 <div class="part1_modif">
                     <div>
                         <label for="nom">Nom</label>
-                        <input type="text" class="nom_modif_cree" id="name">
+                        <input type="text" name="nom" class="nom_modif_cree" id="name">
                     </div>
                     <div>
                         <label for="prenom">Prénom</label>
-                        <input type="text" class="prenom_modif_cree" id="name2">
+                        <input type="text" name="prenom" class="prenom_modif_cree" id="name2">
                     </div>
                     <div>
                         <label for="age">Age</label>
-                        <input type="text" id="age">
+                        <input type="text" name="age" id="age">
                     </div>
                     <div>
                         <label for="email">Email</label>    
-                        <input type="email" id="email" autocomplete="on">
+                        <input type="email" name="mail" id="email" autocomplete="on">
                     </div>
                     <div>
                         <label for="photo">Photo</label>
-                        <input type="file" id="photo">
+                        <input type="file" name="photo" id="photo">
                     </div>
                     <div>
                         <label for="mdp">Mot de passe</label>
@@ -97,12 +97,12 @@ function content_6605775812a6d4_80989298 (Smarty_Internal_Template $_smarty_tpl)
                     </div>
                     <div>
                         <label for="typeCompte">Type de compte</label>
-                        <input type="text" id="typeCompte">
+                        <input type="text" name="type_utilisateur" id="typeCompte">
                     </div>
                 </div>
                 <div class="part2_modif">
                     <label for="description_modif">Description</label>
-                    <textarea type="text" id="description_modif" placeholder="Inserer votre texte..." rows="20"></textarea>
+                    <textarea type="text" name="description_" id="description_modif" placeholder="Inserer votre texte..." rows="20"></textarea>
                 
                     <div class="appliquer">
                         <button type="reset" id="supprimer">Supprimer</button>
