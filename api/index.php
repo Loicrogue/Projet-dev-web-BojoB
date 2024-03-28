@@ -161,14 +161,29 @@ try {
                 require_once ("./class/pilotes.php");
                 switch ($url[1]) {
                         case "read":
-                            $reqPilote = new Pilote($parametreGet);
+                            $reqPilote = new Compte($parametreGet);
                             $response = $reqPilote->Read();
                             sendResponse($response);
                             break;
+
+                        case "updateEtudiant":
+                            $reqPilote = new Compte($parametreGet);
+                            $response = $reqPilote->updateEtudiant();
+                            sendResponse($response);
+                            break;
+
+                        case "updatePilote":
+                            $reqPilote = new Compte($parametreGet);
+                            $response = $reqPilote->updatePilote();
+                            sendResponse($response);
+                            break;
+
                         default:
                         throw new Exception("Erreur de requete.");
                     }
                     break;
+
+                    /*
 
             case "etudiants": // recherche etudiant
                 if (empty ($url[1])) {
@@ -178,7 +193,7 @@ try {
                 } else {
                     throw new Exception("Vous n'avez pas renseigné le numéro de formation");
                 }
-                break;
+                break;*/
 
 
 

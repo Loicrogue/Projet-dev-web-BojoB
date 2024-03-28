@@ -2,7 +2,7 @@
 
 require_once("./class/BdBase.php");
 
-class Pilote extends BdBase {
+class Compte extends BdBase {
 
 // variable
     private $req;
@@ -38,7 +38,40 @@ class Pilote extends BdBase {
     }
 
 
-    public function update() {  // requete a ajuster dans votre cas
+    public function updateEtudiant() {  // requete a ajuster dans votre cas
+        $this->req = "UPDATE Utilisateur
+        SET
+        prenom = :prenom,
+        nom = :nom,
+        age = :age,
+        Mot_de_passe = :mot_de_passe:,
+        mail = :mail,
+        description_ = :description_,
+        chemin_img = :cheminImg,
+        ID_promo = :ID_promo
+        
+        WHERE ID_utilisateur = :ID_utilisateur 
+        and type_utilisateur = :type_utilisateur;";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':type_utilisateur', $this->type_utilisateur);
+        $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur);
+        $stmt->bindParam(':nom', $this->nom); 
+        $stmt->bindParam(':prenom', $this->prenom);
+        $stmt->bindParam(':age', $this->age);
+        $stmt->bindParam(':mot_de_passe', $this->password); 
+        $stmt->bindParam(':mail', $this->mail); 
+        $stmt->bindParam(':description_', $this->description_); 
+        $stmt->bindParam(':cheminImg', $this->cheminImg); 
+        $stmt->bindParam(':promo', $this->promo);   
+
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function updatePilote() {  // requete a ajuster dans votre cas
         $this->req = '';
 
         $stmt = $this->conn->prepare($this->req);
