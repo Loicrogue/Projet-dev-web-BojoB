@@ -26,20 +26,17 @@ function Annuler() {
 };
 
 let CompteID = 0;
-/*
-function Ajouter() {
-  const dest = document.getElementById("sectioncontainer2");
-  const template = document.createElement("div");
-  template.className = "cadre1";
-  template.id = CompteID;
-  template.innerHTML = templateCompte(CompteID, "test", "test", "tesaat", "@tamere", 422, 'je suis un user');
-  dest.appendChild(template);
-  CompteID++;
-};*/
+
 
 function templateCompte(id, description, nom, prenom, mail, age, user) {
   console.log("XXXXX", id);
-  return `
+  console.log("XXXXX", user);
+
+  let boutonModifStyle = ''; // Définir une chaîne vide par défaut
+
+  // Vérifier si l'utilisateur est un étudiant et définir le style du bouton de modification en conséquence
+  if (user !== "Etudiant") {
+    return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
           <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
@@ -70,14 +67,58 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
       <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
   </div>
   <div class="part3_rechercher">
-      <img src="images/crayon.png" class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
+      
   </div>
   `;
+  }
+
+  else {
+    return `
+  <div class="part1_rechercher">
+      <div class="sous_part1_rechercher">
+          <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
+          <p id="nomPrenom">`+ nom + ` ` + prenom + `</p>
+          
+      </div>
+      <div class="sous_part1_rechercher">
+          <div>
+              <img src="images/profil.png" alt="Profil" id="profil">
+          </div>
+
+          <div class="sous_sous_part1_rechercher">
+              <div class="part_mail">
+                  <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
+                  <p>Mail : `+ mail + `</p>
+              </div>
+              <div>
+                  <p> Age : `+ parseInt(age) + `</p>
+              </div>
+              <div>
+                  <p>Type d'utilisateur : `+ user + `</p>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="part2_rechercher">
+      <label for="description_rechercher">Description</label>
+      <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
+  </div>
+  <div class="part3_rechercher">
+      <img src="images/crayon.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
+  </div>
+  `;
+  }
+  
+
+  
 }
 
 
-function AddCompte() {
 
+
+
+function AddCompte() {
+  
   fetch(apiUrl)
     .then((response) => {
       return response.json();
@@ -91,11 +132,17 @@ function AddCompte() {
 
       try {
         let type_user;
+        //let boutonModif = document.getElementById('edit' + id);
 
         switch (parseInt(data[CompteID].type_utilisateur)) {
 
           case 0:
             type_user = "Etudiant";
+            //let boutonModif = document.getElementById('edit' + CompteID);
+            //console.log("rkgjhfhb", boutonModif)
+            //if (boutonModif) {
+              //boutonModif.style.display = 'none';
+            //}
             break;
 
           case 1:
@@ -125,13 +172,18 @@ function AddCompte() {
 }
 
 
+
+//let test = document.getElementById("profil");
+//test.style.display = 'none';
+
 function AddMoreCompte(nb) {
   for (let i = 0; i < nb; i++) {
     AddCompte();
   }
 }
 
-function AddFilter(name, table) {
+
+/*function AddFilter(name, table) {
   if (name != "note" && name != "nbpostul") {
     const url = "https://bojob.fr/api/" + name;
 
@@ -164,7 +216,7 @@ function AddFilter(name, table) {
     document.getElementById(name).innerHTML = s;
   }
 
-}
+}*/
 
 function CheckPerms(CompteID) {
   switch (userPerms) {
@@ -376,6 +428,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
       //const promo = form.querySelector("input[name='promo']").value;
       const ID_promo = 2;
       const ID_utilisateur = CompteID;//IDSelect;
+      console.log("aaaaa :", CompteID);
       //console.log(type_utilisateur, age, nom, description_);
 
       //alert(login, password);      
@@ -422,11 +475,10 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
           return response.text(); // Retourne la promesse du texte de la réponse
         })
         .then(text => {
-          console.log(text); // Affiche le texte reçu de la réponse
-          window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
+
+          //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
         })
 
-      //window.location.href = "entreprise.html";
     } catch (e) {
       console.error(e);
     }
@@ -453,3 +505,5 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 }
 
 AddMoreCompte(5);
+
+
