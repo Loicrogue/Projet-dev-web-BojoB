@@ -31,49 +31,8 @@ let CompteID = 0;
 function templateCompte(id, description, nom, prenom, mail, age, user) {
   console.log("XXXXX", id);
   console.log("XXXXX", user);
-
-  let boutonModifStyle = ''; // Définir une chaîne vide par défaut
-
-  // Vérifier si l'utilisateur est un étudiant et définir le style du bouton de modification en conséquence
-  if (user !== "Etudiant") {
-    return `
-  <div class="part1_rechercher">
-      <div class="sous_part1_rechercher">
-          <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
-          <p id="nomPrenom">`+ nom + ` ` + prenom + `</p>
-          
-      </div>
-      <div class="sous_part1_rechercher">
-          <div>
-              <img src="images/profil.png" alt="Profil" id="profil">
-          </div>
-
-          <div class="sous_sous_part1_rechercher">
-              <div class="part_mail">
-                  <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
-                  <p>Mail : `+ mail + `</p>
-              </div>
-              <div>
-                  <p> Age : `+ parseInt(age) + `</p>
-              </div>
-              <div>
-                  <p>Type d'utilisateur : `+ user + `</p>
-              </div>
-          </div>
-      </div>
-  </div>
-  <div class="part2_rechercher">
-      <label for="description_rechercher">Description</label>
-      <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
-  </div>
-  <div class="part3_rechercher">
-      
-  </div>
-  `;
-  }
-
-  else {
-    return `
+  
+  return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
           <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
@@ -107,10 +66,6 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
       <img src="images/crayon.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
   </div>
   `;
-  }
-  
-
-  
 }
 
 
@@ -118,59 +73,52 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
 
 
 function AddCompte() {
-  
   fetch(apiUrl)
     .then((response) => {
       return response.json();
     })
     .then((data) => {
-      //console.log(data);
       const dest = document.getElementById("sectioncontainer2");
       const template = document.createElement("div");
       template.className = "cadre1";
-      //template.setAttribute("id", "entreprise" + CreateID);
 
       try {
         let type_user;
-        //let boutonModif = document.getElementById('edit' + id);
-
-        switch (parseInt(data[CompteID].type_utilisateur)) {
-
+        let compteID = CompteID; // Stocker l'ID du compte actuel
+        switch (parseInt(data[compteID].type_utilisateur)) {
           case 0:
             type_user = "Etudiant";
-            //let boutonModif = document.getElementById('edit' + CompteID);
-            //console.log("rkgjhfhb", boutonModif)
-            //if (boutonModif) {
-              //boutonModif.style.display = 'none';
-            //}
             break;
-
           case 1:
             type_user = "Pilote";
             break;
-
           case 2:
             type_user = "Admin";
             break;
-
           default:
             console.log("ca marche pas");
         }
 
-        template.innerHTML = templateCompte(CompteID, data[CompteID].description_, data[CompteID].nom, data[CompteID].prenom, data[CompteID].mail, data[CompteID].age, type_user);
-        //template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
-       
+        template.innerHTML = templateCompte(compteID, data[compteID].description_, data[compteID].nom, data[compteID].prenom, data[compteID].mail, data[compteID].age, type_user);
         dest.appendChild(template);
-        CheckPerms(CompteID);
-        CompteID++;
+        test(type_user, compteID); // Appeler test avec l'ID du compte actuel
+        CompteID++; // Incrémenter CompteID après l'ajout du compte
 
       } catch (error) {
         return;
       }
-
     });
 }
 
+function test(user, compteID) {
+  if (user === "Etudiant") {
+    console.log("va bruler");
+    let boutonModif = document.getElementById("edit" + compteID); // Utiliser l'ID du compte actuel
+    if (boutonModif) {
+      boutonModif.style.display = 'none';
+    }
+  }
+}
 
 
 //let test = document.getElementById("profil");
