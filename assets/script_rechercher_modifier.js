@@ -14,7 +14,7 @@ let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 let IDSelect = 0;
 */
-let apiUrl = '/Projet_/Projet-dev-web/api/pilotes/read';
+let apiUrl = '/Projet_/Projet-dev-web/api/comptes/read';
 
 /*Changer de page*/
 function Modifier() {
@@ -395,7 +395,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
     //console.log("mon bb : ", age);
     try {
       //console.log("post");
-      fetch("/Projet_/Projet-dev-web/api/pilotes/updateEtudiant", {
+      fetch("/Projet_/Projet-dev-web/api/comptes/updateEtudiant", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

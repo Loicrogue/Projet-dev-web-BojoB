@@ -44,100 +44,34 @@ class Entreprise extends BdBase
     {
         parent::__construct();
 
-        //var_dump($_POST);
-
-        if (isset ($param["nom"])) {
-            $this->nom = $param["nom"];
-        }
-
-        if (isset ($param["secteur"])) {
-            $this->secteur = $param["secteur"];
-        }
-
-        if (isset ($param["ville"])) {
-            $this->ville = $param["ville"];
-        }
-
-        if (isset ($param["offre"])) {
-            $this->offre = $param["offre"];
-        }
-
-        if (isset ($param["place_offre"])) {
-            $this->place_offre = $param["place_offre"];
-        }
-
-        if (isset ($param["salaire"])) {
-            $this->salaire = $param["salaire"];
-        }
-
-        if (isset ($param["etat"])) {
-            $this->etat = $param["etat"];
-        }
-
-        if (isset ($param["note"])) {
-            $this->stat = $param["note"];
-        }
-
-        // pour le post
-
-        //var_dump($_POST);
-
-        if (isset ($_POST["ID_entreprise"])) {
-            $this->ID_entreprise = $_POST["ID_entreprise"];
-        }
-        if (isset ($_POST["nom"])) {
-            $this->nom = $_POST["nom"];
-        }
-        if (isset ($_POST["mail"])) {
-            $this->mail = $_POST["mail"];
-        }/*
-      if(isset($_POST["adresse"])) {
-          $this->adresse = $_POST["adresse"];
-      }*/
-        if (isset ($_POST["site"])) {
-            $this->site = $_POST["site"];
-        }/*
-      if(isset($_POST["logo"])) {
-          $this->logo = $_POST["logo"];
-      }
-      if(isset($_POST["banniere"])) {
-          $this->banniere = $_POST["banniere"];
-      }*/
-        if (isset ($_POST["collaborateurs"])) {
-            $this->collaborateurs = $_POST["collaborateurs"];
-        }
-        if (isset ($_POST["creation"])) {
-            $this->creation = $_POST["creation"];
-        }
-        if (isset ($_POST["CA"])) {
-            $this->CA = $_POST["CA"];
-        }
-        if (isset ($_POST["description"])) {
-            $this->description = $_POST["description"];
+        foreach ($param as $key => $value) {
+            // Assigner la valeur de $param à la propriété de l'objet
+            $this->$key = $value;
         }
         
+// pour le POST
 
-        //var_dump($this->description);
-        /*
-        $this->username = $_POST["login"];
-        $this->password = $_POST["password"];
-        $this->username = $_POST["login"];
-        $this->password = $_POST["password"];
-        $this->username = $_POST["login"];
-        $this->password = $_POST["password"];
-        $this->username = $_POST["login"];
-        $this->password = $_POST["password"];
-        $this->username = $_POST["login"];
-        $this->password = $_POST["password"];
-*/
-
+        $data = array(
+            "ID_entreprise",
+            "nom",
+            "mail",
+            "site",
+            "collaborateurs",
+            "creation",
+            "CA",
+            "description"
+        );
+        
+        foreach ($data as $element) {
+            if (isset($_POST[$element])) {
+                $this->{$element} = $_POST[$element];
+            }
+        }
     }
 
     // méthode de requete
     public function Read()
     {
-
-
         $this->req = "SELECT entreprise.ID_entreprise, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise
         LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
@@ -165,7 +99,6 @@ class Entreprise extends BdBase
         $stmt->bindParam(':offre', $this->offre);
         $stmt->bindParam(':place_offre', $this->place_offre);
         $stmt->bindParam(':salaire', $this->salaire);
-        //$stmt->bindParam(':etat', $this->etat);
 
         $this->prepaRequete($stmt);
         return $this->data;
@@ -266,7 +199,6 @@ class Entreprise extends BdBase
         var_dump($this->CA);
 */
         
-
         $this->prepaRequete($stmt);
         return "ok";
     }
@@ -398,10 +330,6 @@ class Entreprise extends BdBase
         return $this->data;
     }
 
-
-
-
-    // méthode appelé par la méthode requete afin de fonctionner.
     public function prepaRequete($stmt)
     {
 

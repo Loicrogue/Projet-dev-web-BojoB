@@ -1,0 +1,40 @@
+<?php
+class ControllerCompte
+{
+    private $parametreGet;
+    private $url;
+    private $reqPilote; 
+
+
+    public function __construct($param, $url)
+    {
+        $this->parametreGet = $param;
+        $this->url = $url;
+    }
+
+    public function controller()
+    {
+        require_once ("./class/comptes.php");
+        $this->reqPilote = new Compte($this->parametreGet);
+
+        switch ($this->url[1]) {
+            case "read": 
+                $response =  $this->reqPilote->Read();
+                break;
+
+            case "updateEtudiant":
+                $response =  $this->reqPilote->updateEtudiant();
+                break;
+
+            case "updatePilote":
+                $response =  $this->reqPilote->updatePilote();
+                break;
+
+            default:
+                throw new Exception("Erreur de requete.");
+        }
+        return $response;
+
+    }
+}
+?>

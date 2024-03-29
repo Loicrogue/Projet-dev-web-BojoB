@@ -10,14 +10,14 @@ class Favori extends BdBase {
 
 
 // constructeur
-    public function __construct()
+    public function __construct($param)
     {
         parent::__construct();
     }
 
 // méthode de requete
     public function Read() {
-
+        
         $this->req = "";
 
         $stmt = $this->conn->prepare($this->req);
@@ -29,9 +29,6 @@ class Favori extends BdBase {
 
 // méthode appelé par la méthode requete afin de fonctionner.
     public function prepaRequete($stmt) {
-
-        //$pdo = getConnexion();
-        //$stmt = $pdo->prepare($this->req); // on prepare la requete.
 
         $stmt->execute(); // execution de la requete.
         $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);

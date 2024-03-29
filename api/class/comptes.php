@@ -26,40 +26,25 @@ class Compte extends BdBase
     {
         parent::__construct();
 
-
-
-        if (isset ($_POST["prenom"])) {
-            $this->prenom = $_POST["prenom"];
+        $data = array(
+            "prenom",
+            "ID_promo",
+            "description_",
+            "cheminImg",
+            "password",
+            "ID_utilisateur",
+            "nom",
+            "mail",
+            "age",
+            "type_utilisateur"
+        );
+        
+        foreach ($data as $element) {
+            if (isset($_POST[$element])) {
+                $this->{$element} = $_POST[$element];
+            }
         }
-
-
-        if (isset ($_POST["ID_promo"])) {
-            $this->ID_promo = $_POST["ID_promo"];
-        }
-        if (isset ($_POST["description_"])) {
-            $this->description_ = $_POST["description_"];
-        }
-        if (isset ($_POST["cheminImg"])) {
-            $this->cheminImg = $_POST["cheminImg"];
-        }
-        if (isset ($_POST["password"])) {
-            $this->password = $_POST["password"];
-        }
-        if (isset ($_POST["ID_utilisateur"])) {
-            $this->ID_utilisateur = $_POST["ID_utilisateur"];
-        }
-        if (isset ($_POST["nom"])) {
-            $this->nom = $_POST["nom"];
-        }
-        if (isset ($_POST["mail"])) {
-            $this->mail = $_POST["mail"];
-        }
-        if (isset ($_POST["age"])) {
-            $this->age = $_POST["age"];
-        }
-        if (isset ($_POST["type_utilisateur"])) {
-            $this->type_utilisateur = $_POST["type_utilisateur"];
-        }
+        
     }
 
     // méthode de requete
