@@ -42,6 +42,10 @@ class ControllerEntreprise
                 $response = $this->reqEntreprise->stat();
                 break;
 
+            case "statSecteur":
+                $response = $this->reqEntreprise->statSecteur();
+                break;
+
             case "bynote":
                 $response = $this->reqEntreprise->triNote();
                 break;

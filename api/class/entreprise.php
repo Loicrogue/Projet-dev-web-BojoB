@@ -256,6 +256,26 @@ class Entreprise extends BdBase
         return $this->data;
     }
 
+    public function statSecteur() {
+        $this->req = "SELECT secteur.activite, COUNT(secteur.activite)
+
+        from entreprise
+
+        left join possede on possede.ID_entreprise = entreprise.ID_entreprise
+        left join secteur on possede.ID_secteur = secteur.ID_secteur
+
+        group by entreprise.nom_entreprise, secteur.activite;";
+
+$stmt = $this->conn->prepare($this->req);
+
+$this->prepaRequete($stmt);
+return $this->data;
+    }
+
+
+
+
+
     public function triNote() { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
