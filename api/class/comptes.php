@@ -79,7 +79,7 @@ class Compte extends BdBase
         $this->age = intval($this->age);
         $this->ID_promo = intval($this->ID_promo);
 
-        
+        /*
                 var_dump($this->login);
                 var_dump($this->type_utilisateur);
                 var_dump($this->nom);
@@ -90,20 +90,18 @@ class Compte extends BdBase
                 var_dump($this->description_);
                 var_dump($this->cheminImg);
                 var_dump($this->ID_promo);
+        */
 
-
-        $stmt->bindParam(':login_', $this->login);
-        $stmt->bindParam(':type_utilisateur', $this->type_utilisateur);
-        $stmt->bindParam(':nom', $this->nom);
-        $stmt->bindParam(':prenom', $this->prenom);
-        $stmt->bindParam(':age', $this->age);
-        $stmt->bindParam(':mot_de_passe', $this->password);
-        $stmt->bindParam(':mail', $this->mail);
-        $stmt->bindParam(':description_', $this->description_);
-        $stmt->bindParam(':chemin_Img', $this->cheminImg);
-        $stmt->bindParam(':ID_promo', $this->ID_promo);
-
-
+        $stmt->bindValue(':login_', $this->login);
+        $stmt->bindValue(':mot_de_passe', $this->password);
+        $stmt->bindValue(':age', $this->age);
+        $stmt->bindValue(':prenom', $this->prenom);
+        $stmt->bindValue(':nom', $this->nom);
+        $stmt->bindValue(':mail', $this->mail);
+        $stmt->bindValue(':description_', $this->description_);
+        $stmt->bindValue(':chemin_img', $this->cheminImg);
+        $stmt->bindValue(':type_utilisateur', $this->type_utilisateur);
+        $stmt->bindValue(':ID_promo', $this->ID_promo);
 
         $this->prepaRequete($stmt);
         return $this->data;
