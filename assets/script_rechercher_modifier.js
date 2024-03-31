@@ -312,6 +312,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
 
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page
+    /*
     document.getElementById("sectioncontainer").innerHTML = "";
     entrepriseID = 0;
 
@@ -337,7 +338,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     }
     if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
       apiUrl = 'https://bojob.fr/api/entreprises/read';
-    }
+    }*/
 
     AddMoreEntreprise(5);
 
@@ -482,7 +483,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const mail = form.querySelector("input[type='email']").value;
       const password = form.querySelector("input[type='password']").value;
       const description_ = form.querySelector("textarea[name='description_']").value;
-      const cheminImg = form.querySelector("input[name='photo']").value;
+      const cheminImg = "testrandom.jpg";
       const login = "random ta capte";
       const ID_promo = 2;
 

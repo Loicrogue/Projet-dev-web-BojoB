@@ -28,7 +28,8 @@ class Compte extends BdBase
 
 
         parent::__construct();
-;        $data = array(
+        ;
+        $data = array(
             "prenom",
             "ID_promo",
             "description_",
@@ -38,7 +39,7 @@ class Compte extends BdBase
             "nom",
             "mail",
             "age",
-            "type_utilisateur", 
+            "type_utilisateur",
             "login"
         );
 
@@ -74,18 +75,22 @@ class Compte extends BdBase
 
         $stmt = $this->conn->prepare($this->req);
 
-        /*
-        var_dump($this->login);
-        var_dump($this->type_utilisateur);
-        var_dump($this->nom);
-        var_dump($this->prenom);
-        var_dump($this->age);
-        var_dump($this->password);
-        var_dump($this->mail);
-        var_dump($this->description_);
-        var_dump($this->cheminImg);
-        var_dump($this->ID_promo);
-*/
+        $this->type_utilisateur = intval($this->type_utilisateur);
+        $this->age = intval($this->age);
+        $this->ID_promo = intval($this->ID_promo);
+
+        
+                var_dump($this->login);
+                var_dump($this->type_utilisateur);
+                var_dump($this->nom);
+                var_dump($this->prenom);
+                var_dump($this->age);
+                var_dump($this->password);
+                var_dump($this->mail);
+                var_dump($this->description_);
+                var_dump($this->cheminImg);
+                var_dump($this->ID_promo);
+
 
         $stmt->bindParam(':login_', $this->login);
         $stmt->bindParam(':type_utilisateur', $this->type_utilisateur);
@@ -97,6 +102,8 @@ class Compte extends BdBase
         $stmt->bindParam(':description_', $this->description_);
         $stmt->bindParam(':chemin_Img', $this->cheminImg);
         $stmt->bindParam(':ID_promo', $this->ID_promo);
+
+
 
         $this->prepaRequete($stmt);
         return $this->data;
