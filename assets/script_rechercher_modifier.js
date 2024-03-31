@@ -101,7 +101,7 @@ function AddCompte() {
 
         template.innerHTML = templateCompte(compteID, data[compteID].description_, data[compteID].nom, data[compteID].prenom, data[compteID].mail, data[compteID].age, type_user);
         dest.appendChild(template);
-        test(type_user, compteID); // Appeler test avec l'ID du compte actuel
+        Autorisation(type_user, compteID); // Appeler test avec l'ID du compte actuel
         CompteID++; // Incrémenter CompteID après l'ajout du compte
 
       } catch (error) {
@@ -110,9 +110,9 @@ function AddCompte() {
     });
 }
 
-function test(user, compteID) {
-  if (user === "Etudiant") {
-    console.log("va bruler");
+function Autorisation(user, compteID) {
+  if (user === "Admin" || user == "Pilote") {
+
     let boutonModif = document.getElementById("edit" + compteID); // Utiliser l'ID du compte actuel
     if (boutonModif) {
       boutonModif.style.display = 'none';
@@ -376,7 +376,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
       //const promo = form.querySelector("input[name='promo']").value;
       const ID_promo = 2;
       const ID_utilisateur = CompteID;//IDSelect;
-      console.log("aaaaa :", CompteID);
+      console.log("aaaaa :", type_utilisateur);
       //console.log(type_utilisateur, age, nom, description_);
 
       //alert(login, password);      

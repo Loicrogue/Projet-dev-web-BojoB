@@ -24,6 +24,8 @@ class Compte extends BdBase
     // constructeur
     public function __construct($param)
     {
+
+
         parent::__construct();
 
         $data = array(
@@ -38,14 +40,15 @@ class Compte extends BdBase
             "age",
             "type_utilisateur"
         );
-        
+
         foreach ($data as $element) {
-            if (isset($_POST[$element])) {
+            if (isset ($_POST[$element])) {
                 $this->{$element} = $_POST[$element];
             }
         }
-        
     }
+
+
 
     // méthode de requete
     public function Read()
@@ -73,7 +76,8 @@ class Compte extends BdBase
 
 
     public function updateEtudiant()
-    {  
+    {
+        var_dump("aa", $this->type_utilisateur);
         $this->req = "UPDATE Utilisateur
         SET
         prenom = :prenom,
@@ -83,7 +87,8 @@ class Compte extends BdBase
         mail = :mail,
         description_ = :description_,
         chemin_img = :cheminImg,
-        ID_promo = :ID_promo
+        ID_promo = :ID_promo,
+        type_utilisateur = :type_utilisateur
 
         WHERE ID_utilisateur = :ID_utilisateur 
         and type_utilisateur = :type_utilisateur;";
@@ -156,9 +161,9 @@ class Compte extends BdBase
     // méthode appelé par la méthode requete afin de fonctionner.
     public function prepaRequete($stmt)
     {
-        
+
         $stmt->execute(); // execution de la requete.
-        
+
         $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $stmt->closeCursor();
     }
