@@ -55,6 +55,7 @@ try {
 
             case "favori":
                 require_once ("./controllerFavori.php");
+                var_dump($_POST);
                 $reqFavori = new ControllerFavori($parametreGet, $url);
                 $response = $reqFavori->controller();
                 sendResponse($response);

@@ -19,6 +19,7 @@ class Compte extends BdBase
     private $description_;
     private $cheminImg;
     private $ID_promo;
+    private $login;
 
 
     // constructeur
@@ -27,8 +28,7 @@ class Compte extends BdBase
 
 
         parent::__construct();
-
-        $data = array(
+;        $data = array(
             "prenom",
             "ID_promo",
             "description_",
@@ -38,7 +38,8 @@ class Compte extends BdBase
             "nom",
             "mail",
             "age",
-            "type_utilisateur"
+            "type_utilisateur", 
+            "login"
         );
 
         foreach ($data as $element) {
@@ -63,10 +64,64 @@ class Compte extends BdBase
     }
 
 
-    public function create()
+    public function createEtudiant()
     {
 
-        $this->req = '';
+        $this->req = "INSERT INTO Utilisateur 
+        (login_, Mot_de_passe, age, prenom, nom, mail, description_, chemin_img, type_utilisateur, ID_promo) 
+        VALUES 
+        (:login_, :mot_de_passe, :age, :prenom, :nom, :mail, :description_, :chemin_img, :type_utilisateur, :ID_promo);";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        /*
+        var_dump($this->login);
+        var_dump($this->type_utilisateur);
+        var_dump($this->nom);
+        var_dump($this->prenom);
+        var_dump($this->age);
+        var_dump($this->password);
+        var_dump($this->mail);
+        var_dump($this->description_);
+        var_dump($this->cheminImg);
+        var_dump($this->ID_promo);
+*/
+
+        $stmt->bindParam(':login_', $this->login);
+        $stmt->bindParam(':type_utilisateur', $this->type_utilisateur);
+        $stmt->bindParam(':nom', $this->nom);
+        $stmt->bindParam(':prenom', $this->prenom);
+        $stmt->bindParam(':age', $this->age);
+        $stmt->bindParam(':mot_de_passe', $this->password);
+        $stmt->bindParam(':mail', $this->mail);
+        $stmt->bindParam(':description_', $this->description_);
+        $stmt->bindParam(':chemin_Img', $this->cheminImg);
+        $stmt->bindParam(':ID_promo', $this->ID_promo);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function createPilote()
+    {
+
+        $this->req = "INSERT INTO Utilisateur (
+            ID_utilisateur,
+            login,
+            Mot_de_passe,
+            prenom,
+            nom,
+            mail,
+            description_,
+            chemin_img,
+            type_utilisateur,
+            ID_promo
+        ) 
+        VALUES 
+        (6, 'jAABBAane_smith', 'securAAABBepass456', 'JaAAABBne', 'SmAAAiBBth', 'jane.smiBBtaaah@mail.com', 'Expert eBBn AAAanalyse financière.', 'jane_imAABBg.png', 1, null);
+        
+        insert into gere (ID_utilisateur, ID_promo)
+        values (6, 2);";
 
         $stmt = $this->conn->prepare($this->req);
 

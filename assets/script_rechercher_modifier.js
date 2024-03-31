@@ -31,7 +31,7 @@ let CompteID = 0;
 function templateCompte(id, description, nom, prenom, mail, age, user) {
   console.log("XXXXX", id);
   console.log("XXXXX", user);
-  
+
   return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
@@ -124,6 +124,23 @@ function Autorisation(user, compteID) {
 //let test = document.getElementById("profil");
 //test.style.display = 'none';
 
+function ModifCompte(mode, id) { // modes : edit | add
+  if (mode == "add") {
+    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
+    localStorage.setItem("editCompteMode", mode);
+    console.log("Entering account creator")
+  }
+  else if (mode == "edit") {
+    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
+    localStorage.setItem("editCompteMode", mode);
+    localStorage.setItem("selectedCompteID", id);
+    console.log("Entering editor of account " + id)
+  }
+  else {
+    console.log("Error : No mode selected");
+  }
+}
+
 function AddMoreCompte(nb) {
   for (let i = 0; i < nb; i++) {
     AddCompte();
@@ -180,7 +197,7 @@ function CheckPerms(CompteID) {
       //document.getElementById("edit" + CompteID).className = "icon";
       //document.getElementById("addbtn").className = "addbtn";
       break;
-    
+
     default:
       return;
   }
@@ -261,22 +278,7 @@ window.onclick = e => {
 }
 
 
-function ModifCompte(mode, id) { // modes : edit | add
-  if (mode == "add") {
-    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
-    localStorage.setItem("editCompteMode", mode);
-    console.log("Entering account creator")
-  }
-  else if (mode == "edit") {
-    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
-    localStorage.setItem("editCompteMode", mode);
-    localStorage.setItem("selectedCompteID", id);
-    console.log("Entering editor of account " + id)
-  }
-  else {
-    console.log("Error : No mode selected");
-  }
-}
+
 
 
 function FillInputsCompte(id) {
@@ -306,7 +308,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
   AddFilter("ville", localite);
   AddFilter("note", note);
   AddMoreEntreprise(5);
-  
+
 
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page
@@ -361,9 +363,9 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
   document.addEventListener("DOMContentLoaded", function () {
     const form = document.querySelector("form");
 
-    
+
     form.addEventListener("submit", function (event) {
-      event.preventDefault(); 
+      event.preventDefault();
 
       const type_utilisateur = form.querySelector("input[name='type_utilisateur']").value;
       const nom = form.querySelector("input[name='nom']").value;
@@ -390,7 +392,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 
 
 
-   //modif mais juste apres
+  //modif mais juste apres
   function sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo) {
     //console.log("mon bb : ", age);
     try {
@@ -401,7 +403,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          
+
           ID_utilisateur: ID_utilisateur,
           type_utilisateur: type_utilisateur,
           nom: nom,
@@ -454,4 +456,94 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 
 AddMoreCompte(5);
 
+// ajout entreprise
 
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.querySelector("form");
+
+  if (localStorage.getItem("editCompteMode") == "add") {
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const type_utilisateur = form.querySelector("input[name='type_utilisateur']").value;
+      const nom = form.querySelector("input[name='nom']").value;
+      const prenom = form.querySelector("input[name='prenom']").value;
+      const age = form.querySelector("input[name='age']").value;
+      const mail = form.querySelector("input[type='email']").value;
+      const password = form.querySelector("input[type='password']").value;
+      const description_ = form.querySelector("textarea[name='description_']").value;
+      const cheminImg = form.querySelector("input[name='photo']").value;
+      const login = "random ta capte";
+      const ID_promo = 2;
+
+      let apiUrlCreate;
+
+      if (type_utilisateur == 0) {
+        apiUrlCreate = "/Projet_/Projet-dev-web/api/comptes/createEtudiant"
+      }
+      else if (type_utilisateur == 1) {
+        apiUrlCreate = "/Projet_/Projet-dev-web/api/comptes/createPilote"
+      }
+
+      create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
+    });
+  }
+});
+
+
+function create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo) {
+
+  try {
+    console.log("bbbb", apiUrlCreate);
+    fetch("/Projet_/Projet-dev-web/api/comptes/createEtudiant", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+
+        type_utilisateur: type_utilisateur,
+        login: login,
+        nom: nom,
+        prenom: prenom,
+        age: age,
+        password: password,
+        mail: mail,
+        description_: description_,
+        cheminImg: cheminImg,
+        ID_promo: ID_promo
+
+      }),
+    })
+      .then(response => {
+        console.log(response);
+        if (!response.ok) {
+          throw new Error(`Erreur: ${response.status}`);
+        }
+        return response.text(); // Retourne la promesse du texte de la réponse
+      })
+      .then(text => {
+
+        //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
+      })
+
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+
+document.getElementById("annuler").addEventListener("click", (event) => {
+  console.log("annuler");
+  window.location.href = "entreprise.php";
+});
