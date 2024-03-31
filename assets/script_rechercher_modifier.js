@@ -263,15 +263,15 @@ window.onclick = e => {
 
 function ModifCompte(mode, id) { // modes : edit | add
   if (mode == "add") {
-    window.location.href = "entreprise/edit";
-    localStorage.setItem("editEntrepriseMode", mode);
-    console.log("Entering company creator")
+    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
+    localStorage.setItem("editCompteMode", mode);
+    console.log("Entering account creator")
   }
   else if (mode == "edit") {
     window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
     localStorage.setItem("editCompteMode", mode);
     localStorage.setItem("selectedCompteID", id);
-    console.log("Entering editor of company " + id)
+    console.log("Entering editor of account " + id)
   }
   else {
     console.log("Error : No mode selected");

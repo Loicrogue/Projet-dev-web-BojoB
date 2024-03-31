@@ -22,6 +22,10 @@
         <div class="addCompte">
             <button id="Ajouter" onclick="AddMoreCompte(5)">Ajouter un compte</button>
         </div>
+
+        <div class="addCompte">
+            <button id="Creation" onclick="ModifEntreprise(mode, id)">Créer un compte</button>
+        </div>
         
         <div class="sectioncontainer2" id="sectioncontainer2">
 
