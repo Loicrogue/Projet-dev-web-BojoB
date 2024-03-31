@@ -40,6 +40,10 @@ class ControllerCompte
                 $response = $this->reqPilote->updatePilote();
                 break;
 
+            case "delete":
+                $response = $this->reqPilote->delete();
+                break;
+
             default:
                 throw new Exception("Erreur de requete.");
         }

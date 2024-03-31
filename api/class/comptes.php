@@ -183,12 +183,12 @@ class Compte extends BdBase
     public function delete()
     {
 
-        $this->req = 'delete from utilisateur
-        where ID_utilisateur = :ID_utilisateur';
+        $this->req = 'DELETE from utilisateur
+        where ID_utilisateur = :ID_utilisateur;';
 
         $stmt = $this->conn->prepare($this->req);
 
-        $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur);
+        $stmt->bindValue(':ID_utilisateur', $this->ID_utilisateur);
 
         $this->prepaRequete($stmt);
         return $this->data;

@@ -29,8 +29,8 @@ let CompteID = 0;
 
 
 function templateCompte(id, description, nom, prenom, mail, age, user) {
-  console.log("XXXXX", id);
-  console.log("XXXXX", user);
+  //console.log("XXXXX", id);
+  //console.log("XXXXX", user);
 
   return `
   <div class="part1_rechercher">
@@ -385,6 +385,22 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
       //alert(login, password);      
       sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
     });
+
+    document.getElementById("annuler").addEventListener("click", (event) => {
+      console.log("annuler");
+      window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
+    });
+    
+    
+    
+    document.getElementById("supprimer").addEventListener("click", (event) => {
+    
+      if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
+        supprimer();
+        console.log("AAAAAAAAAAAAA", CompteID);
+      }
+    }
+    );
   });
 
 
@@ -440,8 +456,6 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 AddMoreCompte(5);
 
 // ajout entreprise
-
-
 
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -521,28 +535,31 @@ function create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, passwor
 
 
 
+function supprimer() {
+  try {
+    console.log("yayaya");
+    fetch("http://localhost/Projet_/Projet-dev-web/api/comptes/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ID_utilisateur: CompteID
+      }),
+    })
+      .then(response => {
+        //console.log(response);
+        if (!response.ok) {
+          throw new Error(`Erreur: ${response.status}`);
+        }
+        //window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
+        return response.text(); // Retourne la promesse du texte de la réponse
+      })
+      .then(text => {
+        //console.log(text); // Affiche le texte reçu de la réponse
 
-
-
-
-
-
-
-
-
-
-  document.getElementById("annuler").addEventListener("click", (event) => {
-    console.log("annuler");
-    window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
-  });
-
-  
-
-  document.getElementById("supprimer").addEventListener("click", (event) => {
-
-    if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
-      console.log("supprimer");
-      window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
-    }
-
-  });
+      });
+  } catch (error) {
+    console.error('Erreur:', error);
+  }
+}
