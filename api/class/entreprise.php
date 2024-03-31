@@ -48,8 +48,8 @@ class Entreprise extends BdBase
             // Assigner la valeur de $param à la propriété de l'objet
             $this->$key = $value;
         }
-        
-// pour le POST
+
+        // pour le POST
 
         $data = array(
             "ID_entreprise",
@@ -61,9 +61,9 @@ class Entreprise extends BdBase
             "CA",
             "description"
         );
-        
+
         foreach ($data as $element) {
-            if (isset($_POST[$element])) {
+            if (isset ($_POST[$element])) {
                 $this->{$element} = $_POST[$element];
             }
         }
@@ -110,7 +110,7 @@ class Entreprise extends BdBase
 
         $this->req = "INSERT INTO Entreprise (nom_entreprise, mail, web, nb_collab, date_creation, age_moyen, CA, etat, description_, chemin_logo, chemin_banniere) 
         values (:nom, :mail, :web, :nb_collab, :date_creation, '32', :CA, '1', :description_, 'blabla', 'blbblb');";
-        
+
         /* 
         insert into possede values
         (:ID_entreprise, :ID_secteur);
@@ -130,7 +130,7 @@ class Entreprise extends BdBase
         $stmt->bindParam(':description_', $this->description);
         //$stmt->bindParam(':chemin_logo', $this->etat);
         //$stmt->bindParam(':chemin_banniere', $this->etat);
-        
+
         /*
         $stmt->bindParam(':ID_entreprise', $this->etat);
         $stmt->bindParam(':ID_secteur', $this->etat);
@@ -188,17 +188,17 @@ class Entreprise extends BdBase
         $stmt->bindParam(':etat', $this->etat);
         $stmt->bindParam(':chemin_logo', $this->etat);
         $stmt->bindParam(':chemin_baniere', $this->etat);
-/*
-        var_dump($this->nom);
-        var_dump($this->mail);
-        var_dump($this->site);
-        var_dump($this->collaborateurs);
-        var_dump($this->creation);
-        var_dump($this->description);
-        var_dump($this->ID_entreprise);
-        var_dump($this->CA);
-*/
-        
+        /*
+                var_dump($this->nom);
+                var_dump($this->mail);
+                var_dump($this->site);
+                var_dump($this->collaborateurs);
+                var_dump($this->creation);
+                var_dump($this->description);
+                var_dump($this->ID_entreprise);
+                var_dump($this->CA);
+        */
+
         $this->prepaRequete($stmt);
         return "ok";
     }
@@ -256,27 +256,58 @@ class Entreprise extends BdBase
         return $this->data;
     }
 
-    public function statSecteur() {
+    public function statSecteur()
+    {
         $this->req = "SELECT secteur.activite, COUNT(secteur.activite)
+        FROM entreprise
+        LEFT JOIN possede ON possede.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN secteur ON possede.ID_secteur = secteur.ID_secteur
+        WHERE secteur.activite IS NOT NULL
+        GROUP BY secteur.activite;";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function statVille()
+    {
+        $this->req = "SELECT COUNT(ville.nom_ville), entreprise.nom_entreprise, ville.nom_ville
+        FROM entreprise
+        LEFT JOIN localise ON localise.ID_entreprise = entreprise.ID_entreprise
+        LEFT JOIN ville ON ville.ID_ville = localise.ID_ville
+        WHERE ville.nom_ville IS NOT NULL
+        GROUP BY entreprise.nom_entreprise, ville.nom_ville;";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function statCandidature()
+    {
+        $this->req = "SELECT count(candidature.ID_candidature) as nombre_candidature, offre_stage.nom_stage, entreprise.nom_entreprise
 
         from entreprise
+        left join offre_stage ON entreprise.ID_entreprise = offre_stage.ID_entreprise
+        LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
+        WHERE candidature.ID_candidature IS NOT NULL
+        group by entreprise.nom_entreprise
+        ORDER by nombre_candidature DESC;";
 
-        left join possede on possede.ID_entreprise = entreprise.ID_entreprise
-        left join secteur on possede.ID_secteur = secteur.ID_secteur
+        $stmt = $this->conn->prepare($this->req);
 
-        group by entreprise.nom_entreprise, secteur.activite;";
-
-$stmt = $this->conn->prepare($this->req);
-
-$this->prepaRequete($stmt);
-return $this->data;
+        $this->prepaRequete($stmt);
+        return $this->data;
     }
 
 
 
 
-
-    public function triNote() { // cette requete a 3 version, voir requete sql
+    public function triNote()
+    { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise
@@ -314,7 +345,8 @@ return $this->data;
     }
 
 
-    public function triNoteInv() { // cette requete a 3 version, voir requete sql
+    public function triNoteInv()
+    { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT entreprise.ID_entreprise, count(evaluation.note) as total, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
         FROM entreprise

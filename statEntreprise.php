@@ -17,7 +17,7 @@ if (!isset ($_SESSION['login'])) {
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="stylesheet" href="assets/statEntreprise.css">
     <title>BojoB.fr</title>
-    <script src="assets/statEntreprise.js" defer></script>
+
 </head>
 
 <body>
@@ -91,47 +91,30 @@ if (!isset ($_SESSION['login'])) {
 
     <main>
 
-        <!-- diagramme baton -->
-        
-        <div class="simple-bar-chart">
+        <div class="position">
 
-            <div class="item" style="--clr: #5EB344; --val: 80">
-                <div class="label">Label 1</div>
-                <div class="value">80%</div>
+            <div class="simple-bar-chart" id="graph">
+                <h2 class="titre">Secteurs d'activités des entreprises</h2>
+                <div class="position"></div>
             </div>
+        </div>
 
-            <div class="item" style="--clr: #FCB72A; --val: 50">
-                <div class="label">Label 2</div>
-                <div class="value">50%</div>
+
+
+        <div class="position1">
+            <div class="simple-bar-chart" id="graph1">
+                <h2 class="titre1">Présence des entreprises par ville</h2>
+                <div class="position1"></div>
             </div>
+        </div>
 
-            <div class="item" style="--clr: #F8821A; --val: 100">
-                <div class="label">Label 3</div>
-                <div class="value">100%</div>
+
+        <div class="position2">
+            <div class="simple-bar-chart" id="graph2">
+                <h2 class="titre2">Entreprises ayant les annonces les plus sollicités</h2>
+                <div class="position2"></div>
             </div>
-
-            <div class="item" style="--clr: #E0393E; --val: 15">
-                <div class="label">Label 4</div>
-                <div class="value">15%</div>
-            </div>
-
-            <div class="item" style="--clr: #963D97; --val: 1">
-                <div class="label">Label 5</div>
-                <div class="value">1%</div>
-            </div>
-
-            <div class="item" style="--clr: #069CDB; --val: 90">
-                <div class="label">Label 6</div>
-                <div class="value">90%</div>
-            </div>
-        </div> 
-
-        <!-- fin diagramme baton -->
-
-        <!-- diagramme circulaire -->
-
-        <!-- fin diagramme circulaire -->
-
+        </div>
 
     </main>
 
@@ -144,5 +127,6 @@ if (!isset ($_SESSION['login'])) {
         </p>
     </footer>
 </body>
+<script src="assets/statEntreprise.js" defer></script>
 
 </html>
