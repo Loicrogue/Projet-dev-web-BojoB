@@ -79,18 +79,6 @@ class Compte extends BdBase
         $this->age = intval($this->age);
         $this->ID_promo = intval($this->ID_promo);
 
-        /*
-                var_dump($this->login);
-                var_dump($this->type_utilisateur);
-                var_dump($this->nom);
-                var_dump($this->prenom);
-                var_dump($this->age);
-                var_dump($this->password);
-                var_dump($this->mail);
-                var_dump($this->description_);
-                var_dump($this->cheminImg);
-                var_dump($this->ID_promo);
-        */
 
         $stmt->bindValue(':login_', $this->login);
         $stmt->bindValue(':mot_de_passe', $this->password);
@@ -195,9 +183,12 @@ class Compte extends BdBase
     public function delete()
     {
 
-        $this->req = '';
+        $this->req = 'delete from utilisateur
+        where ID_utilisateur = :ID_utilisateur';
 
         $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur);
 
         $this->prepaRequete($stmt);
         return $this->data;

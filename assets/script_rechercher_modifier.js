@@ -435,35 +435,11 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
     }
   }
 
-
-  // pas important pour le moment
-
-  // Take over form submission
-  document.getElementById("annuler").addEventListener("click", (event) => {
-    console.log("annuler");
-    window.location.href = "/entreprise";
-  });
-
-  // Take over form submission
-  document.getElementById("supprimer").addEventListener("click", (event) => {
-
-    if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
-      console.log("supprimer");
-      window.location.href = "/entreprise";
-    }
-
-  });
 }
 
 AddMoreCompte(5);
 
 // ajout entreprise
-
-
-
-
-
-
 
 
 
@@ -506,7 +482,7 @@ function create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, passwor
 
   try {
     console.log("bbbb", apiUrlCreate);
-    fetch("/Projet_/Projet-dev-web/api/comptes/createEtudiant", {
+    fetch(apiUrlCreate, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -544,7 +520,29 @@ function create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, passwor
 }
 
 
-document.getElementById("annuler").addEventListener("click", (event) => {
-  console.log("annuler");
-  window.location.href = "entreprise.php";
-});
+
+
+
+
+
+
+
+
+
+
+
+  document.getElementById("annuler").addEventListener("click", (event) => {
+    console.log("annuler");
+    window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
+  });
+
+  
+
+  document.getElementById("supprimer").addEventListener("click", (event) => {
+
+    if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
+      console.log("supprimer");
+      window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
+    }
+
+  });
