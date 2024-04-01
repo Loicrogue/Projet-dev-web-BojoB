@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-26 14:45:21
+/* Smarty version 4.5.1, created on 2024-03-26 15:51:01
   from 'C:\www\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_6602d1712a2f95_44110409',
+  'unifunc' => 'content_6602e0d5340970_72510797',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_6602d1712a2f95_44110409 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6602e0d5340970_72510797 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -26,8 +26,8 @@ function content_6602d1712a2f95_44110409 (Smarty_Internal_Template $_smarty_tpl)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="assets/style_postuler.css">
-    <title>Bojob - Postuler</title>
+    <link rel="stylesheet" href="assets/style_job_edit.css">
+    <title>Bojob - Éditer une offre</title>
     <script src="assets/script.js" defer></script>
 
 </head>
@@ -62,23 +62,69 @@ function content_6602d1712a2f95_44110409 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Postuler</h1>
+    <h1>Éditer une offre</h1>
        
     <div class="cont">
-    <div>
-      <h3>Programmeur python</h3>
-      <label>Chez Aztek</label>
+    <div class="haut">
+      <input type="text" placeholder="Nom de l'offre*">
+      <input type="text" placeholder="Nom de l'entreprise*">
     </div>
 
-    <label>Description du poste</label>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate, cum ea obcaecati beatae !</p>
+    <label for="description">Description du poste*</label>
+    <textarea rows="6" type="text" id="description"></textarea>
 
-    <label>Lettre de motivation</label>
-    <textarea type="text" placeholder="..."></textarea>
+    <label for="flag">Bannière</label>
+    <input type="file" id="flag">
 
-    <label>CV*</label>
-    <br>
-    <input type="file">
+    <label>Promotion voulue*</label>
+    <div id="prom">
+      <div class="prom-col">
+        <div>
+          <input type="checkbox" id="A1I" />
+          <label for="A1I">A1 info</label>
+        </div>
+
+        <div>
+          <input type="checkbox" id="A2I" />
+          <label for="A2I">A2 info</label>
+        </div>
+      </div>
+
+      <div class="prom-col">
+        <div>
+          <input type="checkbox" id="A1B" />
+          <label for="A1B">A1 BTP</label>
+        </div>
+
+        <div>
+          <input type="checkbox" id="A2B" />
+          <label for="A2B">A2 BTP</label>
+        </div>
+
+        <div>
+          <input type="checkbox" id="A3B" />
+          <label for="A3B">A3 BTP</label>
+        </div>
+      </div>
+    </div>
+
+    <label for="secteur">Secteur*</label>
+    <select id="secteur" name="secteur"> 
+      <option value="choose">- Choisissez le secteur -</option>
+      <option value="1">- Choisissez le secteur -</option>
+      <option value="2">- Choisissez le secteur -</option>
+    </select>
+
+    <label for="lieu">Lieu*</label>
+    <select id="lieu" name="lieu"> 
+      <option value="choose">- Choisissez l'addresse -</option>
+      <option value="1">- Choisissez l'addresse -</option>
+      <option value="2">- Choisissez l'addresse -</option>
+    </select>
+
+    <label for="salaire">Salaire</label>
+    <textarea rows="1" type="text" id="salaire" ></textarea>
+
     <div class="btn">
       <button class="confirm">Confirmer</button>
       <button class="cancel">Annuler</button>
