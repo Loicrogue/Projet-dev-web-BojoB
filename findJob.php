@@ -1,9 +1,9 @@
 <?php
     require ('./smartyHeader.php');
 
-    $title = 'Chercher un job';
-    $CSS_file = 'style_t';
-    $script_JS = 'script';
+    $title = 'Trouver un job';
+    $CSS_file = 'style_find_job';
+    $script_JS = 'script_job';
     $content = '
     <form>
       <div class="search-container">
@@ -12,14 +12,11 @@
         <img src="images/close.png" alt="Close" id="resetButton" type="reset">
       </div>
     </form>
-    <br>
-    <button aria-expanded="false" type="button" onclick="ModifEntreprise("add", null)" class="hidden" id="addbtn">
-      Ajouter entreprise
-    </button>
-    <br>
-    <div class="sectioncontainer" id="sectioncontainer">
-
-    </div>';
+    <div class="add-job">
+      <button id="Ajouter" onclick="AddMoreJob(5)">Ajouter un job</button>
+    </div>
+    <div id="cadre"></div>
+    ';
 
 
     $smarty->assign('title', $title);
