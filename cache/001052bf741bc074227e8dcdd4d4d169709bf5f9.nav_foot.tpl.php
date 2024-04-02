@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-03-31 16:38:11
+/* Smarty version 4.5.1, created on 2024-03-31 21:01:49
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_66097553a23381_65684643',
+  'unifunc' => 'content_6609b31d565913_61633672',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_66097553a23381_65684643 (Smarty_Internal_Template $_smarty_tpl) {
+function content_6609b31d565913_61633672 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -27,7 +27,7 @@ function content_66097553a23381_65684643 (Smarty_Internal_Template $_smarty_tpl)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="stylesheet" href="assets/style_rechercher_modifier.css">
-    <title>Bojob - Rechercher un compte</title>
+    <title>Bojob - </title>
     <script src="assets/script_rechercher_modifier.js" defer></script>
 
 </head>
@@ -62,38 +62,58 @@ function content_66097553a23381_65684643 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Rechercher un compte</h1>
-       <div class="sectioncontainer1"> <!-- Début -->
+    <h1></h1>
+       <div class="sectioncontainer">                <!-- Début -->
+    
+    <p id="edittitle" titre a voir </p>
     <main>
-        <form id="form_recherche">
-            <div class="search-container">
-                <img src="images/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
-                <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
-                <img src="images/close.png" alt="Close" width="12px" height="12px" id="resetButton">
-            </div>
-
-            <div class="cont1">
-                <button id="Secteur">Filtre Secteur</button>
-                <button id="Localite">Filtre Localité</button>
-                <button id="Promotion">Filtre Promotion</button>
+        
+        <form action="" method="POST" id="form_modif">
+            <div class="cadre2">
+                <div class="part1_modif">
+                    <div>
+                        <label for="nom">Nom</label>
+                        <input type="text" name="nom" class="nom_modif_cree" id="name">
+                    </div>
+                    <div>
+                        <label for="prenom">Prénom</label>
+                        <input type="text" name="prenom" class="prenom_modif_cree" id="name2">
+                    </div>
+                    <div>
+                        <label for="age">Age</label>
+                        <input type="text" name="age" id="age">
+                    </div>
+                    <div>
+                        <label for="email">Email</label>    
+                        <input type="email" name="mail" id="email" autocomplete="on">
+                    </div>
+                    <div>
+                        <label for="photo">Photo</label>
+                        <input type="file" name="photo" id="photo">
+                    </div>
+                    <div>
+                        <label for="mdp">Mot de passe</label>
+                        <input type="password" id="mdp">
+                    </div>
+                    <div>
+                        <label for="typeCompte">Type de compte</label>
+                        <input type="text" name="type_utilisateur" id="typeCompte">
+                    </div>
+                </div>
+                <div class="part2_modif">
+                    <label for="description_modif">Description</label>
+                    <textarea type="text" name="description_" id="description_modif" placeholder="Inserer votre texte..." rows="20"></textarea>
+                
+                    <div class="appliquer">
+                        <button type="reset" id="supprimer">Supprimer</button>
+                        <button type="reset" id="annuler" onclick="Annuler()">Annuler</button>
+                        <button type="submit" id="confirmer">Confirmer</button>
+                    </div>
+                </div>
             </div>
         </form>
-        <div class="addCompte">
-            <button id="Ajouter" onclick="AddMoreCompte(5)">Ajouter un compte</button>
-        </div>
-
-        <div class="addCompte">
-            <button id="Creation">Créer un compte</button>
-        </div>
-        
-        <div class="sectioncontainer2" id="sectioncontainer2">
-
-            
-            
-        </div>
-
     </main>
-</div> <!-- Fin -->
+</div>                                        <!-- Fin -->
     </div>                                        <!-- Fin -->
     
     <footer>

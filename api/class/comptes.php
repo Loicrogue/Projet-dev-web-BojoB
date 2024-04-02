@@ -19,6 +19,7 @@ class Compte extends BdBase
     private $description_;
     private $cheminImg;
     private $ID_promo;
+    private $login;
 
 
     // constructeur
@@ -27,7 +28,7 @@ class Compte extends BdBase
 
 
         parent::__construct();
-
+        ;
         $data = array(
             "prenom",
             "ID_promo",
@@ -38,7 +39,8 @@ class Compte extends BdBase
             "nom",
             "mail",
             "age",
-            "type_utilisateur"
+            "type_utilisateur",
+            "login"
         );
 
         foreach ($data as $element) {
@@ -63,10 +65,56 @@ class Compte extends BdBase
     }
 
 
-    public function create()
+    public function createEtudiant()
     {
 
-        $this->req = '';
+        $this->req = "INSERT INTO Utilisateur 
+        (login_, Mot_de_passe, age, prenom, nom, mail, description_, chemin_img, type_utilisateur, ID_promo) 
+        VALUES 
+        (:login_, :mot_de_passe, :age, :prenom, :nom, :mail, :description_, :chemin_img, :type_utilisateur, :ID_promo);";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $this->type_utilisateur = intval($this->type_utilisateur);
+        $this->age = intval($this->age);
+        $this->ID_promo = intval($this->ID_promo);
+
+
+        $stmt->bindValue(':login_', $this->login);
+        $stmt->bindValue(':mot_de_passe', $this->password);
+        $stmt->bindValue(':age', $this->age);
+        $stmt->bindValue(':prenom', $this->prenom);
+        $stmt->bindValue(':nom', $this->nom);
+        $stmt->bindValue(':mail', $this->mail);
+        $stmt->bindValue(':description_', $this->description_);
+        $stmt->bindValue(':chemin_img', $this->cheminImg);
+        $stmt->bindValue(':type_utilisateur', $this->type_utilisateur);
+        $stmt->bindValue(':ID_promo', $this->ID_promo);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function createPilote()
+    {
+
+        $this->req = "INSERT INTO Utilisateur (
+            ID_utilisateur,
+            login,
+            Mot_de_passe,
+            prenom,
+            nom,
+            mail,
+            description_,
+            chemin_img,
+            type_utilisateur,
+            ID_promo
+        ) 
+        VALUES 
+        (6, 'jAABBAane_smith', 'securAAABBepass456', 'JaAAABBne', 'SmAAAiBBth', 'jane.smiBBtaaah@mail.com', 'Expert eBBn AAAanalyse financière.', 'jane_imAABBg.png', 1, null);
+        
+        insert into gere (ID_utilisateur, ID_promo)
+        values (6, 2);";
 
         $stmt = $this->conn->prepare($this->req);
 
@@ -135,9 +183,12 @@ class Compte extends BdBase
     public function delete()
     {
 
-        $this->req = '';
+        $this->req = 'DELETE from utilisateur
+        where ID_utilisateur = :ID_utilisateur;';
 
         $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindValue(':ID_utilisateur', $this->ID_utilisateur);
 
         $this->prepaRequete($stmt);
         return $this->data;

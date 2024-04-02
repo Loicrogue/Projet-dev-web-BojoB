@@ -17,22 +17,22 @@ function AddStars(note, id) {
   const dest = document.getElementById("stars" + (id));
   const template = document.createElement("div");
   if (note == 0) {
-    template.innerHTML = '<img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.png" class="star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
   }
   else if (note == 1) {
-    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
   }
   else if (note == 2) {
-    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
   }
   else if (note == 3) {
-    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
   }
   else if (note == 4) {
-    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/empty_star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
   }
   else if (note == 5) {
-    template.innerHTML = '<img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star"><img draggable="false" src="/images/star.png" class="star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star">';
   }
 
   dest.appendChild(template);
@@ -41,25 +41,25 @@ function AddStars(note, id) {
 function templateEntreprise(icon, banner, name, mail, address, city, website, description, nbCollab, creationDate, nbCandidats, revenue, id) {
   return `
   <div class="alignelements">
-    <img src="`+ icon + `" draggable="false" class="borderedicon">
+    <img src="`+ icon + `" draggable="false" class="borderedicon" alt="logo" onerror="this.onerror=null;this.src='/images/logos/cesi.webp';">
     <h3 class="sectiontitle">`+ name + `</h3>
   </div>
-  <img src="`+ banner + `" draggable="false" class="pc borderedimg">
+  <img src="`+ banner + `" draggable="false" class="pc borderedimg" alt="bannière" onerror="this.onerror=null;this.src='/images/banners/cesi_Lyon.webp';">
   <div class="stars" id="stars`+ id + `">
   </div>
   <div class="imgTxt">
-    <img src="/images/mail.png" draggable="false" class="star">
+    <img src="/images/icons/mail.png" draggable="false" class="star" alt="mail">
     <p class="mediumtext">`+ mail + `</p>
   </div>
   <div class="imgTxt">
-    <img src="/images/building.png" draggable="false" class="star">
+    <img src="/images/icons/building.png" draggable="false" class="star" alt="building">
     <div class="adress">
       <p class="mediumtext">`+ address + `\n</p>
       <p class="mediumtext">`+ city + `</p>
     </div>
   </div>
   <div class="imgTxt">
-    <img src="/images/internet.png" draggable="false" class="star">
+    <img src="/images/icons/internet.png" draggable="false" class="star" alt="internet">
     <p class="mediumtext">` + website + `</p>
   </div>
   <div class="description">
@@ -84,7 +84,7 @@ function templateEntreprise(icon, banner, name, mail, address, city, website, de
       <p>` + revenue + `€</p>
     </div>
   </div>
-  <img src="/images/pencil.png" draggable="false" class="icon" id="edit`+ id + `">
+  <img src="/images/icons/pencil.png" draggable="false" class="icon" id="edit`+ id + `" alt="pencil">
   `;
 }
 
@@ -97,7 +97,9 @@ function AddEntreprise() {
     .then((data) => {
       const dest = document.getElementById("sectioncontainer");
       const template = document.createElement("section");
-      template.setAttribute("id", "entreprise" + entrepriseID)
+      template.setAttribute("id", "entreprise" + entrepriseID);
+
+      logo = "";
 
       try {
         template.innerHTML = templateEntreprise(data[entrepriseID].chemin_logo, data[entrepriseID].chemin_banniere, data[entrepriseID].nom_entreprise, data[entrepriseID].mail, data[entrepriseID].adresse, data[entrepriseID].nom_ville, data[entrepriseID].Web, data[entrepriseID].description_, data[entrepriseID].nb_collab, data[entrepriseID].date_creation, data[entrepriseID].nb_candidature, data[entrepriseID].CA, entrepriseID);
@@ -121,30 +123,44 @@ function AddMoreEntreprise(nb) {
   }
 }
 
-function AddFilter(name, table) {
-  if (name != "note" && name != "nbpostul") {
+async function FillTables(name, table) {
+
+
+  // fetch(url)
+  //   .then((response) => {
+  //     return response.json();
+  //   })
+  //   .then((data) => {
+  //     for (let i = 0; i < data.length; i++) {
+  //       if (name == "secteur") {
+  //         table.push(data[i].activite);
+  //       }
+  //       else if (name == "ville") {
+  //         table.push(data[i].nom_ville);
+  //       }
+  //     }
+  //   })
+}
+
+async function AddFilter(name, table) {
+
+  if (name != "note") {
     const url = "https://bojob.fr/api/" + name;
 
-    fetch(url)
-      .then((response) => {
-        return response.json();
-      })
-      .then((data) => {
-        for (let i = 0; i < data.length; i++) {
-          if (name == "secteur") {
-            table.push(data[i].activite);
-          }
-          else if (name == "ville") {
-            table.push(data[i].nom_ville);
-          }
-        }
+    const response = await fetch(url);
+    const data = await response.json();
 
-        let s = ""
-        for (let i = 0; i < table.length; i++) {
-          s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
-        }
-        document.getElementById(name).innerHTML = s;
-      });
+    let s = ""
+
+    for (let i = 0; i < data.length; i++) {
+      if (name == "secteur") {
+        s += `<option value="` + data[i].ID_secteur + `">` + data[i].activite + `</option>`;
+      }
+      else if (name == "ville") {
+        s += `<option value="` + data[i].ID_ville + `">` + data[i].nom_ville + `</option>`;
+      }
+    }
+    document.getElementById(name).innerHTML = s;
   }
   else {
     let s = ""
@@ -153,6 +169,9 @@ function AddFilter(name, table) {
     }
     document.getElementById(name).innerHTML = s;
   }
+
+
+
 
 }
 
@@ -225,6 +244,14 @@ function FillInputsEntreprise(id) {
       // document.getElementById("avgage").value = data[id].nb_candidature;
       document.getElementById("revenue").value = data[id].CA;
       document.getElementById("description2").value = data[id].description_;
+
+      let j = id;
+
+      setTimeout(function () {
+        document.getElementById("ville").value = data[j].ID_ville;
+
+        document.getElementById("secteur").value = data[j].ID_secteur;
+      }, 30);
     });
 }
 
@@ -233,8 +260,8 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
   AddFilter("secteur", secteurs);
   AddFilter("ville", localite);
   AddFilter("note", note);
+
   AddMoreEntreprise(5);
-  
 
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page
@@ -246,14 +273,15 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     secteurFilter = document.getElementById("secteur").value;
     villeFilter = document.getElementById("ville").value;
     noteFilter = document.getElementById("note").value;
+    searchFilter = document.getElementById("searchInput").value;
 
     if (noteFilter != "Pas de filtre") {
       if (noteFilter == "Décroissant") {
 
-        apiUrl = "https://bojob.fr/api/entreprises/stat?";
+        apiUrl = "https://bojob.fr/api/entreprises/byNote?";
       }
       else if (noteFilter == "Croissant")
-        apiUrl = "https://bojob.fr/api/entreprises/statinv?";
+        apiUrl = "https://bojob.fr/api/entreprises/byNoteDesc?";
     }
     if (secteurFilter != "Tous") {
       apiUrl += ("secteur=" + secteurFilter + "&");
@@ -261,7 +289,10 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     if (villeFilter != "Toutes") {
       apiUrl += ("ville=" + villeFilter + "&");
     }
-    if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
+    if (searchFilter != "") {
+      apiUrl += ("nom=" + searchFilter + "&");
+    }
+    if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre" && searchFilter == "") {
       apiUrl = 'https://bojob.fr/api/entreprises/read';
     }
 
@@ -274,12 +305,20 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
 else if (window.location.pathname == "/entreprise/edit") {
   console.log("mode : " + localStorage.getItem("editEntrepriseMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
 
+  AddFilter('ville', localite);
+  AddFilter('secteur', secteurs);
+
   if (localStorage.getItem("editEntrepriseMode") == "edit") {
     document.getElementById("edittitle").textContent = "Modifier une entreprise";
     FillInputsEntreprise(localStorage.getItem("selectedEntrepriseID"));
+    document.getElementById("eval").className="hidden";
+    document.getElementById("evallabel").className="hidden";
   }
-  else
+  else {
     document.getElementById("edittitle").textContent = "Créer une entreprise";
+    document.getElementById("eval").className="editinput";
+    document.getElementById("evallabel").className="";
+  }
 
   const form = document.querySelector("#form_modif");
   // moi
@@ -302,23 +341,31 @@ else if (window.location.pathname == "/entreprise/edit") {
       const creation = form.querySelector("input[name='creation']").value;
       const CA = form.querySelector("input[name='CA']").value;
       const description = form.querySelector("textarea[name='description']").value;
+      const ID_ville = form.querySelector("select[name='ville']").value;
+      const ID_secteur = form.querySelector("select[name='secteur']").value;
+      const note = form.querySelector("input[name='note']").value;
 
       const ID_entreprise = IDSelect;
       // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple
       //console.log(nom, email, CA, description);
 
       //alert(login, password);
-      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description);
+      sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ID_ville, ID_secteur, note);
     });
   });
 
   // moi
 
-  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description) {
-
+  function sendData(ID_entreprise, nom, mail, adresse, site, collaborateurs, creation, CA, description, ID_ville, ID_secteur, note) {
+    let aurl = "";
+    if (localStorage.getItem("editEntrepriseMode") == "edit") {
+      aurl = "/api/entreprises/update";
+    } else {
+      aurl = "/api/entreprises/create";
+    }
     try {
       //console.log("post");
-      fetch("/api/entreprises/update", {
+      fetch(aurl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -332,8 +379,10 @@ else if (window.location.pathname == "/entreprise/edit") {
           collaborateurs: collaborateurs,
           creation: creation,
           CA: CA,
-          description: description
-
+          description: description,
+          ID_ville: ID_ville,
+          ID_secteur: ID_secteur,
+          note: note
         }),
       })
         .then(response => {
@@ -346,28 +395,11 @@ else if (window.location.pathname == "/entreprise/edit") {
         .then(text => {
           console.log(text); // Affiche le texte reçu de la réponse
           window.location.replace("/entreprise");
-          /*
-          if (text === "true") {
-              window.location.replace("http://localhost/Projet_/Projet-dev-web/Entreprise.php");
-          }
-          else {
-              console.log("La réponse n'est pas true.");
-          }*/
         })
-
-
-      //window.location.href = "entreprise.html";
     } catch (e) {
       console.error(e);
     }
   }
-
-  // Take over form submission
-  /*
-  form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      sendData();
-  });*/
 
   // Take over form submission
   document.getElementById("annuler").addEventListener("click", (event) => {
@@ -379,9 +411,32 @@ else if (window.location.pathname == "/entreprise/edit") {
   document.getElementById("supprimer").addEventListener("click", (event) => {
 
     if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
-      console.log("supprimer");
-      window.location.href = "/entreprise";
-    }
+      try {
+        //console.log("post");
+        fetch("/api/entreprises/delete", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            ID_entreprise: IDSelect
+          }),
+        })
+          .then(response => {
+            //console.log(response);
+            if (!response.ok) {
+              throw new Error(`Erreur: ${response.status}`);
+            }
+            return response.text(); // Retourne la promesse du texte de la réponse
+          })
+          .then(text => {
+            //console.log(text); // Affiche le texte reçu de la réponse
 
-  });
+          });
+      } catch (error) {
+        console.error('Erreur:', error);
+      }
+    }
+    window.location.href = "/entreprise";
+  })
 }

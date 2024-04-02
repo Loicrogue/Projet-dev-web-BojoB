@@ -1,0 +1,240 @@
+ 
+ 
+ #confirmer,
+ #annuler,
+ #supprimer {
+     width: 80%;
+     height: 35px;
+     border-radius: 20px;
+     margin: 0px 2%;
+     font-size: 4vw;
+     font-weight: bold;
+     background-color: #FFFFFF;
+     border: none;
+     outline: 2px solid #000000;
+ }
+ 
+ .appliquer {
+     margin: 5% 0% 0% 0%;
+     width: 100%;
+     display: flex;
+     justify-content: center;
+ }
+ 
+ #confirmer {
+     background-color: #E1FFD3;
+     color: #05D115;
+     outline: 2px solid #05D115;
+ }
+ 
+ #annuler {
+     background-color: #EBEBEB;
+     color: #222222;
+     outline: 2px solid #222222;
+ }
+ 
+ #supprimer {
+     background-color: #F6CCCC;
+     color: #DF4B4B;
+     outline: 2px solid #DF4B4B;
+ }
+ 
+ #confirmer:hover {
+     background-color: #05D115;
+     color: #E1FFD3;
+ }
+ 
+ #annuler:hover {
+     background-color: #222222;
+     color: #EBEBEB;
+ }
+ 
+ #supprimer:hover {
+     background-color: #DF4B4B;
+     color: #F6CCCC;
+ }
+ 
+ @media screen and (min-width:769px) { /* Mode PC */
+    .cadre {
+        background-color: white;
+        border: 0.2vw solid black;
+        width: 70vw;
+        border-radius: 8px;
+        padding: 2vw;
+        display: flex;
+        flex-wrap: wrap;
+        box-shadow: 0em 0em 0.5em rgba(95, 150, 250, 0.8);
+    }
+
+    #edittitle {
+        font-size: 3em;
+        height:5vw;
+    }
+
+    .editinput {
+        border: 0.2vw solid black;
+        border-radius: 4vw;
+        width: 15vw;
+        margin-bottom: 2vw;
+        padding: 1vw;
+        font-size: 1.2vw;
+    }
+
+    .fileinput {
+        border: 0.2vw solid black;
+        border-radius: 4vw;
+        width: 15vw;
+        margin-bottom: 2vw;
+        background-color: rgb(241, 241, 241);
+        font-size: 1.2vw;
+    }
+
+    .wrap {
+        display: inline-block;
+        width: 19vw;
+        height: 6vw;
+        margin: 0vw;
+    }
+
+    main {
+        margin-top: 0vw;
+        margin-bottom: 5vw;
+    }
+
+    label {
+        font-weight: bold;
+        font-size: 1.5vw;
+    }
+
+    .align-left {
+        width: 16vw;
+    }
+
+    input::file-selector-button {
+        background-color: rgb(241, 241, 241);
+        border: none;
+        font-size: 1.2vw;
+    }
+
+    .part1 {
+        width: 90vw;
+        height: 27vw;
+        margin: 2vw;
+        margin-top: 0vw;
+        display: flex;
+    }
+
+    .center {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 22vw;
+    }
+
+    .part2 {
+        justify-content: center;
+        width: 89vw;
+        display: flex;
+        flex-wrap: wrap;
+        height: 20vw;
+        margin-top: 0vw;
+    }
+
+    #description2 {
+        border: 0.2vw solid black;
+        border-radius: 1vw;
+        padding: 0.5vw;
+        width: 65vw;
+        height: 10vw;
+        font-size: 1.2vw;
+    }
+
+    .descriptioncontainer {
+        width: 70vw;
+        margin-top: 2vw;
+    }
+
+    #showmorebtn {
+        margin-bottom: 4vw;
+    }
+
+    .combobox {
+        border: 2px solid black;
+        border-radius: 4vw;
+        font-size: 1.3vw;
+        text-align: center;
+    }
+
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 1.5vw;
+        width:60vw;
+        height:7vw;
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .filter {
+        flex-wrap: wrap;
+        margin-top: 1.5vw;
+        margin-right: 2vw;
+        margin-left: 2vw;
+    }
+
+    .filter label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #confirmer,
+    #annuler,
+    #supprimer {
+        margin: 0px 5%;
+        font-size: 1.2vw;
+    }
+
+    #confirmer {
+        background-color: #E1FFD3;
+        color: #05D115;
+        outline: 2px solid #05D115;
+    }
+
+    #annuler {
+        background-color: #EBEBEB;
+        color: #222222;
+        outline: 2px solid #222222;
+    }
+
+    #supprimer {
+        background-color: #F6CCCC;
+        color: #DF4B4B;
+        outline: 2px solid #DF4B4B;
+    }
+
+    #confirmer:hover {
+        background-color: #05D115;
+        color: #E1FFD3;
+    }
+
+    #annuler:hover {
+        background-color: #222222;
+        color: #EBEBEB;
+    }
+
+    #supprimer:hover {
+        background-color: #DF4B4B;
+        color: #F6CCCC;
+    }
+
+    .appliquer {
+        width: 90%;
+        margin-top: 0vw;;
+    }
+
+}
