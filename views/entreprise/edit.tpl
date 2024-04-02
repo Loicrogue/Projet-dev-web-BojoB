@@ -1,6 +1,6 @@
 {extends file="views/templates/nav_foot.tpl"}
 
-{block name="css"}entreprise{/block}
+{block name="css"}editentreprise{/block}
 
 {block name="script"}entreprise{/block}
 

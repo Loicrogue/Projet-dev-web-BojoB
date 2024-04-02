@@ -9,6 +9,7 @@
   <link rel="preload" href="/assets/{block name="css"}{/block}.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/assets/{block name="css"}{/block}.css"></noscript>
   <link rel="stylesheet" href="/assets/popup.css">
+  <link rel="stylesheet" href="/assets/navfoot.css">
   <title>Bojob.fr - {block name="title"}default{/block}</title>
   <script src="/assets/{block name="script"}{/block}.js" defer></script>
     <script src="/assets/popup.js" defer></script>

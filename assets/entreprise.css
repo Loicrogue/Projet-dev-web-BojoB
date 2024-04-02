@@ -1,70 +1,4 @@
-nav {
-    position: fixed;
-    background: #FFFFFF;
-    font-size: 24px;
-    font-weight: bold;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 0.08em solid #000000;
-    height: fit-content;
-}
 
-nav a:first-child,
-nav a:first-child+a,
-nav a:last-child {
-    padding: 3.8% 3.8%;
-}
-
-nav div {
-    display: none;
-}
-
-.home {
-    background: #CDE4FF;
-}
-
-.menu-button {
-    height: 10vw;
-    width: 10vw;
-}
-
-.logo {
-    height: 17vw;
-    width: 34vw;
-    margin: auto;
-}
-
-.settings-button {
-    height: 10vw;
-    width: 10vw;
-}
-
-@keyframes rotate {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.pc,
-.tablette {
-    display: none;
-}
-
-.rotating-image:hover {
-    animation: rotate 5s linear infinite;
-    /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
-}
-
-.header {
-    margin: 10%;
-    margin-top: 80px;
-}
 
 h1 {
     font-size: 12vw;
@@ -448,60 +382,6 @@ main {
     justify-content: center;
 }
 
-#confirmer,
-#annuler,
-#supprimer {
-    width: 80%;
-    height: 35px;
-    border-radius: 20px;
-    margin: 0px 2%;
-    font-size: 4vw;
-    font-weight: bold;
-    background-color: #FFFFFF;
-    border: none;
-    outline: 2px solid #000000;
-}
-
-.appliquer {
-    margin: 5% 0% 0% 0%;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-#confirmer {
-    background-color: #E1FFD3;
-    color: #05D115;
-    outline: 2px solid #05D115;
-}
-
-#annuler {
-    background-color: #EBEBEB;
-    color: #222222;
-    outline: 2px solid #222222;
-}
-
-#supprimer {
-    background-color: #F6CCCC;
-    color: #DF4B4B;
-    outline: 2px solid #DF4B4B;
-}
-
-#confirmer:hover {
-    background-color: #05D115;
-    color: #E1FFD3;
-}
-
-#annuler:hover {
-    background-color: #222222;
-    color: #EBEBEB;
-}
-
-#supprimer:hover {
-    background-color: #DF4B4B;
-    color: #F6CCCC;
-}
-
 
 @media screen and (min-width:426px) {
     /* mode tablette */
@@ -532,51 +412,7 @@ main {
         display: block;
     }
 
-    nav {
-        position: relative;
-        background: #ffffff;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 0.08em solid #000000;
-    }
-
-    nav a {
-        font-size: 3.3vw;
-        font-weight: bold;
-        color: #000000;
-        text-decoration: none;
-        transition: border-bottom-color 0.3s ease;
-        display: flex;
-
-        padding: 2.5% 3% 2.5% 3%;
-        padding-top: auto;
-        text-align: center;
-        width: fit-content;
-        height: fit-content;
-    }
-
-    nav a:hover:not(:first-child, :last-child) {
-        border-bottom-color: #6296ff;
-    }
-
-    .menu-button {
-        height: 30px;
-        width: 30px;
-    }
-
-    .settings-button {
-        height: 30px;
-        width: 30px;
-    }
-
-    nav a:first-child,
-    nav a:first-child+a,
-    nav a:last-child {
-        padding: 5%;
-    }
-
+    /* SEARCH BAR */
     .search-container {
         background: #FFFFFF;
         padding: 8px;
@@ -603,11 +439,6 @@ main {
         outline: 3px solid #6296ff;
     }
 
-    form {
-        display: flex;
-        justify-content: center;
-    }
-
     #searchButton {
         margin-left: 10px;
         width: 6vw;
@@ -618,6 +449,44 @@ main {
         margin-right: 12px;
         width: 6vw;
     }
+
+    /* FILTERS */
+
+    .combobox {
+        border: 2px solid black;
+        border-radius: 4vw;
+        font-size: 1.3vw;
+        text-align: center;
+    }
+
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 1.5vw;
+        width:60vw;
+       
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .filter {
+        flex-wrap: wrap;
+        margin-top: 1.5vw;
+        margin-right: 2vw;
+        margin-left: 2vw;
+    }
+
+    .filter label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* BODY */
 
     .sectioncontainer {
         justify-content: center;
@@ -774,79 +643,44 @@ main {
 @media screen and (min-width:769px) {
     /* mode PC */
 
-    html,
-    body {
-        background: linear-gradient(0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
-        margin: 0;
-        font-family: "Century Gothic";
-        height: 100%;
+    /* FILTRES */
+
+    .combobox {
+        border: 2px solid black;
+        border-radius: 4vw;
+        font-size: 1.3vw;
         text-align: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
+        width:15vw;
     }
 
-    h1 {
-        font-size: 60px;
-        width: 700px;
-        margin: auto;
-    }
-
-    .phone,
-    .tablette {
-        display: none;
-    }
-
-    .pc {
-        display: block;
-    }
-
-    nav {
-        position: relative;
-        background: #ffffff;
-        width: 100%;
+    #filters {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 0.08em solid #000000;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 1.5vw;
+        width:60vw;
+        height:7vw;
     }
 
-    nav a {
-        font-size: 1.2vw;
-        font-weight: bold;
-        color: #000000;
-        text-decoration: none;
-        transition: border-bottom-color 0.3s ease;
+    .filters {
         display: flex;
-
-        padding: 0.3em 0.3em 0.3em 0.3em;
-        padding-top: auto;
-        text-align: center;
-        width: fit-content;
-        height: fit-content;
+        flex-wrap: wrap;
     }
 
-    nav a:hover:not(:first-child, :last-child) {
-        border-bottom-color: #6296ff;
+    .filter {
+        flex-wrap: wrap;
+        margin-top: 1.5vw;
+        margin-right: 2vw;
+        margin-left: 2vw;
     }
 
-    .actif {
-        border-bottom: 3px solid #000000;
+    .filter label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    .menu-button {
-        height: 2em;
-        width: 2em;
-    }
-
-    .settings-button {
-        height: 2em;
-        width: 2em;
-    }
-
-    nav a:first-child,
-    nav a:last-child {
-        padding: 1em 1em 1em 1em;
-    }
+    /* SEARCH BAR */
 
     .search-container {
         background: #FFFFFF;
@@ -875,11 +709,6 @@ main {
         outline: 3px solid #6296ff;
     }
 
-    form {
-        display: flex;
-        justify-content: center;
-    }
-
     #searchButton {
         margin-left: 10px;
         width: 1.5vw;
@@ -890,6 +719,8 @@ main {
         margin-right: 12px;
         width: 1.5vw;
     }
+
+    /* BODY */
 
     .sectioncontainer {
         justify-content: center;
@@ -912,25 +743,6 @@ main {
         margin-bottom: 3%;
         box-shadow: 0em 0em 0.5em rgba(95, 150, 250, 0.8);
 
-    }
-
-    footer {
-        background-color: #262626;
-        color: white;
-        width: 100%;
-        flex-shrink: 0;
-        text-align: center;
-    }
-
-    a {
-        color: white;
-        text-decoration: none;
-    }
-
-    .smalltxt {
-        font-size: x-small;
-        margin: 0;
-        padding-bottom: 1vw;
     }
 
     .addbtn {
@@ -961,10 +773,6 @@ main {
         /* margin-right: -124vw; */
         margin-left: 36vw;
         cursor: pointer;
-    }
-
-    .hidden {
-        display: none;
     }
 
     .alignelements {
@@ -1073,186 +881,5 @@ main {
         border-radius: 20px;
         margin-left: 3vw;
     }
-
-    .cadre {
-        background-color: white;
-        border: 0.2vw solid black;
-        width: 70vw;
-        border-radius: 8px;
-        padding: 2vw;
-        display: flex;
-        flex-wrap: wrap;
-        box-shadow: 0em 0em 0.5em rgba(95, 150, 250, 0.8);
-    }
-
-    #edittitle {
-        font-size: 3em;
-        height:5vw;
-    }
-
-    .editinput {
-        border: 0.2vw solid black;
-        border-radius: 4vw;
-        width: 15vw;
-        margin-bottom: 2vw;
-        padding: 1vw;
-        font-size: 1.2vw;
-    }
-
-    .fileinput {
-        border: 0.2vw solid black;
-        border-radius: 4vw;
-        width: 15vw;
-        margin-bottom: 2vw;
-        background-color: rgb(241, 241, 241);
-        font-size: 1.2vw;
-    }
-
-    .wrap {
-        display: inline-block;
-        width: 19vw;
-        height: 6vw;
-        margin: 0vw;
-    }
-
-    main {
-        margin-top: 0vw;
-        margin-bottom: 5vw;
-    }
-
-    label {
-        font-weight: bold;
-        font-size: 1.5vw;
-    }
-
-    .align-left {
-        width: 16vw;
-    }
-
-    input::file-selector-button {
-        background-color: rgb(241, 241, 241);
-        border: none;
-        font-size: 1.2vw;
-    }
-
-    .part1 {
-        width: 90vw;
-        height: 27vw;
-        margin: 2vw;
-        margin-top: 0vw;
-        display: flex;
-    }
-
-    .center {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        width: 22vw;
-    }
-
-    .part2 {
-        justify-content: center;
-        width: 89vw;
-        display: flex;
-        flex-wrap: wrap;
-        height: 20vw;
-        margin-top: 0vw;
-    }
-
-    #description2 {
-        border: 0.2vw solid black;
-        border-radius: 1vw;
-        padding: 0.5vw;
-        width: 65vw;
-        height: 10vw;
-        font-size: 1.2vw;
-    }
-
-    .descriptioncontainer {
-        width: 70vw;
-        margin-top: 2vw;
-    }
-
-    #showmorebtn {
-        margin-bottom: 4vw;
-    }
-
-    .combobox {
-        border: 2px solid black;
-        border-radius: 4vw;
-        font-size: 1.3vw;
-        text-align: center;
-    }
-
-    #filters {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        font-size: 1.5vw;
-        width:60vw;
-    }
-
-    .filters {
-        display: flex;
-        flex-wrap: wrap;
-    }
-
-    .filter {
-        flex-wrap: wrap;
-        margin-top: 1.5vw;
-        margin-right: 2vw;
-        margin-left: 2vw;
-    }
-
-    .filter label {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    #confirmer,
-    #annuler,
-    #supprimer {
-        margin: 0px 5%;
-        font-size: 1.2vw;
-    }
-
-    #confirmer {
-        background-color: #E1FFD3;
-        color: #05D115;
-        outline: 2px solid #05D115;
-    }
-
-    #annuler {
-        background-color: #EBEBEB;
-        color: #222222;
-        outline: 2px solid #222222;
-    }
-
-    #supprimer {
-        background-color: #F6CCCC;
-        color: #DF4B4B;
-        outline: 2px solid #DF4B4B;
-    }
-
-    #confirmer:hover {
-        background-color: #05D115;
-        color: #E1FFD3;
-    }
-
-    #annuler:hover {
-        background-color: #222222;
-        color: #EBEBEB;
-    }
-
-    #supprimer:hover {
-        background-color: #DF4B4B;
-        color: #F6CCCC;
-    }
-
-    .appliquer {
-        width: 90%;
-        margin-top: 0vw;;
-    }
-
 }
+   
