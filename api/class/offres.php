@@ -23,6 +23,7 @@ class Offre extends BdBase {
 // méthode de requete
     public function Read() {
 
+
         $this->req = "";
 
         $stmt = $this->conn->prepare($this->req);

@@ -14,4 +14,6 @@ RewriteCond %{REQUEST_FILENAME} !-d
 # %{QUERY_STRING} : Capture et passe les paramètres de chaîne de requête (les paramètres GET) tels quels.
 # [NC,L] : Drapeaux de la règle de réécriture. [NC] indique une correspondance insensible à la casse, [L] signifie que cette règle est la dernière à être appliquée.
 
+
 RewriteRule ^(.*)$ index.php?demande=$1&%{QUERY_STRING} [NC,L]
+
