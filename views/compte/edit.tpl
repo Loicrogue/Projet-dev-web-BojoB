@@ -7,7 +7,7 @@
 
 {block name="content"}
     <p id="edittitle"> titre a voir </p>
-    <main>
+    <main id="editmain">
         
         <form action="" method="POST" id="form_modif">
             <div class="cadre2">

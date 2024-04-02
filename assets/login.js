@@ -75,6 +75,7 @@ function connexion(login, password) {
                 if (text === "true") {
                     //console.log("mais je crois que ca marche !!");
                     //console.log("je change de page");
+                    //localStorage.setItem('ID_user', document.getElementById(iduser).value);
                     window.location.replace("/accueil");
                 }
                 else {
