@@ -10,14 +10,17 @@ try {
 
     if (!empty ($_GET['demande'])) {
 
+
         $url = explode("/", filter_var($_GET['demande'], FILTER_SANITIZE_URL));
         $parametreGet = []; // pour get
+
 
         foreach ($_GET as $key => $value) { // pour les parametres des requetes get
             if ($key != "demande") {
                 $parametreGet[$key] = $value;
             }
         }
+
 
         switch ($url[0]) {
 
@@ -55,9 +58,38 @@ try {
 
             case "favori":
                 require_once ("./controllerFavori.php");
+                var_dump($_POST);
                 $reqFavori = new ControllerFavori($parametreGet, $url);
                 $response = $reqFavori->controller();
                 sendResponse($response);
+            break;
+            
+            case "secteur":
+                if (empty ($url[1])) {
+
+                    require_once ("./class/secteur.php");
+
+                    $reqSecteur = new Secteur();
+                    $response = $reqSecteur->Read();
+                    sendResponse($response);
+
+                } else {
+                    throw new Exception("Vous n'avez pas renseigné le numéro de secteur");
+                }
+                break;
+
+            case "ville":
+                if (empty ($url[1])) {
+
+                    require_once ("./class/ville.php");
+
+                    $reqSecteur = new Ville();
+                    $response = $reqSecteur->Read();
+                    sendResponse($response);
+
+                } else {
+                    throw new Exception("Vous n'avez pas renseigné le numéro de ville");
+                }
                 break;
 
             default:

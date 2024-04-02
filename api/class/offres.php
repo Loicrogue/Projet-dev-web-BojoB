@@ -23,7 +23,8 @@ class Offre extends BdBase {
 // méthode de requete
     public function Read() {
 
-        $this->req = "SELECT * from offre_stage;";
+
+        $this->req = "";
 
         $stmt = $this->conn->prepare($this->req);
 

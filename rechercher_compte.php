@@ -24,7 +24,9 @@
         </div>
 
         <div class="addCompte">
-            <button id="Creation" onclick="ModifEntreprise(mode, id)">Créer un compte</button>
+        <button aria-expanded="false" type="button" onclick="ModifCompte(`add`, null)" class="hidden" id="addbtn">
+        creer compte
+      </button>
         </div>
         
         <div class="sectioncontainer2" id="sectioncontainer2">
