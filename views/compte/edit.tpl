@@ -1,12 +1,12 @@
-<?php
-    require ('./smartyHeader.php');
+{extends file="views/templates/nav_foot.tpl"}
 
-    $title = '';
-    $CSS_file = 'style_rechercher_modifier';
-    $script_JS = 'script_rechercher_modifier';
-    $content = '<div class="sectioncontainer">                <!-- Début -->
-    
-    <p id="edittitle" titre a voir </p>
+{block name="css"}compte{/block}
+
+{block name="script"}compte{/block}
+
+
+{block name="content"}
+    <p id="edittitle"> titre a voir </p>
     <main>
         
         <form action="" method="POST" id="form_modif">
@@ -54,13 +54,5 @@
             </div>
         </form>
     </main>
-</div>                                        <!-- Fin -->';
-
-
-    $smarty->assign('title', $title);
-    $smarty->assign('CSS', $CSS_file);
-    $smarty->assign('script', $script_JS);
-    $smarty->assign('content', $content);
-
-    $smarty->display('nav_foot.tpl');
-?>
+</div>                                        <!-- Fin -->
+{/block}

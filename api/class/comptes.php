@@ -48,6 +48,7 @@ class Compte extends BdBase
                 $this->{$element} = $_POST[$element];
             }
         }
+        
     }
 
 
@@ -125,36 +126,39 @@ class Compte extends BdBase
 
     public function updateEtudiant()
     {
-        var_dump("aa", $this->type_utilisateur);
+        // var_dump("nom :", $this->nom);
+        // var_dump("ID :", $this->ID_utilisateur);
+        // var_dump("type :", $this->type_utilisateur);
         $this->req = "UPDATE Utilisateur
         SET
-        prenom = :prenom,
-        nom = :nom,
-        age = :age,
-        Mot_de_passe = :mot_de_passe,
-        mail = :mail,
-        description_ = :description_,
-        chemin_img = :cheminImg,
-        ID_promo = :ID_promo,
-        type_utilisateur = :type_utilisateur
+        prenom = 'test',
+        nom = 'test',
+        age = 15,
+        Mot_de_passe = 'test',
+        mail = 'test',
+        description_ = 'test',
+        chemin_img = 'test',
+        ID_promo = 2,
+        type_utilisateur = 0
 
-        WHERE ID_utilisateur = :ID_utilisateur 
-        and type_utilisateur = :type_utilisateur;";
+        WHERE ID_utilisateur = 4
+        and type_utilisateur = 0;";
 
         $stmt = $this->conn->prepare($this->req);
 
-        $stmt->bindParam(':type_utilisateur', $this->type_utilisateur);
-        $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur);
-        $stmt->bindParam(':nom', $this->nom);
-        $stmt->bindParam(':prenom', $this->prenom);
-        $stmt->bindParam(':age', $this->age);
-        $stmt->bindParam(':mot_de_passe', $this->password);
-        $stmt->bindParam(':mail', $this->mail);
-        $stmt->bindParam(':description_', $this->description_);
-        $stmt->bindParam(':cheminImg', $this->cheminImg);
-        $stmt->bindParam(':ID_promo', $this->ID_promo);
+        // $stmt->bindParam(':type_utilisateur', $this->type_utilisateur, PDO::PARAM_INT);
+        // $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur, PDO::PARAM_INT);
+        // //$stmt->bindParam(':nom', $this->nom, PDO::PARAM_STR);
+        // $stmt->bindParam(':prenom', $this->prenom, PDO::PARAM_STR);
+        // $stmt->bindParam(':age', $this->age, PDO::PARAM_INT);
+        // $stmt->bindParam(':mot_de_passe', $this->password, PDO::PARAM_STR);
+        // $stmt->bindParam(':mail', $this->mail, PDO::PARAM_STR);
+        // $stmt->bindParam(':description_', $this->description_, PDO::PARAM_STR);
+        // $stmt->bindParam(':cheminImg', $this->cheminImg, PDO::PARAM_STR);
+        // $stmt->bindParam(':ID_promo', $this->ID_promo, PDO::PARAM_INT);
 
         $this->prepaRequete($stmt);
+        return $this->data;
     }
 
     public function updatePilote()

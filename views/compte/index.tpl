@@ -1,16 +1,17 @@
-<?php
-    require ('./smartyHeader.php');
+{extends file="views/templates/nav_foot.tpl"}
 
-    $title = 'Rechercher un compte';
-    $CSS_file = 'style_rechercher_modifier';
-    $script_JS = 'script_rechercher_modifier';
-    $content = '<div class="sectioncontainer1"> <!-- Début -->
+{block name="css"}compte{/block}
+
+{block name="script"}compte{/block}
+
+
+{block name="content"}
     <main>
         <form id="form_recherche">
             <div class="search-container">
-                <img src="images/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
+                <img src="images/icons/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
                 <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
-                <img src="images/close.png" alt="Close" width="12px" height="12px" id="resetButton">
+                <img src="images/icons/close.png" alt="Close" width="12px" height="12px" id="resetButton">
             </div>
 
             <div class="cont1">
@@ -37,12 +38,4 @@
 
     </main>
 </div> <!-- Fin -->';
-
-
-    $smarty->assign('title', $title);
-    $smarty->assign('CSS', $CSS_file);
-    $smarty->assign('script', $script_JS);
-    $smarty->assign('content', $content);
-
-    $smarty->display('nav_foot.tpl');
-?>
+{/block}

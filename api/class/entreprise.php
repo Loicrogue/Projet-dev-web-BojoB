@@ -219,17 +219,6 @@ class Entreprise extends BdBase
 
         $stmt->bindParam(':note', $this->note);
 
-        /*
-                var_dump($this->nom);
-                var_dump($this->mail);
-                var_dump($this->site);
-                var_dump($this->collaborateurs);
-                var_dump($this->creation);
-                var_dump($this->description);
-                var_dump($this->ID_entreprise);
-                var_dump($this->CA);
-        */
-
         $this->prepaRequete($stmt);
         return "ok";
     }

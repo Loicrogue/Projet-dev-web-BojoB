@@ -14,7 +14,7 @@ let note = ["Pas de filtre", "Croissant", "Décroissant"];
 let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 let IDSelect = 0;
 */
-let apiUrl = '/Projet_/Projet-dev-web/api/comptes/read';
+let apiUrl = 'https://bojob.fr/api/comptes/read';
 
 /*Changer de page*/
 function Modifier() {
@@ -35,18 +35,18 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
   return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
-          <img src="images/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
+          <img src="images/icons/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
           <p id="nomPrenom">`+ nom + ` ` + prenom + `</p>
           
       </div>
       <div class="sous_part1_rechercher">
           <div>
-              <img src="images/profil.png" alt="Profil" id="profil">
+              <img src="images/icons/logo.png" alt="Profil" id="profil">
           </div>
 
           <div class="sous_sous_part1_rechercher">
               <div class="part_mail">
-                  <img src="images/mail.png" alt="Mail" width="25px" height="25px" id="mail">
+                  <img src="images/icons/mail.png" alt="Mail" width="25px" height="25px" id="mail">
                   <p>Mail : `+ mail + `</p>
               </div>
               <div>
@@ -63,7 +63,7 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
       <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
   </div>
   <div class="part3_rechercher">
-      <img src="images/crayon.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
+      <img src="images/icons/pencil.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
   </div>
   `;
 }
@@ -126,12 +126,12 @@ function Autorisation(user, compteID) {
 
 function ModifCompte(mode, id) { // modes : edit | add
   if (mode == "add") {
-    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
+    window.location.href = "/compte/edit";
     localStorage.setItem("editCompteMode", mode);
     console.log("Entering account creator")
   }
   else if (mode == "edit") {
-    window.location.href = "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php";
+    window.location.href = "/compte/edit";
     localStorage.setItem("editCompteMode", mode);
     localStorage.setItem("selectedCompteID", id);
     console.log("Entering editor of account " + id)
@@ -205,7 +205,7 @@ function CheckPerms(CompteID) {
 
 
 // Chercher entreprise
-if (window.location.pathname == "http://localhost/Projet_/Projet-dev-web/rechercher_compte.php?" || window.location.pathname == "http://localhost/Projet_/Projet-dev-web/rechercher_compte.php?") {
+if (window.location.pathname == "/compte") {
 
   /*
     AddFilter("secteur", secteurs);
@@ -348,7 +348,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
 
 
 // Modifier / Créer entreprise
-else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_compte.php") {
+else if (window.location.pathname == "/compte/edit") {
   console.log("mode : " + localStorage.getItem("editCompteMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
 
   if (localStorage.getItem("editCompteMode") == "edit") {
@@ -375,11 +375,11 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
       const mail = form.querySelector("input[type='email']").value;
       const password = form.querySelector("input[type='password']").value;
       const description_ = form.querySelector("textarea[name='description_']").value;
-      const cheminImg = form.querySelector("input[name='photo']").value;
+      const cheminImg = "random";
       //const promo = form.querySelector("input[name='promo']").value;
       const ID_promo = 2;
       const ID_utilisateur = CompteID;//IDSelect;
-      console.log("aaaaa :", type_utilisateur);
+      // console.log("aaaaa :", type_utilisateur);
       //console.log(type_utilisateur, age, nom, description_);
 
       //alert(login, password);      
@@ -388,7 +388,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
 
     document.getElementById("annuler").addEventListener("click", (event) => {
       console.log("annuler");
-      window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
+      window.location.href = "/compte";
     });
     
     
@@ -397,7 +397,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
     
       if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
         supprimer();
-        console.log("AAAAAAAAAAAAA", CompteID);
+        // console.log("AAAAAAAAAAAAA", CompteID);
       }
     }
     );
@@ -414,7 +414,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
     //console.log("mon bb : ", age);
     try {
       //console.log("post");
-      fetch("/Projet_/Projet-dev-web/api/comptes/updateEtudiant", {
+      fetch("https://bojob.fr/api/comptes/updateEtudiant", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -443,7 +443,7 @@ else if (window.location.pathname == "/Projet_/Projet-dev-web/creer_modif_suppr_
         })
         .then(text => {
 
-          //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
+          //window.location.replace("/compte");
         })
 
     } catch (e) {
@@ -480,10 +480,10 @@ document.addEventListener("DOMContentLoaded", function () {
       let apiUrlCreate;
 
       if (type_utilisateur == 0) {
-        apiUrlCreate = "/Projet_/Projet-dev-web/api/comptes/createEtudiant"
+        apiUrlCreate = "https://bojob.fr/api/comptes/createEtudiant"
       }
       else if (type_utilisateur == 1) {
-        apiUrlCreate = "/Projet_/Projet-dev-web/api/comptes/createPilote"
+        apiUrlCreate = "https://bojob.fr/api/comptes/createPilote"
       }
 
       create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
@@ -538,7 +538,7 @@ function create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, passwor
 function supprimer() {
   try {
     console.log("yayaya");
-    fetch("http://localhost/Projet_/Projet-dev-web/api/comptes/delete", {
+    fetch("https://bojob.fr/api/comptes/delete", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

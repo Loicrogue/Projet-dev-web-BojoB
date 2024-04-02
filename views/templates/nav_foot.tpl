@@ -26,12 +26,12 @@
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
       <a href="#" class="pc">Trouver un job</a>
-      <a href="#" class="pc">Gérer un profil</a>
+      <a href="/compte" class="pc">Gérer un profil</a>
       <a href="#" class="pc">Offres enregistrés</a>
 
       <a href="/entreprise" class="tablette">🔎 Entreprise</a>
       <a href="#" class="tablette">🔎 Job</a>
-      <a href="#" class="tablette">🔎 Profil</a>
+      <a href="/compte" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
       <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
@@ -40,7 +40,7 @@
     <div class="menu phone" id="menu">
       <a href="/entreprise">🔎Entreprise</a>
       <a href="#">🔎Job</a>
-      <a href="#">🔎Profil</a>
+      <a href="/compte">🔎Profil</a>
       <a href="#">💾Offres</a>
     </div>
 
