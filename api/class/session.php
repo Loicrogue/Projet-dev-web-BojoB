@@ -28,7 +28,7 @@ class Authentication extends BdBase
         if (!isset($_POST["password"])) {
             exit(0);
         }
-        
+
         $this->username = $_POST["login"];
         $this->password = $_POST["password"]; // voir password_hash pour cryptage.
 
