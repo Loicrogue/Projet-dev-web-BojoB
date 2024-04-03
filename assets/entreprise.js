@@ -17,7 +17,7 @@ function AddStars(note, id) {
   const dest = document.getElementById("stars" + (id));
   const template = document.createElement("div");
   if (note == 0) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.png" class="star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.png" class="star"  alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
   }
   else if (note == 1) {
     template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
