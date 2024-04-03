@@ -1,0 +1,510 @@
+nav {
+    position: fixed;
+    background: #FFFFFF;
+    font-size: 24px;
+    font-weight: bold;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.08em solid #000000;
+    height: fit-content;
+}
+
+nav a:first-child, nav a:first-child+a, nav a:last-child{
+    padding: 3.8% 3.8%;
+}
+
+nav div{
+    display: none;
+}
+
+.home{
+    background: #CDE4FF;
+}
+
+.menu-button{
+    height: 10vw;
+    width: 10vw;
+}
+
+.logo{
+    height: 17vw;
+    width: 34vw;
+    margin: auto;
+}
+
+.settings-button{
+    height: 10vw;
+    width: 10vw;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pc, .tablette{
+    display: none;
+}
+
+.rotating-image:hover {
+    animation: rotate 5s linear infinite; /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
+}
+
+.header {
+    margin: 10%;
+    margin-top: 80px;
+}
+
+html{
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
+    margin: 0;
+    padding: 0;
+    font-family: "Century Gothic";
+    height: 100%;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.sectioncontainer{
+    justify-content:center;
+	align-items:flex-start;
+    padding-bottom: 0.5%;
+    flex: 1 0 auto;
+    margin-top: 19vw;
+}
+
+footer {
+    background-color:#262626;
+    color:white;
+    width:100%;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+a {
+    color:white;
+    text-decoration: none;
+}
+
+.smalltxt {
+    font-size: x-small;
+}
+
+.menu {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 8em;
+    margin-top: 19vw;
+    height: 100%;
+    background-color: #FFFFFF;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    transition: 0.5s;
+    text-align: center;
+  }
+  
+  .menu a {
+    padding: 10% 0 10% 0;
+    text-decoration: none;
+    color: #000000;
+    display: block;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+  
+  .menu a:hover {
+    background-color: #CDE4FF;
+  }
+
+/* Intérieur */
+
+h1{
+    font-size: 9vw;
+}
+
+.cont{
+    background: #ffffff;
+    border-radius: 1em;
+    border: solid #000000 0.1em;
+
+    width: 80%;
+    padding: 4% 5%;
+
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 6vw;
+
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.haut{
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.haut input{
+    font-size: 6vw;
+    border: none;
+    outline: none;
+
+}
+
+.haut input:hover{
+    outline: none;
+}
+
+.haut input:last-child{
+    margin-bottom: 10%;
+    font-size: 4vw;
+}
+
+label{
+    font-size: 5vw;
+    margin:5%;
+}
+
+textarea{
+    padding:1% 2% 1% 2%;
+    width: 95%;
+    margin: 2% 0%;
+    
+    border-radius: 0.8em;
+    border: solid #818181 0.1%;
+    font-size: 3.5vw;
+    resize:none;
+}
+
+textarea:focus{
+    outline-color: #6296ff;
+    background: #EEF6FF;
+}
+
+#salaire{
+    margin-bottom: 10%;
+}
+
+#flag{
+    padding: 1% 2% 3% 2%;
+    width: 95%;
+    margin: 2% 0% 3%;
+}
+
+.confirm{
+    border-radius: 0.8em;
+    border: solid #4adc43 0.1em;
+    background: #ebffea;
+    color:#4adc43;
+    font-weight: bold;
+    font-size: 5vw;
+    padding: 2% 5% 2% 5%;
+}
+
+.confirm:hover{
+    background: #4adc43;
+    color:#ebffea;
+}
+
+.cancel{
+    border-radius: 0.8em;
+    border: solid rgb(167, 167, 167) 0.1em;
+    background: #e8e8e8;
+    font-weight: bold;
+    font-size: 5vw;
+    padding: 2% 5% 2% 5%;
+    margin-left: 10%;
+}
+
+.cancel:hover{
+    background: rgb(167, 167, 167);
+}
+
+#prom{
+    display: flex;
+    margin-top: 3vw;
+}
+
+.prom-col{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    margin:auto;
+}
+
+label{
+    margin:1%;
+}
+
+select{
+    margin: 3% auto;
+    font-size: 3vw;
+    width: 30%;
+}
+
+#salaire{
+    width: 30%;
+    margin: auto;
+    margin-bottom: 5%;
+}
+
+  /* Media queries */
+
+@media screen and (min-width: 426px) and (max-width: 768px) {              /* mode Tablette */
+ 
+    #menu {
+        display: none;
+    }
+
+    .phone, .pc{
+        display: none;
+    }
+
+    .tablette{
+        display: block;
+    }
+
+    nav {
+        position:relative;
+        background: #ffffff;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0.08em solid #000000;
+    }
+    
+    nav a{
+        font-size: 3.3vw;
+        font-weight: bold;
+        color: #000000;
+        text-decoration: none;
+        transition: border-bottom-color 0.3s ease;
+        display: flex;
+
+        padding: 2.5% 3% 2.5% 3%;
+        padding-top:auto;
+        text-align: center;
+        width: fit-content;
+        height: fit-content;
+    }
+    
+    nav a:hover:not(:first-child, :last-child) {
+        border-bottom-color: #6296ff;
+    }
+    .menu-button{
+        height: 30px;
+        width: 30px;
+    }
+    
+    .settings-button{
+        height: 30px;
+        width: 30px;
+    }
+    
+    nav a:first-child, nav a:first-child+a, nav a:last-child{
+        padding: 5%;
+    }
+
+    .sectioncontainer{
+        margin-top:0px
+    }
+
+
+    h1{
+        font-size: 6vw;
+    }
+    
+    .cont{
+        font-size: 4vw;
+        width: 70%;
+    }
+      
+    .haut input{
+        font-size: 4.5vw;
+    }
+    
+    .haut input:last-child{
+        font-size: 3.5vw;
+    }
+    
+    label{
+        font-size: 3.5vw;
+    }
+    
+    #flag{
+        font-size: 3vw;
+    }
+
+    textarea{
+        font-size: 3vw;
+    }
+    
+    .confirm{
+        font-size: 4vw;
+    }
+    
+    .cancel{
+        font-size: 4vw;
+    }
+    
+}
+
+@media screen and (min-width: 769px) {              /* mode PC */
+    #menu {
+        display: none;
+    }
+    
+    .phone, .tablette{
+        display: none;
+    }
+
+    .pc{
+        display: block;
+    }
+
+    nav {
+        position:relative;
+        background: #ffffff;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0.08em solid #000000;
+    }
+    
+    nav a{
+        font-size: 18px;
+        font-weight: bold;
+        color: #000000;
+        text-decoration: none;
+        transition: border-bottom-color 0.3s ease;
+        display: flex;
+
+        padding: 0.3em 0.3em 0.3em 0.3em;
+        padding-top:auto;
+        text-align: center;
+        width: fit-content;
+        height: fit-content;
+    }
+    
+    nav a:hover:not(:first-child, :last-child) {
+        border-bottom-color: #6296ff;
+    }
+
+    .menu-button{
+        height: 2em;
+        width: 2em;
+    }
+    
+    .settings-button{
+        height: 2em;
+        width: 2em;
+    }
+    
+    nav a:first-child, nav a:last-child{
+        padding: 1em 1em 1em 1em;
+    }
+
+    .sectioncontainer{
+        margin-top:0px;
+    }
+    
+    h1{
+        font-size: 35px;
+    }
+    
+    .cont{
+        font-size: 20px;
+        text-align:left;
+        padding: 1.5em;
+        width: 70%;
+    }
+      
+    .haut{
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .haut input{
+        font-size: 24px;
+    }
+
+    .haut input:last-child{
+        font-size: 20px;
+        margin-bottom: 5%;
+    }
+    
+    label{
+        font-size: 20px;
+    }
+    
+    #flag{
+        font-size: 20px;
+        padding: 0%;
+        width: 95%;
+        margin: 2% 0% 3%;
+    }
+
+    textarea{
+        font-size: 20px;
+    }
+    
+    .btn{
+        float:right;
+        margin-top: -2em;
+    }
+
+    .confirm{
+        border-radius: 0.8em;
+        border: solid #4adc43 0.2em;
+        font-size: 15px;
+        padding: 0.6em 1.8em;
+        
+    }
+    
+    .cancel{
+        border-radius: 0.8em;
+        border: solid rgb(167, 167, 167) 0.2em;
+        font-size: 15px;
+        padding: 0.6em 1.8em;
+        margin-left: 1em;
+    }
+
+    select{
+        margin: 3% 5%;
+        font-size: 20px;
+        width: 30%;
+
+    }
+
+    #salaire{
+        margin-bottom: 10%;
+        margin: 2% 3% 10% 3%;
+    }
+
+    .prom-col{
+        width: 20%;
+        margin: auto 2% auto 2%;
+    }
+
+    #prom{
+        margin-top: 0px;
+    }
+}

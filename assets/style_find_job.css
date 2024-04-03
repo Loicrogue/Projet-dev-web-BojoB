@@ -1,0 +1,557 @@
+nav {
+    position: fixed;
+    background: #FFFFFF;
+    font-size: 24px;
+    font-weight: bold;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.08em solid #000000;
+    height: fit-content;
+}
+
+nav a:first-child, nav a:first-child+a, nav a:last-child{
+    padding: 3.8% 3.8%;
+}
+
+nav div{
+    display: none;
+}
+
+.home{
+    background: #CDE4FF;
+}
+
+.menu-button{
+    height: 10vw;
+    width: 10vw;
+}
+
+.logo{
+    height: 17vw;
+    width: 34vw;
+    margin: auto;
+}
+
+.settings-button{
+    height: 10vw;
+    width: 10vw;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pc, .tablette{
+    display: none;
+}
+
+.rotating-image:hover {
+    animation: rotate 5s linear infinite; /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
+}
+
+.header {
+    margin: 10%;
+    margin-top: 80px;
+}
+
+html{
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
+    margin: 0;
+    padding: 0;
+    font-family: "Century Gothic";
+    height: 100%;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.sectioncontainer{
+    justify-content:center;
+	align-items:flex-start;
+    padding-bottom: 0.5%;
+    flex: 1 0 auto;
+    margin-top: 19vw;
+}
+
+footer {
+    background-color:#262626;
+    color:white;
+    width:100%;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+a {
+    color:white;
+    text-decoration: none;
+}
+
+.smalltxt {
+    font-size: x-small;
+}
+
+.menu {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 8em;
+    margin-top: 19vw;
+    height: 100%;
+    background-color: #FFFFFF;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    transition: 0.5s;
+    text-align: center;
+  }
+  
+  .menu a {
+    padding: 10% 0 10% 0;
+    text-decoration: none;
+    color: #000000;
+    display: block;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+  
+  .menu a:hover {
+    background-color: #CDE4FF;
+  }
+
+/* Intérieur */
+
+h1{
+    font-size: 9vw;
+}
+
+.cont{
+    background: #ffffff;
+    border-radius: 1em;
+    border: solid #000000 0.1em;
+
+    width: 80%;
+    padding: 4% 5%;
+
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 8vw;
+    font-size: 6vw;
+
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.haut{
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.intitule{
+    font-size: 6vw;
+    border: none;
+    outline: none;
+    margin:0%;
+}
+
+.intitule:last-child{
+    margin-bottom: 10%;
+    font-size: 4vw;
+}
+
+label{
+    font-size: 5vw;
+    margin:5%;
+}
+
+.description {
+    background-color: white;
+    width: 88%;
+    height: 40%;
+    border: 1px solid black;
+    border-radius: 8px;
+    flex-grow: 1;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3%;
+    text-align: left;
+    font-size: 14px;
+    padding-left: 5px;
+    overflow: scroll;
+  }
+
+.info, .info2{
+    margin:1vw 0vw;
+}
+
+.info2{
+    background: #e3f0ff;
+}
+
+.postuler{
+    margin-top: 2vw;
+    border-radius: 0.8em;
+    border: solid #4adc43 0.1em;
+    background: #ebffea;
+    color:#4adc43;
+    font-weight: bold;
+    font-size: 5vw;
+    padding: 2% 5% 2% 5%;
+}
+
+.postuler:hover{
+    background: #4adc43;
+    color:#ebffea;
+}
+
+
+.search-container {
+    background: #FFFFFF;
+    padding: 8px;
+  
+    outline: 2px solid #000000;
+    border-radius: 20px;
+    max-width: 800px;
+    width: 75vw;
+    align-items: center;
+    display: flex;
+  }
+  
+  #searchInput {
+    border: none;
+    outline: none;
+    font-size: 5vw;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+  }
+  
+  .search-container:focus-within {
+    outline: 3px solid #6296ff;
+  }
+  
+  form {
+    display: flex;
+    justify-content: center;
+  }
+  
+  #searchButton {
+    margin-left: 10px;
+    width: 6vw;
+  
+  }
+  
+  #resetButton {
+    margin-right: 12px;
+    width: 6vw;
+  }
+
+  .add-job{ /*Bouton ajouter*/
+    display: flex;
+    width: 90%;
+    justify-content: end;
+    margin-right: 10px;
+}
+
+#Ajouter{
+    margin: 0px 10px;
+    height: 35px;
+    border-radius: 20px;
+    font-size: 3.5vw;
+    font-weight: bold; 
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+    padding: 0px 20px;
+}
+
+  /* Media queries */
+
+@media screen and (min-width: 426px) and (max-width: 768px) {              /* mode Tablette */
+ 
+    #menu {
+        display: none;
+    }
+
+    .phone, .pc{
+        display: none;
+    }
+
+    .tablette{
+        display: block;
+    }
+
+    nav {
+        position:relative;
+        background: #ffffff;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0.08em solid #000000;
+    }
+    
+    nav a{
+        font-size: 3.3vw;
+        font-weight: bold;
+        color: #000000;
+        text-decoration: none;
+        transition: border-bottom-color 0.3s ease;
+        display: flex;
+
+        padding: 2.5% 3% 2.5% 3%;
+        padding-top:auto;
+        text-align: center;
+        width: fit-content;
+        height: fit-content;
+    }
+    
+    nav a:hover:not(:first-child, :last-child) {
+        border-bottom-color: #6296ff;
+    }
+    .menu-button{
+        height: 30px;
+        width: 30px;
+    }
+    
+    .settings-button{
+        height: 30px;
+        width: 30px;
+    }
+    
+    nav a:first-child, nav a:first-child+a, nav a:last-child{
+        padding: 5%;
+    }
+
+    .sectioncontainer{
+        margin-top:0px
+    }
+
+
+    h1{
+        font-size: 6vw;
+    }
+    
+    .cont{
+        font-size: 4vw;
+        width: 70%;
+    }
+      
+    .haut input{
+        font-size: 4.5vw;
+    }
+    
+    .haut input:last-child{
+        font-size: 3.5vw;
+    }
+    
+    label{
+        font-size: 3.5vw;
+    }
+
+    .postuler{
+        font-size: 3vw;
+    }
+    
+
+    #searchInput {
+        border: none;
+        outline: none;
+        font-size: 5vw;
+        padding-left: 20px;
+        padding-right: 20px;
+        width: 100%;
+    }
+
+    .search-container:focus-within {
+        outline: 3px solid #6296ff;
+    }
+
+    form {
+        display: flex;
+        justify-content: center;
+    }
+
+    #searchButton {
+        margin-left: 10px;
+        width: 6vw;
+
+    }
+
+    #resetButton {
+        margin-right: 12px;
+        width: 6vw;
+    }
+
+    #Ajouter{
+        font-size: 2.2vw;
+    }
+
+}
+
+@media screen and (min-width: 769px) {              /* mode PC */
+    #menu {
+        display: none;
+    }
+    
+    .phone, .tablette{
+        display: none;
+    }
+
+    .pc{
+        display: block;
+    }
+
+    nav {
+        position:relative;
+        background: #ffffff;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0.08em solid #000000;
+    }
+    
+    nav a{
+        font-size: 18px;
+        font-weight: bold;
+        color: #000000;
+        text-decoration: none;
+        transition: border-bottom-color 0.3s ease;
+        display: flex;
+
+        padding: 0.3em 0.3em 0.3em 0.3em;
+        padding-top:auto;
+        text-align: center;
+        width: fit-content;
+        height: fit-content;
+    }
+    
+    nav a:hover:not(:first-child, :last-child) {
+        border-bottom-color: #6296ff;
+    }
+
+    .menu-button{
+        height: 2em;
+        width: 2em;
+    }
+    
+    .settings-button{
+        height: 2em;
+        width: 2em;
+    }
+    
+    nav a:first-child, nav a:last-child{
+        padding: 1em 1em 1em 1em;
+    }
+
+    .sectioncontainer{
+        margin-top:0px;
+    }
+    
+    h1{
+        font-size: 35px;
+    }
+    
+    .cont{
+        font-size: 20px;
+        text-align:left;
+        padding: 1.5em;
+        width: 70%;
+        margin-top:5%;
+    }
+      
+    .haut{
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .haut input{
+        font-size: 24px;
+    }
+
+    .haut input:last-child{
+        font-size: 20px;
+        margin-bottom: 5%;
+    }
+    
+    label{
+        font-size: 20px;
+        margin-top:0%;
+        margin-bottom:1%;
+    }
+
+    .intitule{
+        font-size: 20px;
+    }
+
+    .intitule:last-child{
+        font-size: 18px;
+        margin-bottom: 3%;
+    }
+
+    .postuler{
+        font-size: 20px;
+        padding: 1% 2%;
+    }
+
+    .search-container {
+        background: #FFFFFF;
+        padding: 8px;
+  
+        outline: 2px solid #000000;
+        border-radius: 20px;
+        max-width: 800px;
+        width: 40vw;
+        align-items: center;
+        display: flex;
+        margin-top: 0vw;
+    }
+  
+    #searchInput {
+        border: none;
+        outline: none;
+        font-size: 1.5vw;
+        padding-left: 20px;
+        padding-right: 20px;
+        width: 100%;
+    }
+  
+    .search-container:focus-within {
+        outline: 3px solid #6296ff;
+    }
+  
+    form {
+        display: flex;
+        justify-content: center;
+    }
+  
+    #searchButton {
+        margin-left: 10px;
+        width: 1.5vw;
+  
+    }
+  
+    #resetButton {
+        margin-right: 12px;
+        width: 1.5vw;
+    }
+
+    #Ajouter {
+        font-size: 1.3vw;
+    }
+}
