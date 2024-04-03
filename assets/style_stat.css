@@ -1,0 +1,120 @@
+#podium{
+    display: flex;
+    justify-content:center;
+    margin:5vw auto;
+}
+
+#podium div {
+    width: 25vw;
+    height: 25vw;
+    margin: 1vw;
+    background: #E0E0E0;
+    border: solid #C0C0C0 2vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#podium div:nth-child(2n) {
+    width: 35vw;
+    height: 35vw;
+    background: #FFECB3;
+    border: solid #FFD700 2vw;
+}
+
+#podium div:last-child {
+    width: 15vw;
+    height: 15vw;
+    background: #e7bb82;
+    border: solid #CD7F32 2vw;
+}
+
+canvas{
+    margin: 5vw auto;
+    width: 90vw;
+    height: 90vw;
+}
+
+@media screen and (min-width: 426px) and (max-width: 768px) {              /* mode Tablette */
+    canvas{
+        width: 50vw;
+        height: 50vw;
+    }
+
+    #podium{
+        margin:20px auto;
+    }
+    
+    #podium div {
+        width: 120px;
+        height: 120px;
+        margin: 10px;
+        border: solid #C0C0C0 10px;
+    }
+    
+    #podium div:nth-child(2n) {
+        width: 160px;
+        height: 160px;
+        border: solid #FFD700 10px;
+    }
+    
+    #podium div:last-child {
+        width: 100px;
+        height: 100px;
+        border: solid #CD7F32 10px;
+    }
+}
+
+@media screen and (min-width: 769px) {              /* mode PC */
+    canvas{
+        width: 100%;
+        height: auto;
+    }
+
+    .charts{
+        width: 100%;
+        display: inline-block;
+
+    }
+
+    .chart{
+        display: inline-block;
+        width: 35%;
+        margin: 0% 50px;
+    }
+
+
+
+    #podium{
+        margin:20px auto;
+    }
+    
+    #podium div {
+        width: 120px;
+        height: 120px;
+        margin: 10px;
+    }
+    
+    #podium div {
+        width: 120px;
+        height: 120px;
+        margin: 10px;
+        background: #E0E0E0;
+        border: solid #C0C0C0 20px;
+    }
+
+    #podium div:nth-child(2n) {
+        width: 160px;
+        height: 160px;
+        background: #FFECB3;
+        border: solid #FFD700 20px;
+    }
+
+    #podium div:last-child {
+        width: 90px;
+        height: 90px;
+        background: #e7bb82;
+        border: solid #CD7F32 20px;
+}
+}

@@ -11,6 +11,11 @@ nav {
     height: fit-content;
 }
 
+.crayon
+{
+    margin-left: 5%;
+}
+
 nav a:first-child, nav a:first-child+a, nav a:last-child{
     padding: 3.8% 3.8%;
 }
@@ -196,6 +201,7 @@ label{
 
 .info, .info2{
     margin:1vw 0vw;
+    font-size: 4vw;
 }
 
 .info2{
@@ -410,6 +416,11 @@ label{
     
     .phone, .tablette{
         display: none;
+    }
+
+    .info, .info2{
+        
+        font-size: 2vw;
     }
 
     .pc{

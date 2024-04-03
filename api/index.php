@@ -55,7 +55,6 @@ try {
                 sendResponse($response);
                 break;
 
-
             case "favori":
                 require_once ("./controllerFavori.php");
                 var_dump($_POST);
