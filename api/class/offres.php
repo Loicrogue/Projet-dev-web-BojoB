@@ -42,7 +42,7 @@ class Offre extends BdBase
     // méthode de requete
     public function Read()
     {
-        $this->req = "SELECT offre_stage.ID_stage, offre_stage.nom_stage, competence.competence, entreprise.Web, 
+        $this->req = "SELECT offre_stage.ID_stage, entreprise.mail, entreprise.Web, offre_stage.nom_stage, competence.competence, entreprise.Web, 
         ville.nom_ville, ville.adresse, entreprise.nom_entreprise, promo.promo, offre_stage.description_,
         offre_stage.salaire, offre_stage.date_debut, offre_stage.place_etudiant, offre_stage.nom_stage,
         offre_stage.date_debut, offre_stage.date_fin, count(candidature.ID_candidature) as candidature

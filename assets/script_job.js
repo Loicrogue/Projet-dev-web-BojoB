@@ -23,15 +23,15 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   <textarea rows="6" type="text" id="description" readonly>`+ description +`</textarea>
 
   <section>
-    <p class="mail info" id="mail">Mail : `+ mail +`</p>
-    <p class="adresse info" id="adresse">Adresse : `+ adresse +`</p>
-    <p class="adresse info" id="ville">Ville : `+ ville +`</p>
-    <p class="site info" id="site">Site : `+ site +`</p>
+    <p class="info2" id="mail">Mail : `+ mail +`</p>
+    <p class="salaire info2" id="adresse">Adresse : `+ adresse +`</p>
+    <p class="salaire info2" id="ville">Ville : `+ ville +`</p>
+    <p class="salaire info2" id="site">Site : `+ site +`</p>
 
-    <p class="promo info2" id="promotion">Promotion(s) : `+ promo +`</p>
+    <p class="salaire info2" id="promotion">Promotion(s) : `+ promo +`</p>
 
-    <p class="promo info2" id="date_debut">date de début : `+ debut +`</p>
-    <p class="promo info2" id="date_fin">date de fin : `+ fin +`</p>
+    <p class="salaire info2" id="date_debut">date de début : `+ debut +`</p>
+    <p class="salaire info2" id="date_fin">date de fin : `+ fin +`</p>
     
     <p class="salaire info2" id="entreprise">Entreprise : `+ entreprise +`</p>
     <p class="salaire info2" id="salaire">Salaire : `+ salaire +`</p>

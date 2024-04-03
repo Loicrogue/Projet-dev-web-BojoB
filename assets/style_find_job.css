@@ -196,6 +196,7 @@ label{
 
 .info, .info2{
     margin:1vw 0vw;
+    font-size: 4vw;
 }
 
 .info2{
@@ -410,6 +411,11 @@ label{
     
     .phone, .tablette{
         display: none;
+    }
+
+    .info, .info2{
+        
+        font-size: 2vw;
     }
 
     .pc{
