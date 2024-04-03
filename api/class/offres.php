@@ -157,3 +157,10 @@ class Offre extends BdBase
         $stmt->closeCursor();
     }
 }
+
+
+
+
+
+
+
