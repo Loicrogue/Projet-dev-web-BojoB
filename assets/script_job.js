@@ -1,5 +1,10 @@
-let apiUrl = '/Projet_/Projet-dev-web/api//read';
+
+
+let apiUrl = '/Projet_/Projet-dev-web/api/offres/read';
 let jobID = 0;
+//let userPerms = 2;
+let type_utilisateur = 0;
+localStorage.setItem("type_utilisateur", type_utilisateur);
 
 
 function toggleMenu() {
@@ -7,15 +12,15 @@ function toggleMenu() {
     menu.style.display = (menu.style.display === "block") ? "none" : "block";
   }
 
-function templateJob(id, intitule, description, mail, adresse, ville, site, promo, debut, fin, secteur, entreprise, salaire, placeDispo, competence, elevePostule) {
-  
+function templateJob(id, intitule, description, mail, adresse, ville, site, promo, debut, fin, entreprise, salaire, placeDispo, competence, elevePostule) {
+
     return `
   <div class="haut">
-    <p class="intitule">`+intitule +`</p>
+    <p class="intitule">`+ intitule +`</p>
   </div>
 
   <label for="description">Description du poste</label>
-  <textarea rows="6" type="text" id="description">`+ description +`</textarea>
+  <textarea rows="6" type="text" id="description" readonly>`+ description +`</textarea>
 
   <section>
     <p class="mail info" id="mail">Mail : `+ mail +`</p>
@@ -27,18 +32,18 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
 
     <p class="promo info2" id="date_debut">date de début : `+ debut +`</p>
     <p class="promo info2" id="date_fin">date de fin : `+ fin +`</p>
-
-    <p class="secteur info2" id="secteur">Secteur(s) : `+ secteur +`</p>
     
     <p class="salaire info2" id="entreprise">Entreprise : `+ entreprise +`</p>
     <p class="salaire info2" id="salaire">Salaire : `+ salaire +`</p>
-    <p class="salaire info2" id="place">Nombre de place disponible : `+ placeDispo +`</p>
+    
     <p class="salaire info2" id="compentence">Compétence(s) : `+ competence +`</p>
+    <p class="salaire info2" id="place">Nombre de place proposé : `+ placeDispo +`</p>
     <p class="salaire info2" id="elevePostule">Nombre d'élèves ayant postulé : `+ elevePostule +`</p>
+    <p class="salaire info2" id="placeRestante">Nombre de place disponible : `+ (placeDispo-elevePostule) +`</p>
   </section>
 
   <div class="btn">
-    <button class="postuler" id="postule`+id+`">Postuler</button>
+  <button class="postuler" id="postule${id}" onclick="Postuler(${id})">Postuler</button>
   </div>
     `;
   }
@@ -50,14 +55,74 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
     }
   }
 
+
   function AddJob() {
-    const dest = document.getElementById("cadre");
-    const template = document.createElement("div");
-    template.className = "cont";
-    template.innerHTML = templateJob();
-    dest.appendChild(template);
-    jobID++; // Incrémenter jobID après l'ajout du job
-    console.log(jobID);
+    fetch(apiUrl)
+      .then((response) => {
+        return response.json();
+      })
+      .then((data) => {
+        
+        const dest = document.getElementById("cadre");
+        const template = document.createElement("div");
+        template.className = "cont";
+        //jobID = data[jobID].ID_stage
+  
+        try {  
+          template.innerHTML = templateJob(jobID, data[jobID].nom_stage, data[jobID].description_, data[jobID].mail, data[jobID].adresse, data[jobID].nom_ville, data[jobID].Web,
+            data[jobID].promo, data[jobID].date_debut, data[jobID].date_fin, data[jobID].nom_entreprise, data[jobID].salaire,
+            data[jobID].place_etudiant, data[jobID].competence, data[jobID].candidature);
+          //id, intitule, description, mail, adresse, ville, site, promo, debut, fin, entreprise, salaire, placeDispo, competence, elevePostule
+          dest.appendChild(template);
+          //Autorisation(type_user, jobID); // Appeler test avec l'ID du compte actuel
+          jobID++; // Incrémenter CompteID après l'ajout du compte
+  
+        } catch (error) {
+          return;
+        }
+      });
+  }
+
+  function Postuler(id) {
+    console.log(id);
+    localStorage.setItem("idStage", id);
+    window.location.href = "/Projet_/Projet-dev-web/postuler.php";
+  }
+
+  
+
+/*
+  function Autorisation(user, compteID) {
+    if (user === "Admin" || user == "Pilote") {
+  
+      let boutonModif = document.getElementById("edit" + compteID); // Utiliser l'ID du compte actuel
+      if (boutonModif) {
+        boutonModif.style.display = 'none';
+      }
+    }
+  }
+*/
+
+
+
+  function CheckPerms(CompteID) {  // pour plus tard
+    switch (userPerms) {
+      case 0: // Etudiant 
+        //document.getElementById("edit" + CompteID).className = "hidden";
+        //document.getElementById("addbtn").className = "hidden";
+        break;
+      case 1: // Pilote
+        //document.getElementById("edit" + CompteID).className = "hidden";
+        //document.getElementById("addbtn").className = "hidden";
+        break;
+      case 2: // Admin
+        //document.getElementById("edit" + CompteID).className = "icon";
+        //document.getElementById("addbtn").className = "addbtn";
+        break;
+  
+      default:
+        return;
+    }
   }
 
   AddMoreJob(3);

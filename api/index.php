@@ -55,12 +55,20 @@ try {
                 sendResponse($response);
                 break;
 
-
+/*
             case "favori":
                 require_once ("./controllerFavori.php");
                 var_dump($_POST);
                 $reqFavori = new ControllerFavori($parametreGet, $url);
                 $response = $reqFavori->controller();
+                sendResponse($response);
+            break;
+*/
+
+            case "candidatures":
+                require_once ("./controllerCandidature.php");
+                $reqCandidature = new ControllerCandidature($parametreGet, $url);
+                $response = $reqCandidature->controller();
                 sendResponse($response);
             break;
             

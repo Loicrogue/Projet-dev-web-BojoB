@@ -205,6 +205,8 @@ function toggleMenu() {
   
   
   // Chercher entreprise
+
+  /*
   if (window.location.pathname == "http://localhost/Projet_/Projet-dev-web/rechercher_compte.php?" || window.location.pathname == "http://localhost/Projet_/Projet-dev-web/rechercher_compte.php?") {
   
     /*
@@ -242,7 +244,7 @@ function toggleMenu() {
         }
         if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
           apiUrl = 'https://bojob.fr/api/entreprises/read';
-        }*/
+        }
   
     //AddMoreEntreprise(5);
   

@@ -26,6 +26,10 @@ class Compte extends BdBase
     public function __construct($param)
     {
 
+        foreach ($param as $key => $value) {
+            // Assigner la valeur de $param à la propriété de l'objet
+            $this->$key = $value;
+        }
 
         parent::__construct();
         ;

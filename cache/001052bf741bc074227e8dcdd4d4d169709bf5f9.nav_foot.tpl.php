@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-04-02 14:49:51
+/* Smarty version 4.5.1, created on 2024-04-03 16:00:17
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_660bfeef6a4c34_63096465',
+  'unifunc' => 'content_660d60f1876394_41942503',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_660bfeef6a4c34_63096465 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660d60f1876394_41942503 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -26,9 +26,9 @@ function content_660bfeef6a4c34_63096465 (Smarty_Internal_Template $_smarty_tpl)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="assets/style_find_job.css">
-    <title>Bojob - Trouver un job</title>
-    <script src="assets/script_job.js" defer></script>
+    <link rel="stylesheet" href="assets/style_postuler.css">
+    <title>Bojob - Postuler</title>
+    <script src="assets/script.js" defer></script>
 
 </head>
 
@@ -62,20 +62,29 @@ function content_660bfeef6a4c34_63096465 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Trouver un job</h1>
+    <h1>Postuler</h1>
        
-    <form>
-      <div class="search-container">
-        <img src="images/loupe.png" alt="Loupe" id="searchButton">
-        <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-        <img src="images/close.png" alt="Close" id="resetButton" type="reset">
+    <div class="cont">
+    <div>
+      <h3 id="nomstage">Programmeur python</h3>
+      <label id="nomentreprise">Chez Aztek<label>
+    </div>
+
+    <label">Description du poste</label>
+    <p id="description"></p>
+    <form id="form">
+      <label>Lettre de motivation</label>
+      <textarea type="text id="textarea" placeholder="..."></textarea>
+
+      <label>CV*</label>
+      <br>
+      <input type="file">
+      <div class="btn">
+        <button type="submit" class="confirm">Confirmer</button>
+        <button class="cancel" id="annuler" onclick="annuler()">Annuler</button>
       </div>
     </form>
-    <div class="add-job">
-      <button id="Ajouter" onclick="AddMoreJob(5)">Ajouter un job</button>
-    </div>
-    <div id="cadre"></div>
-    
+  </div>
     </div>                                        <!-- Fin -->
     
     <footer>
