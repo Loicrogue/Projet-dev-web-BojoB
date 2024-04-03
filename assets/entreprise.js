@@ -123,25 +123,6 @@ function AddMoreEntreprise(nb) {
   }
 }
 
-async function FillTables(name, table) {
-
-
-  // fetch(url)
-  //   .then((response) => {
-  //     return response.json();
-  //   })
-  //   .then((data) => {
-  //     for (let i = 0; i < data.length; i++) {
-  //       if (name == "secteur") {
-  //         table.push(data[i].activite);
-  //       }
-  //       else if (name == "ville") {
-  //         table.push(data[i].nom_ville);
-  //       }
-  //     }
-  //   })
-}
-
 async function AddFilter(name, table) {
 
   if (name != "note") {
@@ -152,14 +133,16 @@ async function AddFilter(name, table) {
 
     let s = ""
 
+    s += `<option value="` + table[0] + `">` + table[0] + `</option>`;
     for (let i = 0; i < data.length; i++) {
       if (name == "secteur") {
-        s += `<option value="` + data[i].ID_secteur + `">` + data[i].activite + `</option>`;
+        s += `<option value="` + data[i].activite + `">` + data[i].activite + `</option>`;
       }
       else if (name == "ville") {
-        s += `<option value="` + data[i].ID_ville + `">` + data[i].nom_ville + `</option>`;
+        s += `<option value="` + data[i].nom_ville + `">` + data[i].nom_ville + `</option>`;
       }
     }
+    
     document.getElementById(name).innerHTML = s;
   }
   else {
@@ -278,10 +261,10 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     if (noteFilter != "Pas de filtre") {
       if (noteFilter == "Décroissant") {
 
-        apiUrl = "https://bojob.fr/api/entreprises/byNote?";
+        apiUrl = "https://bojob.fr/api/entreprises/bynote?";
       }
       else if (noteFilter == "Croissant")
-        apiUrl = "https://bojob.fr/api/entreprises/byNoteDesc?";
+        apiUrl = "https://bojob.fr/api/entreprises/bynotedesc?";
     }
     if (secteurFilter != "Tous") {
       apiUrl += ("secteur=" + secteurFilter + "&");
@@ -295,7 +278,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
     if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre" && searchFilter == "") {
       apiUrl = 'https://bojob.fr/api/entreprises/read';
     }
-
+    localStorage.setItem("apiUrl", apiUrl);
     AddMoreEntreprise(5);
 
   });
@@ -307,6 +290,9 @@ else if (window.location.pathname == "/entreprise/edit") {
 
   AddFilter('ville', localite);
   AddFilter('secteur', secteurs);
+
+  apiUrl = localStorage.getItem("apiUrl");
+  // console.log(apiUrl)
 
   if (localStorage.getItem("editEntrepriseMode") == "edit") {
     document.getElementById("edittitle").textContent = "Modifier une entreprise";
@@ -321,6 +307,7 @@ else if (window.location.pathname == "/entreprise/edit") {
   }
 
   const form = document.querySelector("#form_modif");
+  
   // moi
 
   document.addEventListener("DOMContentLoaded", function () {

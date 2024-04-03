@@ -7,13 +7,13 @@ function toggleMenu() {
 
 //let entrepriseID = 0;
 let userPerms = 2; // 0 = Etudiant, 1 = Pilote, 2 = Admin
-/*
-let secteurs = ["Tous"];
-let localite = ["Toutes"];
-let note = ["Pas de filtre", "Croissant", "Décroissant"];
-let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
+
+let centres = ["Tous"];
+let promos = ["Toutes"];
+let user_type = ["Tous"];
+// let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 let IDSelect = 0;
-*/
+
 let apiUrl = 'https://bojob.fr/api/comptes/read';
 
 /*Changer de page*/
@@ -59,8 +59,8 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
       </div>
   </div>
   <div class="part2_rechercher">
-      <label for="description_rechercher">Description</label>
-      <textarea id="description_rechercher" placeholder="`+ description + `" rows="10" readonly></textarea>
+      <label for="description_rechercher`+ CompteID + `" class="labeldesc">Description</label>
+      <textarea id="description_rechercher`+ CompteID + `" class="descrechercher" placeholder="` + description + `" rows="10" readonly></textarea>
   </div>
   <div class="part3_rechercher">
       <img src="images/icons/pencil.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
@@ -80,7 +80,6 @@ function AddCompte() {
     .then((data) => {
       const dest = document.getElementById("sectioncontainer2");
       const template = document.createElement("div");
-      template.className = "cadre1";
 
       try {
         let type_user;
@@ -98,6 +97,8 @@ function AddCompte() {
           default:
             console.log("ca marche pas");
         }
+
+        template.className = "cadre1 " + type_user;
 
         template.innerHTML = templateCompte(compteID, data[compteID].description_, data[compteID].nom, data[compteID].prenom, data[compteID].mail, data[compteID].age, type_user);
         dest.appendChild(template);
@@ -148,7 +149,7 @@ function AddMoreCompte(nb) {
 }
 
 
-/*function AddFilter(name, table) {
+function AddFilter(name, table) {
   if (name != "note" && name != "nbpostul") {
     const url = "https://bojob.fr/api/" + name;
 
@@ -158,30 +159,45 @@ function AddMoreCompte(nb) {
       })
       .then((data) => {
         for (let i = 0; i < data.length; i++) {
-          if (name == "secteur") {
-            table.push(data[i].activite);
-          }
-          else if (name == "ville") {
+          if (name == "centre") {
             table.push(data[i].nom_ville);
+          }
+          else if (name == "promo") {
+            table.push(data[i].promo);
+          }
+          else if (name == "comptes/getTypes") {
+            table.push(data[i].type_utilisateur);
           }
         }
 
         let s = ""
-        for (let i = 0; i < table.length; i++) {
-          s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+        if (name != "comptes/getTypes") {
+          for (let i = 0; i < table.length; i++) {
+            s += `<option value="` + encodeURIComponent(table[i].trim()) + `">` + table[i] + `</option>`;
+          }
+          document.getElementById(name).innerHTML = s;
         }
-        document.getElementById(name).innerHTML = s;
+        else {
+          s += `<option value="` + table[0] + `">` + table[0] + `</option>`;
+          for (let i = 1; i < table.length-1; i++) {
+            let type_user = "";
+            switch (parseInt(table[i])) {
+              case 0:
+                type_user = "Étudiant";
+                break;
+              case 1:
+                type_user = "Pilote";
+                break;
+              default:
+                console.log("ca marche pas");
+            }
+            s += `<option value="` + table[i] + `">` + type_user + `</option>`;
+          }
+          document.getElementById("typeuser").innerHTML = s;
+        }
       });
-  }
-  else {
-    let s = ""
-    for (let i = 0; i < table.length; i++) {
-      s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
     }
-    document.getElementById(name).innerHTML = s;
-  }
-
-}*/
+}
 
 function CheckPerms(CompteID) {
   switch (userPerms) {
@@ -282,7 +298,7 @@ window.onclick = e => {
 
 
 function FillInputsCompte(id) {
-
+  apiUrl = localStorage.getItem("apiUrl");
   fetch(apiUrl)
     .then((response) => {
       return response.json();
@@ -303,44 +319,38 @@ function FillInputsCompte(id) {
 
 
 // Chercher entreprise TU DOIS VOIR ICI POUR LES FILTRES LOIC ET DEMANDE A ARNAUD OU MOI SI TU COMPREND PAS
-if (window.location.pathname == "/entreprise/index" || window.location.pathname == "/entreprise") {
-  AddFilter("secteur", secteurs);
-  AddFilter("ville", localite);
-  AddFilter("note", note);
-  AddMoreEntreprise(5);
+if (window.location.pathname == "/compte/index" || window.location.pathname == "/compte") {
+  AddFilter("centre", centres);
+  AddFilter("promo", promos);
+  //AddFilter("comptes/getTypes", user_type);
+  //AddMoreEntreprise(5);
 
 
-  document.getElementById("form").addEventListener('change', function () {
+  document.getElementById("form_recherche").addEventListener('change', function () {
     // Reset la page
-    /*
-    document.getElementById("sectioncontainer").innerHTML = "";
-    entrepriseID = 0;
+    document.getElementById("sectioncontainer2").innerHTML = "";
+    CompteID = 0;
 
-    apiUrl = 'https://bojob.fr/api/entreprises/read?'
+    apiUrl = 'https://bojob.fr/api/comptes/read?'
 
-    secteurFilter = document.getElementById("secteur").value;
-    villeFilter = document.getElementById("ville").value;
-    noteFilter = document.getElementById("note").value;
+    centreFilter = document.getElementById("centre").value;
+    promotionFilter = document.getElementById("promo").value;
+    //typeuserFilter = document.getElementById("typeuser").value;
 
-    if (noteFilter != "Pas de filtre") {
-      if (noteFilter == "Décroissant") {
-
-        apiUrl = "https://bojob.fr/api/entreprises/stat?";
-      }
-      else if (noteFilter == "Croissant")
-        apiUrl = "https://bojob.fr/api/entreprises/statinv?";
+    if (centreFilter != "Tous") {
+      apiUrl += ("ville=" + centreFilter + "&");
     }
-    if (secteurFilter != "Tous") {
-      apiUrl += ("secteur=" + secteurFilter + "&");
+    if (promotionFilter != "Toutes") {
+      apiUrl += ("ID_promo=" + promotionFilter + "&");
     }
-    if (villeFilter != "Toutes") {
-      apiUrl += ("ville=" + villeFilter + "&");
+    // if (typeuserFilter != "Tous") {
+    //   apiUrl += ("type_utilisateur=" + typeuserFilter + "&");
+    // }
+    if (centreFilter == "Tous" && promotionFilter == "Toutes") {
+      apiUrl = 'https://bojob.fr/api/comptes/read';
     }
-    if (villeFilter == "Toutes" && secteurFilter == "Tous" && noteFilter == "Pas de filtre") {
-      apiUrl = 'https://bojob.fr/api/entreprises/read';
-    }*/
-
-    AddMoreEntreprise(5);
+    localStorage.setItem("apiUrl", apiUrl);
+    AddMoreCompte(5);
 
   });
 }
@@ -390,11 +400,11 @@ else if (window.location.pathname == "/compte/edit") {
       console.log("annuler");
       window.location.href = "/compte";
     });
-    
-    
-    
+
+
+
     document.getElementById("supprimer").addEventListener("click", (event) => {
-    
+
       if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
         supprimer();
         // console.log("AAAAAAAAAAAAA", CompteID);

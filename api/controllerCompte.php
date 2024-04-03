@@ -44,6 +44,10 @@ class ControllerCompte
                 $response = $this->reqPilote->delete();
                 break;
 
+            case "getTypes":
+                $response = $this->reqPilote->getTypes();
+                break;
+
             default:
                 throw new Exception("Erreur de requete.");
         }

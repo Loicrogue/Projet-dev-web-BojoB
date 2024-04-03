@@ -14,18 +14,30 @@
                 <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
                 <img src="images/icons/close.png" alt="Close" width="12px" height="12px" id="resetButton">
             </div>
-
-            <div class="cont1">
-                <button id="Secteur">Filtre Secteur</button>
-                <button id="Localite">Filtre Localité</button>
-                <button id="Promotion">Filtre Promotion</button>
+            <div id="filters" class="filters">
+                <div class="filter">
+                    <label name="centre">Centre</label>
+                    <select name="centre" id="centre" class="combobox">
+                    </select>
+                </div>
+                <div class="filter">
+                    <label name="promo">Promotion</label>
+                    <select name="promo" id="promo" class="combobox">
+                    </select>
+                </div>
+                {* <div class="filter">
+                    <label name="typeuser">Type d'utilisateur</label>
+                    <select name="typeuser" id="typeuser" class="combobox">
+                    </select>
+                </div> *}
             </div>
         </form>
 
         <div class="addCompte">
-        <button aria-expanded="false" type="button" onclick="ModifCompte(`add`, null)" class="" id="addbtn"> creer compte </button>
+            <button aria-expanded="false" type="button" onclick="ModifCompte(`add`, null)" class="createCompte" id="addbtn">
+                Créer compte </button>
         </div>
-        
+
         <div class="sectioncontainer2" id="sectioncontainer2">
         </div>
 
@@ -34,5 +46,5 @@
         </div>
 
     </main>
-</div> <!-- Fin -->';
+    </div> <!-- Fin -->
 {/block}

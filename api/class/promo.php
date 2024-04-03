@@ -1,0 +1,48 @@
+<?php 
+
+require_once("./class/BdBase.php");
+
+class Promo extends BdBase {
+
+// variable
+    private $req;
+    private $data;
+
+
+// constructeur
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+// méthode de requete
+    public function Read() {
+
+        $this->req = "SELECT * from promo
+        ";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+ 
+
+// méthode appelé par la méthode requete afin de fonctionner.
+    public function prepaRequete($stmt) {
+
+        //$pdo = getConnexion();
+        //$stmt = $pdo->prepare($this->req); // on prepare la requete.
+
+        $stmt->execute(); // execution de la requete.
+        $this->data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $stmt->closeCursor();
+    }
+}
+
+
+
+
+
+
+

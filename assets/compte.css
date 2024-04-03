@@ -1,56 +1,60 @@
-.sectioncontainer{
-    justify-content:center;
-	align-items:flex-start;
+.sectioncontainer {
+    justify-content: center;
+    align-items: flex-start;
     padding-bottom: 0.5%;
     flex: 1 0 auto;
     margin-top: 19vw;
 }
 
-main h1{  /*Titre Page*/
+main h1 {
+    /*Titre Page*/
     text-align: center;
     font-size: 3vw;
     margin-top: 1vw;
     margin-bottom: 1vw;
 }
 
-#form_recherche /*Type de formulaire*/
-{
+#form_recherche
+
+/*Type de formulaire*/
+    {
     justify-content: center;
     margin: 0% 10%;
 }
 
-#form_modif
-{
+#form_modif {
     margin: 0% 10% 5% 10%;
 }
 
-.search-container:focus-within{
+.search-container:focus-within {
     outline: 3px solid #6296ff;
 }
 
-label
-{
+label {
     font-weight: bold;
 }
 
-/*--Format Telephone--*/  
+/*--Format Telephone--*/
 
 /*============Rechercher un compte============*/
-#form-rechercher{
+#form-rechercher {
     display: flex;
     justify-content: center;
 }
-.search-container { /*Barre de recherche*/
+
+.search-container {
+    /*Barre de recherche*/
     background: #FFFFFF;
     padding: 5px;
-    outline: 2px solid #000000 ;
+    outline: 2px solid #000000;
     border-radius: 20px;
-    width : 97%;
+    width: 97%;
     align-items: center;
     display: flex;
 }
 
-#searchInput{ /*zone de recherche*/
+#searchInput {
+    /*zone de recherche*/
     border: none;
     outline: none;
     font-size: 18px;
@@ -58,48 +62,38 @@ label
     width: 100%;
 }
 
-#searchButton{
+#searchButton {
     margin-left: 10px;
 }
 
-#resetButton{
+#resetButton {
     margin-right: 12px;
 }
 
-.cont1 /*Conteneur des 3 boutons principaux*/
-{
-    margin: 20px 0px;
-    border-radius: 20px;
-    width : 100%;
-    display: flex;
-    justify-content: center;
-}
 
-.cont1 button:not(:last-child)
-{
-    margin-right: 20px;
-}
+#Ajouter
 
-#Secteur, #Localite, #Promotion, #Ajouter /*Boutons*/
-{
+/*Boutons*/
+    {
     margin: 0px 10px;
     height: 35px;
     border-radius: 20px;
     font-size: 3.5vw;
-    font-weight: bold; 
+    font-weight: bold;
     background-color: #FFFFFF;
     border: none;
     outline: 2px solid #000000;
     padding: 0px 20px;
 }
 
-.addCompte{ /*Bouton ajouter*/
+.addCompte {
+    /*Bouton ajouter*/
     display: flex;
     justify-content: center;
-    margin-right: 10px;
+
 }
 
-.sous_part1_rechercher{
+.sous_part1_rechercher {
     display: flex;
     width: 100%;
     height: fit-content;
@@ -107,45 +101,42 @@ label
     align-items: center;
 }
 
-.sous_part1_rechercher:first-child{
+.sous_part1_rechercher:first-child {
     align-items: flex-start;
 }
 
-#nomPrenom
-{
+#nomPrenom {
     font-size: 150%;
     font-weight: bold;
     margin: 0% 0% 0% 5%;
 }
 
-.crayon
-{
+.crayon {
     margin-left: 5%;
 }
 
-#profil
-{
+#profil {
     border-radius: 25%;
     margin-top: 30%;
     width: 22vw;
     height: 22vw;
 }
 
-#mail_rechercher, #age_rechercher, #type_rechercher
-{
+#mail_rechercher,
+#age_rechercher,
+#type_rechercher {
     background-color: transparent;
     border: none;
     border-radius: 5px;
     width: 100%;
 }
 
-#age_rechercher, #type_rechercher
-{
+#age_rechercher,
+#type_rechercher {
     margin-left: 8%;
 }
 
-.sous_sous_part1_rechercher
-{
+.sous_sous_part1_rechercher {
     margin-left: 0.5vw;
     width: 100%;
     display: flex;
@@ -153,43 +144,43 @@ label
     align-items: center;
 }
 
-.part_mail
-{
+.part_mail {
     display: flex;
 }
 
-#mail
-{
+#mail {
     margin: 7% 4% 0% 0%;
 }
 
-[for="description_rechercher"]{
+.labeldesc {
     display: flex;
     width: 100%;
     justify-content: center;
 }
 
-.part3_rechercher{
+.part3_rechercher {
     margin: 1.4% 1.4% 0% 0%;
     display: block;
 }
 
 /*============Modifier un compte============*/
-.cadre1
-{
+.cadre1 {
     border: 2px solid #000000;
     border-radius: 20px;
     margin: 5% auto;
     justify-content: center;
     width: 90%;
+}
+
+.Etudiant {
     background-color: rgb(224, 251, 255);
 }
 
-.cadre1:nth-child(2n){
+.Pilote {
     background-color: rgb(255, 229, 229);
 }
 
-.cadre2{
+.cadre2 {
     border: 2px solid #000000;
     border-radius: 20px;
     width: 100%;
@@ -198,19 +189,26 @@ label
     background-color: #FFFFFF;
 }
 
-.part1_modif{ /*zone champ formulaire*/
+.part1_modif {
+    /*zone champ formulaire*/
     margin: 5% 5%;
     width: 90%;
 }
 
-.part1_rechercher
-{
+.part1_rechercher {
     width: 90%;
     margin: 5% 5% 0% 5%;
 }
 
-.nom_modif_cree, .prenom_modif_cree, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
-{
+.nom_modif_cree,
+.prenom_modif_cree,
+#age,
+#email,
+#mdp,
+#typeCompte
+
+/*Champ formulaire modif*/
+    {
     width: 88%;
     height: 30px;
     margin-bottom: 1em;
@@ -219,26 +217,23 @@ label
     outline: 2px solid #000000;
 }
 
-#photo
-{
+#photo {
     width: 90%;
     margin-bottom: 1em;
 }
 
-.part2_rechercher{
+.part2_rechercher {
     width: 90%;
     margin: 0% 5% 5% 5%;
 }
 
-.part2_modif
-{
+.part2_modif {
     width: 100%;
     display: flex;
     flex-direction: column;
 }
 
-#description_rechercher
-{
+.descrechercher {
     width: 95%;
     margin-top: 5%;
     padding: 10px 5px;
@@ -250,13 +245,11 @@ label
     outline: 2px solid #000000;
 }
 
-[for="description_modif"]
-{
+[for="description_modif"] {
     margin-left: 5%;
 }
 
-#description_modif
-{
+#description_modif {
     width: 90%;
     margin: 4%;
     padding: 10px 5px;
@@ -268,378 +261,426 @@ label
     outline: 2px solid #000000;
 }
 
-.nom_modif_cree:focus-within, 
-.prenom_modif_cree:focus-within, 
-#age:focus-within, 
-#email:focus-within, 
-#mdp:focus-within, 
-#typeCompte:focus-within, 
-#description_rechercher:focus-within, #description_modif:focus-within{
+.nom_modif_cree:focus-within,
+.prenom_modif_cree:focus-within,
+#age:focus-within,
+#email:focus-within,
+#mdp:focus-within,
+#typeCompte:focus-within,
+.descrechercher:focus-within,
+#description_modif:focus-within {
     outline: 3px solid #6296ff;
 }
 
-#confirmer, #annuler, #supprimer
-{
+#confirmer,
+#annuler,
+#supprimer {
     width: 80%;
     height: 35px;
     border-radius: 20px;
     margin: 0px 2%;
     font-size: 4vw;
-    font-weight: bold; 
+    font-weight: bold;
     background-color: #FFFFFF;
     border: none;
     outline: 2px solid #000000;
 }
 
-#confirmer
-{
+#confirmer {
     background-color: #E1FFD3;
     color: #05D115;
     outline: 2px solid #05D115;
 }
 
-#annuler
-{
+#annuler {
     background-color: #EBEBEB;
     color: #222222;
     outline: 2px solid #222222;
 }
 
-#supprimer
-{
+#supprimer {
     background-color: #F6CCCC;
     color: #DF4B4B;
     outline: 2px solid #DF4B4B;
 }
 
-#confirmer:hover
-{
+#confirmer:hover {
     background-color: #05D115;
     color: #E1FFD3;
 }
 
-#annuler:hover
-{
+#annuler:hover {
     background-color: #222222;
     color: #EBEBEB;
 }
 
-#supprimer:hover
-{
+#supprimer:hover {
     background-color: #DF4B4B;
     color: #F6CCCC;
 }
 
-.appliquer
-{
+.appliquer {
     margin: 5% 5% 3% 5%;
     width: 90%;
     display: flex;
     justify-content: center;
 }
 
-input:not([type="file"]){
+input:not([type="file"]) {
     border-radius: 10px;
 }
 
 /*--Format Tablette--*/
-@media only screen and (min-width:426px) and (max-width:768px){
-    
-    main h2{  /*Titre Page*/
+@media only screen and (min-width:426px) and (max-width:768px) {
+
+    main h2 {
+        /*Titre Page*/
         font-size: 7vw;
     }
 
-    .sectioncontainer{
+    .sectioncontainer {
         margin-top: 0px;
     }
 
     /*============Rechercher un compte============*/
-    .search-container{ /*Barre de recherche*/
-        width : 67%;
+    .search-container {
+        /*Barre de recherche*/
+        width: 67%;
         margin-left: 15%;
     }
 
-    #Secteur, #Localite, #Promotion, #Ajouter{
+    #Secteur,
+    #Localite,
+    #Promotion,
+    #Ajouter {
         font-size: 2.2vw;
     }
 
-    .cadre1
-    {
+    .cadre1 {
         margin: 20px 5% 5% 5%;
         width: 90%;
     }
 
-    .sous_part1_rechercher
-    {
+    .sous_part1_rechercher {
         justify-content: space-between;
         margin-top: -5%;
     }
 
-    .sous_part1_rechercher:first-child{
+    .sous_part1_rechercher:first-child {
         margin-top: -3%;
     }
 
-    .sous_part1_rechercher:not(:first-child)
-    {
+    .sous_part1_rechercher:not(:first-child) {
         margin-top: 2%;
     }
 
-    #profil
-    {
+    #profil {
         margin-top: 10%;
         width: 20vw;
         height: 20vw;
     }
 
-    #mail
-    {
+    #mail {
         margin: 5% 4% 0% 0%;
     }
 
-    #mail_rechercher, #age_rechercher, #type_rechercher
-    {
+    #mail_rechercher,
+    #age_rechercher,
+    #type_rechercher {
         width: 230px;
     }
 
-    .part2_rechercher
-    {
+    .part2_rechercher {
         margin: 0% 5% 3% 5%;
     }
 
-    [for="description_rechercher"]{
-        
+    .labeldesc {
+
         font-size: 125%;
     }
 
-    #description_rechercher
-    {
+    .descrechercher {
         width: 96%;
         padding: 10px;
     }
 
     /*============Modifier un compte============*/
-    .cadre2
-    {
+    .cadre2 {
         margin: 20px 0% 5% 0%;
     }
 
-    .part1_modif
-    {
+    .part1_modif {
         display: flex;
         flex-direction: column;
     }
 
-    .nom_modif_cree, .prenom_modif_cree, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
-    {
+    .nom_modif_cree,
+    .prenom_modif_cree,
+    #age,
+    #email,
+    #mdp,
+    #typeCompte
+
+    /*Champ formulaire modif*/
+        {
         width: 95%;
     }
 
-    #photo
-    {
+    #photo {
         width: 100%;
     }
 
-    #description_modif
-    {
+    #description_modif {
         width: 89%;
         padding: 10px;
     }
 
-    #confirmer, #annuler, #supprimer
-    {
+    #confirmer,
+    #annuler,
+    #supprimer {
         margin: 0px 5%;
         font-size: 2.5vw;
     }
 }
 
 /*--Format PC--*/
-@media only screen and (min-width:769px){
+@media only screen and (min-width:769px) {
 
-    #form_recherche{
-        display:flex;
+    #form_recherche {
+        display: flex;
         flex-wrap: wrap;
     }
 
-    main h2{  /*Titre Page*/
+    main h2 {
+        /*Titre Page*/
         font-size: 4vw;
         margin: 2% 0%;
     }
 
-    .sectioncontainer{
-        margin-top: 0px;
+    .sectioncontainer {
+        padding-bottom: 0.5%;
+        flex: 1 0 auto;
+        min-height: 270%;
+        height: fit-content;
     }
 
     /*============Rechercher un compte============*/
 
-    .search-container { /*Barre de recherche*/
-        width : 50%;
+     /* FILTRES */
+
+     .combobox {
+        border: 2px solid black;
+        border-radius: 4vw;
+        font-size: 1.3vw;
+        text-align: center;
+        width:15vw;
     }
 
-    #Secteur, #Localite, #Promotion{
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 1.5vw;
+        width:60vw;
+        height:7vw;
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .filter {
+        flex-wrap: wrap;
+        margin-top: 1.5vw;
+        margin-right: 2vw;
+        margin-left: 2vw;
+    }
+
+    .filter label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .search-container {
+        /*Barre de recherche*/
+        width: 50%;
+    }
+
+    #Secteur,
+    #Localite,
+    #Promotion {
         font-size: 1.3vw;
         margin: 0px 30px;
+        width: 10vw;
+        height: fit-content;
     }
 
-    #Ajouter /*Boutons*/
-    {
+    #Ajouter {
         font-size: 1.3vw;
+        margin-bottom: 2vw;
     }
 
-    #nomPrenom
-    {
+    #nomPrenom {
         width: 100%;
     }
 
-    .sous_part1_rechercher{
+    .sous_part1_rechercher {
         justify-content: flex-start;
         margin-top: -15%;
         margin-left: -5%;
         width: 130%;
     }
 
-    .sous_part1_rechercher:first-child{
+    .sous_part1_rechercher:first-child {
         align-items: center;
     }
 
-    .sous_part1_rechercher:not(:first-child){
+    .sous_part1_rechercher:not(:first-child) {
         margin-top: 5%;
     }
 
-    #student
-    {
+    #student {
         margin-right: 20px;
     }
 
-    #crayon1
-    {
+    #crayon1 {
         display: none;
     }
 
-    .cadre1
-    {
+    .cadre1 {
         display: flex;
         flex-direction: row;
     }
 
-    #profil
-    {
+    #profil {
         margin-top: 30%;
         width: 100px;
         height: 100px;
     }
 
-    #mail
-    {
+    #mail {
         margin: 5% 4% 0% 0%;
     }
 
-    #mail_rechercher, #age_rechercher, #type_rechercher
-    {
+    #mail_rechercher,
+    #age_rechercher,
+    #type_rechercher {
         width: 20vw;
         font-size: 1.4vw;
     }
 
-    .part2_rechercher
-    {
+    .part2_rechercher {
         width: 70%;
         margin: 0% 3% 3% 3%;
     }
 
-    [for="description_rechercher"]{
+    .labeldesc {
         margin-top: 2%;
         font-size: 140%;
         width: 100%;
     }
 
-    .part3_rechercher
-    {
+    .part3_rechercher {
         display: block;
     }
 
     /*============Modifier un compte============*/
 
     #editmain {
-        height:fit-content;
+        height: 60vw;
     }
 
-    #form_modif
-    {
+    #form_modif {
         margin: 0% 5% 5% 5%;
-    }   
+    }
 
-    .cadre1, .cadre2
-    {
+    .cadre1,
+    .cadre2 {
         display: flex;
         justify-content: flex-start;
         flex-direction: row;
     }
 
-    .cadre1
-    {
+    .cadre1 {
         margin: 2% 5%;
         width: 90%;
     }
 
-    .part1_modif
-    {
+    .part1_modif {
         width: 30%;
         margin: 2% 2%;
     }
 
-    .part1_rechercher
-    {
+    .part1_rechercher {
         width: 30%;
         margin: 5% 5% 0% 5%;
     }
 
-    .nom_modif_cree, .prenom_modif_cree, #age, #email, #mdp, #typeCompte /*Champ formulaire modif*/
-    {
+    .nom_modif_cree,
+    .prenom_modif_cree,
+    #age,
+    #email,
+    #mdp,
+    #typeCompte
+
+    /*Champ formulaire modif*/
+        {
         width: 95%;
     }
 
-    #photo
-    {
+    #photo {
         width: 100%;
     }
 
-    .part2_modif
-    {
+    .part2_modif {
         width: 70%;
         margin-top: 1%;
     }
 
-    [for="description_modif"]{
+    [for="description_modif"] {
         font-size: 115%;
     }
 
-    #description_rechercher
-    {
+    .descrechercher {
         width: 96.5%;
         padding: 10px;
         margin-top: 4%;
     }
 
-    [for="description_modif"]
-    {
+    [for="description_modif"] {
         margin-left: 0%;
     }
 
-    #description_modif
-    {
+    #description_modif {
         width: 92%;
         padding: 10px;
         margin-bottom: 7%;
         margin-left: 0%;
     }
 
-    .appliquer
-    {
+    .appliquer {
         width: 90%;
     }
 
-    #confirmer, #annuler, #supprimer
-    {
+    #confirmer,
+    #annuler,
+    #supprimer {
         margin: 0px 5%;
         font-size: 1.2vw;
+    }
+
+    .createCompte {
+        margin: 0px 10px;
+        height: 35px;
+        border-radius: 20px;
+        width: 15vw;
+        font-weight: bold;
+        background-color: #FFFFFF;
+        border: none;
+        outline: 2px solid #000000;
+        padding: 0px 20px;
+        font-size: 1.3vw;
     }
 }
