@@ -45,6 +45,10 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   <div class="btn">
   <button class="postuler" id="postule${id}" onclick="Postuler(${id})">Postuler</button>
   </div>
+
+  <div class="part3_rechercher">
+        <img src="images/crayon.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
+  </div>
     `;
   }
 
