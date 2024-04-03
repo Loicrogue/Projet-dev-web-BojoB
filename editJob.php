@@ -3,7 +3,7 @@
 
     $title = 'Éditer une offre';
     $CSS_file = 'style_job_edit';
-    $script_JS = 'script_editJob';
+    $script_JS = 'script_edit_job';
     $content = '
     <div class="cont">
     <div class="haut">

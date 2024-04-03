@@ -11,6 +11,11 @@ nav {
     height: fit-content;
 }
 
+.crayon
+{
+    margin-left: 5%;
+}
+
 nav a:first-child, nav a:first-child+a, nav a:last-child{
     padding: 3.8% 3.8%;
 }

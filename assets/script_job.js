@@ -43,11 +43,11 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   </section>
 
   <div class="btn">
-  <button class="postuler" id="postule${id}" onclick="Postuler(${id})">Postuler</button>
+  <button class="postuler" id="postule${id}" onclick="postuler(${id})">Postuler</button>
   </div>
 
   <div class="part3_rechercher">
-        <img src="images/crayon.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
+        <img src="images/crayon.png" onclick="modifierOffre(${id})" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
   </div>
     `;
   }
@@ -87,12 +87,17 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
       });
   }
 
-  function Postuler(id) {
+  function postuler(id) {
     console.log(id);
     localStorage.setItem("idStage", id);
     window.location.href = "/Projet_/Projet-dev-web/postuler.php";
   }
 
+  function modifierOffre(id) {
+    console.log(id);
+    localStorage.setItem("idStage", id);
+    window.location.href = "/Projet_/Projet-dev-web/editJob.php";
+  }
   
 
 /*

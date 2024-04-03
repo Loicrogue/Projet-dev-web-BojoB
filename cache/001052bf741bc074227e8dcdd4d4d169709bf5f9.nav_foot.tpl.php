@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-04-03 16:41:43
+/* Smarty version 4.5.1, created on 2024-04-03 16:48:44
   from 'C:\www\Projet_\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_660d6aa7872668_91168451',
+  'unifunc' => 'content_660d6c4cd84bc8_16750012',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_660d6aa7872668_91168451 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660d6c4cd84bc8_16750012 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -26,9 +26,9 @@ function content_660d6aa7872668_91168451 (Smarty_Internal_Template $_smarty_tpl)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="assets/style_find_job.css">
-    <title>Bojob - Trouver un job</title>
-    <script src="assets/script_job.js" defer></script>
+    <link rel="stylesheet" href="assets/style_job_edit.css">
+    <title>Bojob - Éditer une offre</title>
+    <script src="assets/script_editJob.js" defer></script>
 
 </head>
 
@@ -62,20 +62,74 @@ function content_660d6aa7872668_91168451 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Trouver un job</h1>
+    <h1>Éditer une offre</h1>
        
-    <form>
-      <div class="search-container">
-        <img src="images/loupe.png" alt="Loupe" id="searchButton">
-        <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-        <img src="images/close.png" alt="Close" id="resetButton" type="reset">
-      </div>
-    </form>
-    <div class="add-job">
-      <button id="Ajouter" onclick="AddMoreJob(5)">Ajouter un job</button>
+    <div class="cont">
+    <div class="haut">
+      <input type="text" placeholder="Nom de l'offre*">
+      <input type="text" placeholder="Nom de l'entreprise*">
     </div>
-    <div id="cadre"></div>
-    
+
+    <label for="description">Description du poste*</label>
+    <textarea rows="6" type="text" id="description"></textarea>
+
+    <label for="flag">Bannière</label>
+    <input type="file" id="flag">
+
+    <label>Promotion voulue*</label>
+    <div id="prom">
+      <div class="prom-col">
+        <div>
+          <input type="checkbox" id="A1I" />
+          <label for="A1I">A1 info</label>
+        </div>
+
+        <div>
+          <input type="checkbox" id="A2I" />
+          <label for="A2I">A2 info</label>
+        </div>
+      </div>
+
+      <div class="prom-col">
+        <div>
+          <input type="checkbox" id="A1B" />
+          <label for="A1B">A1 BTP</label>
+        </div>
+
+        <div>
+          <input type="checkbox" id="A2B" />
+          <label for="A2B">A2 BTP</label>
+        </div>
+
+        <div>
+          <input type="checkbox" id="A3B" />
+          <label for="A3B">A3 BTP</label>
+        </div>
+      </div>
+    </div>
+
+    <label for="secteur">Secteur*</label>
+    <select id="secteur" name="secteur"> 
+      <option value="choose">- Choisissez le secteur -</option>
+      <option value="1">- Choisissez le secteur -</option>
+      <option value="2">- Choisissez le secteur -</option>
+    </select>
+
+    <label for="lieu">Lieu*</label>
+    <select id="lieu" name="lieu"> 
+      <option value="choose">- Choisissez l'addresse -</option>
+      <option value="1">- Choisissez l'addresse -</option>
+      <option value="2">- Choisissez l'addresse -</option>
+    </select>
+
+    <label for="salaire">Salaire</label>
+    <textarea rows="1" type="text" id="salaire" ></textarea>
+
+    <div class="btn">
+      <button class="confirm">Confirmer</button>
+      <button class="cancel">Annuler</button>
+    </div>
+  </div>
     </div>                                        <!-- Fin -->
     
     <footer>
