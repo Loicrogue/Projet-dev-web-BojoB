@@ -26,6 +26,10 @@ class ControllerOffre
                 $response = $this->reqOffre->create();
                 break;
 
+            case "postuler":
+                $response = $this->reqOffre->postuler();
+                break;
+
             case "update":
                 $response = $this->reqOffre->update();
                 break;
@@ -41,6 +45,7 @@ class ControllerOffre
             case "stat":
                 $response = $this->reqOffre->stat();
                 break;
+            
 
             default:
                 throw new Exception("Erreur de requete.");

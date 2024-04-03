@@ -1,10 +1,12 @@
-<?php
-    require ('./smartyHeader.php');
 
-    $title = 'Éditer une offre';
-    $CSS_file = 'style_job_edit';
-    $script_JS = 'script';
-    $content = '
+  {extends file="views/templates/nav_foot.tpl"}
+
+  {block name="css"}editOffres{/block}
+  
+  {block name="script"}editOffres{/block}
+  
+  
+  {block name="content"}
     <div class="cont">
     <div class="haut">
       <input type="text" placeholder="Nom de l\'offre*">
@@ -70,13 +72,5 @@
       <button class="confirm">Confirmer</button>
       <button class="cancel">Annuler</button>
     </div>
-  </div>';
-
-
-    $smarty->assign('title', $title);
-    $smarty->assign('CSS', $CSS_file);
-    $smarty->assign('script', $script_JS);
-    $smarty->assign('content', $content);
-
-    $smarty->display('nav_foot.tpl');
-?>
+  </div>
+  {/block}

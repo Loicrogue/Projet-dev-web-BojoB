@@ -1,10 +1,11 @@
-<?php
-    require ('./smartyHeader.php');
+{extends file="views/templates/nav_foot.tpl"}
 
-    $title = 'Trouver un job';
-    $CSS_file = 'style_find_job';
-    $script_JS = 'script_job';
-    $content = '
+{block name="css"}offres{/block}
+
+{block name="script"}offres{/block}
+
+
+{block name="content"}
     <form>
       <div class="search-container">
         <img src="images/loupe.png" alt="Loupe" id="searchButton">
@@ -16,13 +17,4 @@
       <button id="Ajouter" onclick="AddMoreJob(5)">Ajouter un job</button>
     </div>
     <div id="cadre"></div>
-    ';
-
-
-    $smarty->assign('title', $title);
-    $smarty->assign('CSS', $CSS_file);
-    $smarty->assign('script', $script_JS);
-    $smarty->assign('content', $content);
-
-    $smarty->display('nav_foot.tpl');
-?>
+{/block}

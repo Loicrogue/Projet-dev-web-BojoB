@@ -1,10 +1,11 @@
-<?php
-    require ('./smartyHeader.php');
+  {extends file="views/templates/nav_foot.tpl"}
 
-    $title = 'Postuler';
-    $CSS_file = 'style_postuler';
-    $script_JS = 'script';
-    $content = '
+  {block name="css"}postuler{/block}
+  
+  {block name="script"}editOffres{/block}
+  
+  
+  {block name="content"}
     <div class="cont">
     <div>
       <h3>Programmeur python</h3>
@@ -24,13 +25,5 @@
       <button class="confirm">Confirmer</button>
       <button class="cancel">Annuler</button>
     </div>
-  </div>';
-
-
-    $smarty->assign('title', $title);
-    $smarty->assign('CSS', $CSS_file);
-    $smarty->assign('script', $script_JS);
-    $smarty->assign('content', $content);
-
-    $smarty->display('nav_foot.tpl');
-?>
+  </div>
+  {/block}
