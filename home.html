@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -5,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
+  <script src="javascript.js"></script>
   <title>Offres enregistrées</title>
 
 </head>
@@ -13,18 +15,20 @@
 <body>
   <header>
     <nav>
+      
       <a href="#" class="home pc"><img src="home.png" class="menu-button" alt="Home"></a>
-
+      
       <a href="#" class="home phone" onclick="toggleMenu()"><img src="menu.png" class="menu-button"
-          alt="Home"></a>
-      <img src="logo.png" alt="logo" class="logo phone">
-
-      <a href="#" class="pc">Trouver une entreprise</a>
-      <a href="#" class="pc">Trouver un job</a>
-      <a href="#" class="pc">Gérer un profil</a>
-      <span><a href="#" class="pc">Offres enregistrés</a></span>
-      <a href="#"><img src="settings.png" alt="Settings" class="rotating-image settings-button"></a>
-    </nav>
+        alt="Home"></a>
+        <img src="logo.png" alt="logo" class="logo phone">
+        
+        <a href="#" class="pc">Trouver une entreprise</a>
+        <a href="#" class="pc">Trouver un job</a>
+        <a href="#" class="pc">Gérer un profil</a>
+        <span><a href="#" class="pc">Offres enregistrés</a></span>
+        <a href="#"><img src="settings.png" alt="Settings" class="rotating-image settings-button"></a>
+      </nav>
+      <div id="dataDisplay"></div>
 
     <div class="menu phone" id="menu">
       <a href="#">🔎Entreprise</a>
@@ -47,7 +51,7 @@
           <h3 class="sectiontitle">Capgemini</h3>
 
           <div class="stars" id="stars">
-              <img src="favori_3.png" class="starrr">
+              <img src="favori_3.png" onclick="RemoveOffres()"class="starrr">
           <div class="imgTxt">
               <img src="image_17.png" class="star">
               <p class="prout">nevergonnagive@you.up</p>

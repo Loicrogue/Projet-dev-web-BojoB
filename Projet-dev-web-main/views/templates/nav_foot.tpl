@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/assets/{block name="css"}{/block}.css">
+  <link rel="stylesheet" href="/assets/popup.css">
+  <title>Bojob.fr - {block name="title"}default{/block}</title>
+  <script src="/assets/{block name="script"}{/block}.js" defer></script>
+    <script src="/assets/popup.js" defer></script>
+
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
+
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
+          alt="Home"></a>
+      <img src="images/logo.png" alt="logo" class="logo phone">
+
+      <a href="/entreprise" class="pc">Trouver une entreprise</a>
+      <a href="#" class="pc">Trouver un job</a>
+      <a href="#" class="pc">Gérer un profil</a>
+      <a href="#" class="pc">Offres enregistrés</a>
+
+      <a href="/entreprise" class="tablette">🔎 Entreprise</a>
+      <a href="#" class="tablette">🔎 Job</a>
+      <a href="#" class="tablette">🔎 Profil</a>
+      <a href="#" class="tablette">💾 Offres</a>
+
+      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
+    </nav>
+
+    <div class="menu phone" id="menu">
+      <a href="/entreprise">🔎Entreprise</a>
+      <a href="#">🔎Job</a>
+      <a href="#">🔎Profil</a>
+      <a href="#">💾Offres</a>
+    </div>
+
+    <!-- debut du test -->
+
+    {assign var="utilisateur" value=$smarty.session.login}
+
+
+    <div class="popup" id="popup">
+      <div class="popup__inner">
+        <header class="popup__header">
+          <kbd>esc</kbd><a href="#" id="popup__close" class="popup__close"></a>
+        </header>
+        <div>
+          <h2 class="profile__name">Compte</h2>
+
+
+          {if $utilisateur != ""}
+            <p>Bienvenue, {$utilisateur} !</p>
+            <a href="/logout" class="logout">Se déconnecter</a>
+
+          {else}
+            {* Utilisateur non connecté
+                echo "<p>Vous n'êtes pas connecté.</p>";
+                echo '<a href="connexion.php">Se connecter</a>';
+                header("Location: http://localhost/Projet_/Projet-dev-web/login.php"); *}
+          {/if}
+
+
+        </div>
+      </div><!-- /popup__inner -->
+    </div><!-- /popup -->
+
+    <!-- fin du test -->
+
+  </header>
+
+  {block name="content"}{/block}
+
+  <footer>
+    <p><a href="">Réseaux</a> - <a href="">Contact</a> - <a href="">Mentions légales</a></p>
+    <p class="smalltxt">
+      Bojob co. ©2024 Tout droits réservés
+    </p>
+  </footer>
+</body>
+
+</html>
