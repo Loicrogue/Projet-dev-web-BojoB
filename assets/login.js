@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 function connexion(login, password) {
     try {
-        console.log("je suis juste avant le post api");
+        //console.log("je suis juste avant le post api");
         fetch("/api/connexion", {
             method: "POST",
             headers: {
@@ -73,7 +73,7 @@ function connexion(login, password) {
                 console.log(text); // Affiche le texte reçu de la réponse
                 
                 if (text === "true") {
-                    //console.log("mais je crois que ca marche !!");
+                    console.log("mais je crois que ca marche !!");
                     //console.log("je change de page");
                     //localStorage.setItem('ID_user', document.getElementById(iduser).value);
                     window.location.replace("/accueil");
@@ -89,7 +89,6 @@ function connexion(login, password) {
                 //window.location.replace("http://localhost/Projet/compte.html");
             });
 
-    console.log("termine");
     } catch (error) {
         console.log("Test d'erreur:", error);
         

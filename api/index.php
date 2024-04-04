@@ -147,6 +147,5 @@ function sendResponse($response)
 
 function CheckConnexion($Connexion)
 {
-    //var_dump( $Connexion );
     echo $Connexion ? "true" : "false";
 }

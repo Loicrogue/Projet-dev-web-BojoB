@@ -32,9 +32,10 @@ class Authentication extends BdBase
         $this->username = $_POST["login"];
         $this->password = $_POST["password"]; // voir password_hash pour cryptage.
 
+        
 
         if ($this->Login()) {
-            
+            //var_dump($this->username, $this->password);
             // Authentification reussie, vous pouvez rediriger l'utilisateur vers une page securisee, par exemple.
             $_SESSION['login'] = $this->username;
             
@@ -49,30 +50,35 @@ class Authentication extends BdBase
 
 
     private function Login() {
-        $this->req = "SELECT * FROM utilisateur WHERE login=:username;";
-        
+        $this->req = "SELECT * FROM utilisateur WHERE login_=:username;";
+        //var_dump($this->username, $this->password);
         $stmt = $this->conn->prepare($this->req);
-        $stmt->execute(array(':username' => $this->username));
-        
-        // Verifier s'il y a un utilisateur avec ce nom d'utilisateur
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-        if (!$user) {
-            return false; // Aucun utilisateur trouve avec ce nom d'utilisateur
+        //echo("true");
+        //var_dump($this->username, $this->password);
+        try {
+            $stmt->execute([':username' => $this->username]);
+        } catch (PDOException $e) {
+            echo "Erreur lors de l'exécution de la requête : " . $e->getMessage();
         }
-    
-        // Verifier si le mot de passe est correct
-        if ($user['Mot_de_passe'] == $this->password) {
-
-            $_SESSION['type_utilisateur'] = $user['type_utilisateur'];
-            //$_SESSION['type_utilisateur'] = $user['type_utilisateur'];
-
-            $this->data = $user;
-            //$_SESSION['ID_User'] = $stmt->fetch()["ID_utilisateur"];
+        
+        // Vérifier s'il y a un utilisateur avec ce nom d'utilisateur
+        $user = $stmt->fetch();
+        //var_dump($user);
+        if (!$user) {
             
-
-            return true; // Authentification reussie
+            return false; // Aucun utilisateur trouvé avec ce nom d'utilisateur
+        }
+        
+        // Verifier si le mot de passe est correct
+        if ($this->password === $user['Mot_de_passe']) {
+            // Authentification réussie
+            $_SESSION['type_utilisateur'] = $user['type_utilisateur'];
+            $this->data = $user;
+            return true;
         } else {
-            return false; // Mot de passe incorrect
+            // Mot de passe incorrect
+            
+            return false;
         }
     }
 }
