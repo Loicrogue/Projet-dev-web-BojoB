@@ -1,10 +1,4 @@
-.sectioncontainer {
-    justify-content: center;
-    align-items: flex-start;
-    padding-bottom: 0.5%;
-    flex: 1 0 auto;
-    margin-top: 19vw;
-}
+
 
 main h1 {
     /*Titre Page*/
@@ -204,21 +198,12 @@ label {
 .prenom_modif_cree,
 #age,
 #email,
-#mdp
+#mdp,
+#typeCompte
 
 /*Champ formulaire modif*/
     {
     width: 88%;
-    height: 30px;
-    margin-bottom: 1em;
-    margin-top: 8px;
-    border: none;
-    outline: 2px solid #000000;
-}
-
-#typeCompte
-{
-    width: 44%;
     height: 30px;
     margin-bottom: 1em;
     margin-top: 8px;
@@ -504,7 +489,6 @@ input:not([type="file"]) {
         margin-top: 1.5vw;
         margin-right: 2vw;
         margin-left: 2vw;
-        width: 15vw;
     }
 
     .filter label {
@@ -632,18 +616,12 @@ input:not([type="file"]) {
     .prenom_modif_cree,
     #age,
     #email,
-    #mdp
+    #mdp,
+    #typeCompte
 
     /*Champ formulaire modif*/
         {
         width: 95%;
-    }
-
-    #promotion,
-    #typeCompte{
-        width: 30%;
-        border-radius:10px;
-        text-align: center;
     }
 
     #photo {
@@ -698,12 +676,5 @@ input:not([type="file"]) {
         outline: 2px solid #000000;
         padding: 0px 20px;
         font-size: 1.3vw;
-    }
-    .Etudiant {
-        background-color: rgb(224, 251, 255);
-    }
-    
-    .Pilote {
-        background-color: rgb(255, 229, 229);
     }
 }
