@@ -2,7 +2,7 @@
 
   {block name="css"}postuler{/block}
   
-  {block name="script"}editOffres{/block}
+  {block name="script"}postuler{/block}
   
   
   {block name="content"}

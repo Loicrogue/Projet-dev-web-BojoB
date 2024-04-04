@@ -281,24 +281,7 @@ if (window.location.pathname == "/compte") {
 
 // MODIFICATION ENTREPRISE A CHANGER DE FICHER LORS DU MERGE
 
-/*
-function ModifCompte(mode, id) { // modes : edit | add
-  if (mode == "add") {
-    window.location.href = "entreprise/edit";
-    localStorage.setItem("editEntrepriseMode", mode);
-    console.log("Entering company creator")
-  }
-  else if (mode == "edit") {
-    window.location.href = "entreprise/edit";
-    localStorage.setItem("editEntrepriseMode", mode);
-    localStorage.setItem("selectedEntrepriseID", id);
-    console.log("Entering editor of company " + id)
-  }
-  else {
-    console.log("Error : No mode selected");
-  }
-}
-*/
+
 
 
 window.onclick = e => {
