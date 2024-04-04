@@ -8,4 +8,8 @@ class Entreprise extends Controller{
         $this->checkIfLoggedIn();
         $this->render("edit");
     }
+    public function stats(){
+        $this->checkIfLoggedIn();
+        $this->render("stats");
+    }
 }
