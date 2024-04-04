@@ -12,4 +12,8 @@ class Offres extends Controller{
         $this->checkIfLoggedIn();
         $this->render("postuler");
     }
+    public function stats(){
+        $this->checkIfLoggedIn();
+        $this->render("stats");
+    }
 }

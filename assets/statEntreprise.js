@@ -1,48 +1,53 @@
-document.getElementById("toggleButton").addEventListener("click", function(event) {
-    event.preventDefault(); // Empêcher le rechargement de la page
-    toggleMenu();
-  });
-  
-  function toggleMenu() {
-    var menu = document.getElementById("menu");
-    menu.style.display = (menu.style.display === "block") ? "none" : "block";
-  }
+let pieCanvas = [
+    document.getElementById('secteur'),
+    document.getElementById('ville'),
+    document.getElementById('candidature')
+];
 
+let dataStat = [
+    [],
+    [],
+    []
+];
 
-let testProfile = document.getElementById("tet");
-let random = document.getElementById("popup");
-//testProfile.style.display = "block";
-testProfile.addEventListener("click", profile);
+let nom = [
+    [],
+    [],
+    []
+];
 
-let depopProfile = document.getElementById("popup__close");
-depopProfile.addEventListener("click", profileDepop);
+let title = [
+    'Secteurs dactivités des entreprises',
+    'Présence des entreprises par ville',
+    'Entreprises ayant les annonces les plus sollicités'
+];
 
-function profile() {
-    random.style.display = "block";
-}
+let label = [
+    '',
+    '',
+    '',
+];
 
-function profileDepop() {
-    random.style.display = "none";
-}
-
-
-// graphe
-
-const destSecteur = document.getElementById("graph");
-const destVille = document.getElementById("graph1");
-const destCandidature = document.getElementById("graph2");
-//const template = document.createElement("div");
-statSecteur();
-statVille();
-statCandidature();
-
+let color = [
+    '#EA4D4D',
+    '#EBA25D',
+    '#EBD35D',
+    '#CBEB5D',
+    '#95EB5D',
+    '#5DEBB5',
+    '#5DE0EB',
+    '#5DA2EB',
+    '#5F5DEB',
+    '#995DEB',
+    '#CB5DEB',
+    '#EB5DB5'
+];
 
 function statSecteur() {
-
     try {
-        fetch("/Projet_/Projet-dev-web/api/entreprises/statSecteur", {
+        fetch("https://bojob.fr/api/entreprises/statSecteur", {
             method: "GET",
-            headers: {
+            headers: { 
                 "Content-Type": "application/json"
             },
         })
@@ -52,30 +57,31 @@ function statSecteur() {
             })
             .then(data => {
 
+
                 let somme = 0;
                 data.forEach(element => {
                     somme = somme + parseInt(element["COUNT(secteur.activite)"]);
                 });
-                    
+
                 data.forEach(item => {
                     pourcentage(item.activite, item["COUNT(secteur.activite)"], somme);
-                    console.log(item["COUNT(secteur.activite)"]);
                 });
+
+                graph(0);
             })
+
             .catch(error => {
                 console.error('Erreur de requête fetch:', error);
             });
     } catch (error) {
         console.error('Erreur:', error);
     }
-}
-
+};
 
 
 function statVille() {
-
     try {
-        fetch("/Projet_/Projet-dev-web/api/entreprises/statVille", {
+        fetch("https://bojob.fr/api/entreprises/statVille", {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
@@ -95,20 +101,21 @@ function statVille() {
                 data.forEach(item => {
                     pourcentage2(item.nom_ville, item["COUNT(ville.nom_ville)"], somme);
                 });
+                graph(1);
             })
+
             .catch(error => {
                 console.error('Erreur de requête fetch:', error);
             });
     } catch (error) {
         console.error('Erreur:', error);
     }
-}
+};
 
 
 function statCandidature() {
-
     try {
-        fetch("/Projet_/Projet-dev-web/api/entreprises/statCandidature", {
+        fetch("https://bojob.fr/api/entreprises/statCandidature", {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
@@ -128,118 +135,57 @@ function statCandidature() {
                 data.forEach(item => {
                     pourcentage3(item.nom_entreprise, item["nombre_candidature"], somme);
                 });
+
+
+                data.forEach(element => {
+                    nom[2].push(element["promo"]);
+                    dataStat[2].push(element["count(prend.ID_stage)"]);
+                });
+                graph(2);
             })
+
             .catch(error => {
                 console.error('Erreur de requête fetch:', error);
             });
     } catch (error) {
         console.error('Erreur:', error);
     }
+};
+
+function graph(i) {
+    new Chart(pieCanvas[i], {
+        type: 'pie',
+        data: {
+            labels: nom[i],
+            datasets: [{
+                label: label[i],
+                data: dataStat[i],
+                backgroundColor: color,
+                hoverOffset: 40
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: title[i],
+                    font: {
+                        size: 28
+                    }
+                },
+                legend: {
+                    labels: {
+                        font: {
+                            size: 18
+                        }
+                    }
+                }
+            }
+        }
+    });
 }
 
-
-function pourcentage(activite, nombre, total) {
-
-    let pourcentage = (nombre / total) * 100;
-    pourcentage = Math.round(pourcentage * 100) / 100;
-
-    const template = document.createElement("div");
-    template.classList.add("item");
-
-    let color = randomColor();
-
-    template.style.setProperty("--clr", color);
-    template.style.setProperty("--val", pourcentage);
-    template.innerHTML = templateSecteur(activite, pourcentage);
-    destSecteur.appendChild(template);
-}
-
-function pourcentage2(ville, nombre, total) {
-
-    let pourcentage = (nombre / total) * 100;
-    pourcentage = Math.round(pourcentage * 100) / 100;
-
-    const template = document.createElement("div");
-    template.classList.add("item");
-
-    let color = randomColor();
-
-    template.style.setProperty("--clr", color);
-    template.style.setProperty("--val", pourcentage);
-    template.innerHTML = templateVille(ville, pourcentage);
-    destVille.appendChild(template);
-}
-
-
-function pourcentage3(candidature, nombre, total) {
-
-    let pourcentage = (nombre / total) * 100;
-    pourcentage = Math.round(pourcentage * 100) / 100;
-
-    const template = document.createElement("div");
-    template.classList.add("item");
-
-    let color = randomColor();
-
-    template.style.setProperty("--clr", color);
-    template.style.setProperty("--val", pourcentage);
-    template.innerHTML = templateCandidature(candidature, pourcentage);
-    destCandidature.appendChild(template);
-}
-
-
-
-function templateSecteur(activite, pourcentage) {
-    console.log("AAA", activite, pourcentage);
-    if (activite == "null" || pourcentage == 0) {
-        return;
-    }
-    return `
-    <div class="item" style="--clr: #069CDB; --val: ${pourcentage}">
-        <div class="label">${activite}</div>
-        <div class="value">${pourcentage}%</div>
-    </div>`;
-    
-}
-
-
-function templateVille(ville, pourcentage) {
-    console.log("BBB", ville, pourcentage);
-    if (ville == "null" || pourcentage == 0) {
-        return;
-    }
-    return `
-    <div class="item" style="--clr: #069CDB; --val: ${pourcentage}">
-        <div class="label">${ville}</div>
-        <div class="value">${pourcentage}%</div>
-    </div>`;
-}
-
-
-function templateCandidature(candidature, pourcentage) {
-    console.log("CCC", candidature, pourcentage);
-    if (candidature == "null" || pourcentage == 0) {
-        return;
-    }
-    return `
-    <div class="item" style="--clr: #069CDB; --val: ${pourcentage}">
-        <div class="label">${candidature}</div>
-        <div class="value">${pourcentage}%</div>
-    </div>`;
-}
-
-
-function randomColor() {
-    const r = Math.floor(Math.random() * 100) + 120; // Valeur de rouge plus élevée pour des couleurs plus claires
-    const g = Math.floor(Math.random() * 100) + 120; // Valeur de vert plus élevée pour des couleurs plus claires
-    const b = Math.floor(Math.random() * 100) + 120; // Valeur de bleu plus élevée pour des couleurs plus claires
-
-    const randomColor = "#" + r.toString(16).padStart(2, '0') + g.toString(16).padStart(2, '0') + b.toString(16).padStart(2, '0');
-
-    return randomColor;
-}
-
-
-
-
-
+statSecteur()
+statVille()
+statCandidature()    

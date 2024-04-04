@@ -33,11 +33,13 @@
       </div>
     </div>
   </form>
-  <br>
+  
+  <div>
   <button aria-expanded="false" type="button" onclick="ModifEntreprise('add', null)" class="hidden" id="addbtn">
     Ajouter entreprise
   </button>
-  <br>
+  <button id="Stats" class="addbtn">Voir les statistiques</button>
+</div>
   <div class="sectioncontainer" id="sectioncontainer">
 
   </div>

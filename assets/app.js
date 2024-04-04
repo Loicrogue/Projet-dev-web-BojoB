@@ -1,5 +1,5 @@
 if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/assets/service_worker.js')
+    navigator.serviceWorker.register('service_worker.js')
         .then((reg)=> console.log('service worker registered'/*, reg*/))
         .catch((err)=> console.log('service worker not registered', err));
 }
