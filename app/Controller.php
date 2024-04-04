@@ -30,7 +30,6 @@ abstract class Controller
 
     public function checkIfLoggedIn()
     {
-        session_start();
         header("Access-Control-Allow-Origin: *");
         if (!isset ($_SESSION['login'])) {
             header("Location: /login"); // redirection

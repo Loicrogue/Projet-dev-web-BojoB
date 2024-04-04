@@ -6,13 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bojob.fr, le site pour trouver un beau job !">
   {* <link rel="stylesheet" href="/assets/{block name="css"}{/block}.css"> *}
-  <link rel="preload" href="/assets/{block name="css"}{/block}.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/assets/{block name="css"}{/block}.css"></noscript>
+  <link rel="preload" href="/assets/{block name="css"}{/block}.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="/assets/{block name="css"}{/block}.css">
+  </noscript>
   <link rel="stylesheet" href="/assets/popup.css">
   <link rel="stylesheet" href="/assets/navfoot.css">
   <title>Bojob.fr - {block name="title"}default{/block}</title>
   <script src="/assets/{block name="script"}{/block}.js" defer></script>
-    <script src="/assets/popup.js" defer></script>
+  <script src="/assets/popup.js" defer></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#2d89ef">
+  <meta name="theme-color" content="#ffffff">
 
 </head>
 
@@ -21,7 +31,8 @@
     <nav>
       <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button" alt="Home"></a>
+      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
+          alt="Home"></a>
       <img src="/images/icons/logo.png" alt="logo" class="logo phone">
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
@@ -34,7 +45,8 @@
       <a href="/compte" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings" class="rotating-image settings-button"></a>
+      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings"
+          class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">
