@@ -15,7 +15,6 @@ let user_type = ["Tous"];
 let IDSelect = 0;
 
 let apiUrl = 'https://bojob.fr/api/comptes/read';
-localStorage.setItem("apiUrlComptes", apiUrl);
 
 /*Changer de page*/
 function Modifier() {
@@ -74,7 +73,7 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
 
 
 function AddCompte() {
-  console.log(apiUrl);
+  //console.log(apiUrl);
 
   fetch(apiUrl)
     .then((response) => {
@@ -301,7 +300,6 @@ window.onclick = e => {
 
 
 function FillInputsCompte(id) {
-  localStorage.getItem("apiUrlComptes");
   fetch(apiUrl)
     .then((response) => {
       return response.json();
@@ -323,6 +321,8 @@ function FillInputsCompte(id) {
 
 // Chercher entreprise TU DOIS VOIR ICI POUR LES FILTRES LOIC ET DEMANDE A ARNAUD OU MOI SI TU COMPREND PAS
 if (window.location.pathname == "/compte/index" || window.location.pathname == "/compte") {
+  localStorage.setItem("apiUrlComptes", apiUrl);
+  console.log("reset to default : " + apiUrl)
   AddFilter("centre", centres);
   AddFilter("promo", promos);
   //AddFilter("comptes/getTypes", user_type);
@@ -357,6 +357,7 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
       apiUrl = 'https://bojob.fr/api/comptes/read';
     }
     localStorage.setItem("apiUrlComptes", apiUrl);
+    console.log("changed with filters : " + apiUrl);
     AddMoreCompte(5);
 
   });
@@ -367,6 +368,9 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
 // Modifier / Créer entreprise
 else if (window.location.pathname == "/compte/edit") {
   console.log("mode : " + localStorage.getItem("editCompteMode") + " selected : " + localStorage.getItem("selectedEntrepriseID"))
+
+  apiUrl = localStorage.getItem("apiUrlComptes");
+  console.log("loaded : " + localStorage.getItem("apiUrlComptes"));
 
   if (localStorage.getItem("editCompteMode") == "edit") {
     document.getElementById("edittitle").textContent = "Modifier un compte";
