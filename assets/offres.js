@@ -92,6 +92,8 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
       });
   }
 
+ 
+
   function postuler(id) {
     console.log(id);
     localStorage.setItem("idStage", id);
@@ -99,8 +101,16 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   }
 
   function modifierOffre(id) {
+    let mode = "edit";
     console.log(id);
     localStorage.setItem("idStage", id);
+    localStorage.setItem("mode", mode);
+    window.location.href = "/offres/edit";
+  }
+
+  function AjouterOffre() {
+    let mode = "add";
+    localStorage.setItem("mode", mode);
     window.location.href = "/offres/edit";
   }
   
