@@ -17,31 +17,31 @@
     <nav>
     <div id="dataDisplay"></div>
 
-      <a href="#" class="home pc"><img src="home.png" class="menu-button" alt="Home"></a>
+      <a href="login.html" class="home pc"><img src="home.png" class="menu-button" alt="Home"></a>
 
       <a href="#" class="home phone" onclick="toggleMenu()"><img src="menu.png" class="menu-button"
           alt="Home"></a>
       <img src="logo.png" alt="logo" class="logo phone">
 
-      <a href="#" class="pc">Trouver une entreprise</a>
-      <a href="#" class="pc">Trouver un job</a>
-      <a href="#" class="pc">Gérer un profil</a>
-      <span><a href="#" class="pc">Offres enregistrés</a></span>
+      <a href="entreprise.html" class="pc">Trouver une entreprise</a>
+      <a href="trouver_un_job.html" class="pc">Trouver un job</a>
+      <a href="profil.html" class="pc">Gérer un profil</a>
+      <span><a href="#" class="pc">Offres enregistrées</a></span>
       <a href="#"><img src="settings.png" alt="Settings" class="rotating-image settings-button"></a>
     </nav>
 
     <div class="menu phone" id="menu">
-      <a href="#">🔎Entreprise</a>
-      <a href="#">🔎Job</a>
-      <a href="#">🔎Profil</a>
-      <a href="#">💾Offres</a>
+      <a href="entreprise.html">🔎Entreprise</a>
+      <a href="trouver_un_job.html">🔎Job</a>
+      <a href="profil.html">🔎Profil</a>
+      <a href="offres.html">💾Offres</a>
     </div>
   </header>
   <h1><strong>Offres enregistrées</strong></h1>
   <br>
-  <button aria-expanded="false" type="button" onclick="RemoveOffres()" class="addbtn">
+ <!-- <button aria-expanded="false" type="button" onclick="RemoveOffres()" class="addbtn">
       Supprimer offres
-  </button>
+  </button>-->
   <br>
   
  
@@ -99,7 +99,7 @@
           
           
               
-              <button type="submit">Postuler</button>
+              <a href = "Postuler.html"><button type="submit">Redestination pour postuler</button></a>
 </body>
 
           </div>
