@@ -38,7 +38,7 @@ function topEntreprise() {
       if (req.readyState == 4 && req.status == 200) {
 
         let data = req.response;
-        console.log(data);
+        // console.log(data);
 
         //let element = data[0];
           //console.log(element["nom_entreprise"] + " = " + Math.floor(element["moyenne_note"]));
@@ -68,7 +68,7 @@ function topEntreprise() {
 function topOffres() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "/api/stat");
+    req.open("GET", "/api/offres/stat");
     req.send();
     req.responseType = "json";
 
@@ -76,7 +76,7 @@ function topOffres() {
       if (req.readyState == 4 && req.status == 200) {
 
         let data = req.response;
-        console.log(data);
+        // console.log(data);
 
         
         let nom1 = document.getElementById("entreprise1");
