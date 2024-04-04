@@ -5,6 +5,7 @@
 {block name="script"}compte{/block}
 
 
+{block name="title"}Les comptes{/block}
 {block name="content"}
     <main>
         <h1>Chercher un compte</h1>

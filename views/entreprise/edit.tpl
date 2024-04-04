@@ -5,6 +5,7 @@
 {block name="script"}entreprise{/block}
 
 
+{block name="title"}Éditer une entreprise{/block}
 {block name="content"}
   <div class="sectioncontainer">
     <!-- Début -->

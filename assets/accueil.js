@@ -46,10 +46,22 @@ function topEntreprise() {
         AddStars(Math.floor(data[0]["moyenne_note"]), 1)
         AddStars(Math.floor(data[1]["moyenne_note"]), 2)
         AddStars(Math.floor(data[2]["moyenne_note"]), 3)
+
+        
         
         let nom1 = document.getElementById("nom-entreprise1");
         let nom2 = document.getElementById("nom-entreprise2");
         let nom3 = document.getElementById("nom-entreprise3");
+     
+
+        for(let i = 0; i<3; i++){
+          if(data[i]["chemin_logo"] != null)
+            document.getElementById("img-entreprise"+i).style.backgroundImage = "url("+data[i]["chemin_logo"]+")";
+          else
+            document.getElementById("img-entreprise"+i).style.backgroundImage = "url('/images/logos/cesi.webp')";
+        }
+
+        
 
         nom1.innerHTML = data[0]["nom_entreprise"];
         nom2.innerHTML = data[1]["nom_entreprise"];

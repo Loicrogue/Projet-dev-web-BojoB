@@ -4,7 +4,7 @@
 
 {block name="script"}editOffres{/block}
 
-
+{block name="title"}Éditer une offre{/block}
 {block name="content"}
   <form id="#form">
     <div class="cont">

@@ -5,6 +5,7 @@
 {block name="script"}compte{/block}
 
 
+{block name="title"}Éditer un compte{/block}
 {block name="content"}
     <p id="edittitle"> titre a voir </p>
     <main>

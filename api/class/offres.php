@@ -218,7 +218,7 @@ class Offre extends BdBase
 
     public function statPromotion() { 
 
-        $this->req = 'SELECT promo.promo, count(prend.ID_stage) 
+        $this->req = 'SELECT promo.promo AS promotion, count(prend.ID_stage) 
         FROM prend
         JOIN promo ON promo.ID_promo = prend.ID_promo
         GROUP BY prend.ID_promo

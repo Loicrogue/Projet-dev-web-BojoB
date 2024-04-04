@@ -5,6 +5,7 @@
 {block name="script"}accueil{/block}
 
 
+{block name="title"}Accueil{/block}
 {block name="content"}
 
     <section class="header">
@@ -49,21 +50,21 @@
 
 
             <div class="article-content">
-                <div class="article-logo"> </div>
+                <div class="article-logo" id="img-entreprise0"> </div>
                 <div class="article-nom-entreprise" id="nom-entreprise1"> feur</div>
 
                 <div id="stars1" class="article-ajust-star"></div>
             </div>
 
             <div class="article-content">
-                <div class="article-logo"> </div>
+                <div class="article-logo" id="img-entreprise1"> </div>
                 <div class="article-nom-entreprise" id="nom-entreprise2"> feur</div>
 
                 <div id="stars2" class="article-ajust-star"></div>
             </div>
 
             <div class="article-content">
-                <div class="article-logo"> </div>
+                <div class="article-logo" id="img-entreprise2"> </div>
                 <div class="article-nom-entreprise" id="nom-entreprise3"> feur</div>
 
                 <div id="stars3" class="article-ajust-star"></div>

@@ -4,7 +4,7 @@
   
   {block name="script"}postuler{/block}
   
-  
+  {block name="title"}Postuler à une offre{/block}
   {block name="content"}
     <div class="cont">
     <div>

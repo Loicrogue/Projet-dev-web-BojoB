@@ -3,9 +3,44 @@
 main h1 {
     /*Titre Page*/
     text-align: center;
-    font-size: 3vw;
+    font-size: 7vw;
     margin-top: 1vw;
     margin-bottom: 1vw;
+}
+
+.createCompte {
+    background-color: white;
+    border-radius: 20px;
+    font-size: 15px;
+    width: 30%;
+    height:10vw;
+    min-width: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3vw;
+    margin-top: 3vw;
+    box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
+}
+
+.combobox {
+    font-size: 4vw;
+}
+
+#filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 4.5vw;
+    width: 100%;
+    height: fit-content;
+    margin-bottom:5vw;
+    margin-top: 2vw;
+}
+
+.filter{
+    width: 50vw;
+    justify-content: center;
+    
 }
 
 #form_recherche
@@ -69,15 +104,17 @@ label {
 
 /*Boutons*/
     {
-    margin: 0px 10px;
-    height: 35px;
-    border-radius: 20px;
-    font-size: 3.5vw;
-    font-weight: bold;
-    background-color: #FFFFFF;
-    border: none;
-    outline: 2px solid #000000;
-    padding: 0px 20px;
+        background-color: white;
+        border-radius: 20px;
+        font-size: 15px;
+        width: 30%;
+        height:10vw;
+        min-width: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 3vw;
+        margin-top: 3vw;
+        box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
 }
 
 .addCompte {
@@ -266,6 +303,19 @@ label {
     outline: 3px solid #6296ff;
 }
 
+.combobox {
+    border: 0.2vw solid black;
+    border-radius: 4vw;
+}
+
+.hidden {
+    display: none;
+}
+
+main {
+    margin-top: 20vw;
+}
+
 #confirmer,
 #annuler,
 #supprimer {
@@ -439,6 +489,10 @@ input:not([type="file"]) {
 
 /*--Format PC--*/
 @media only screen and (min-width:769px) {
+
+    main {
+        margin-top: 0vw;
+    }    
 
     #form_recherche {
         display: flex;

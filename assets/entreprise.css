@@ -87,6 +87,8 @@ a {
     min-width: 10px;
     margin-left: auto;
     margin-right: auto;
+    margin-bottom:3vw;
+    margin-top:3vw;
     box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
 }
 

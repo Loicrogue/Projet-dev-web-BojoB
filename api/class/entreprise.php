@@ -271,7 +271,7 @@ class Entreprise extends BdBase
     { // cette requete a 3 version, voir requete sql
 
         $this->req = "SELECT count(evaluation.note) as total, avg(evaluation.note) AS moyenne_note,
-        entreprise.nom_entreprise, ville.nom_ville, entreprise.description_
+        entreprise.nom_entreprise, ville.nom_ville, entreprise.description_, entreprise.chemin_logo
         
         from entreprise
         
