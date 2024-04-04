@@ -15,6 +15,7 @@ let user_type = ["Tous"];
 let IDSelect = 0;
 
 let apiUrl = 'https://bojob.fr/api/comptes/read';
+localStorage.setItem("apiUrlComptes", apiUrl);
 
 /*Changer de page*/
 function Modifier() {
@@ -300,7 +301,7 @@ window.onclick = e => {
 
 
 function FillInputsCompte(id) {
-  apiUrl = localStorage.getItem("apiUrl");
+  localStorage.getItem("apiUrlComptes");
   fetch(apiUrl)
     .then((response) => {
       return response.json();
@@ -355,7 +356,7 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
     if (centreFilter == "Tous" && promotionFilter == "Toutes" && searchFilter == "") {
       apiUrl = 'https://bojob.fr/api/comptes/read';
     }
-    localStorage.setItem("apiUrl", apiUrl);
+    localStorage.setItem("apiUrlComptes", apiUrl);
     AddMoreCompte(5);
 
   });
