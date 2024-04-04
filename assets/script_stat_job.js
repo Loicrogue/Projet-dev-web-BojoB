@@ -50,13 +50,13 @@ let color = [
 
 function statCompetence() {
   try {
-    fetch("http://bojob.fr/api/offres/statCompetence", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json"
-      },
-    })
-      .then(response => {
+      fetch("https://bojob.fr/api/offres/statCompetence", {
+          method: "GET",
+          headers: {
+              "Content-Type": "application/json"
+          },
+      })
+          .then(response => {
 
         return response.json();
       })
@@ -80,13 +80,13 @@ function statCompetence() {
 
 function statLocality() {
   try {
-    fetch("http://bojob.fr/api/offres/statLocality", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json"
-      },
-    })
-      .then(response => {
+      fetch("https://bojob.fr/api/offres/statLocality", {
+          method: "GET",
+          headers: {
+              "Content-Type": "application/json"
+          },
+      })
+          .then(response => {
 
         return response.json();
       })
@@ -110,13 +110,13 @@ function statLocality() {
 
 function statPromotion() {
   try {
-    fetch("http://bojob.fr/api/offres/statPromotion", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json"
-      },
-    })
-      .then(response => {
+      fetch("https://bojob.fr/api/offres/statPromotion", {
+          method: "GET",
+          headers: {
+              "Content-Type": "application/json"
+          },
+      })
+          .then(response => {
 
         return response.json();
       })
@@ -140,13 +140,13 @@ function statPromotion() {
 
 function statDuration() {
   try {
-    fetch("http://bojob.fr/api/offres/statDuration", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json"
-      },
-    })
-      .then(response => {
+      fetch("https://bojob.fr/api/offres/statDuration", {
+          method: "GET",
+          headers: {
+              "Content-Type": "application/json"
+          },
+      })
+          .then(response => {
 
         return response.json();
       })
@@ -173,13 +173,13 @@ function statDuration() {
 
 function statWishJob() {
   try {
-    fetch("http://bojob.fr/api/offres/statWishJob", {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json"
-      },
-    })
-      .then(response => {
+      fetch("https://bojob.fr/api/offres/statWishJob", {
+          method: "GET",
+          headers: {
+              "Content-Type": "application/json"
+          },
+      })
+          .then(response => {
 
         return response.json();
       })

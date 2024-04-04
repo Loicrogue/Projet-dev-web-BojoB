@@ -138,6 +138,7 @@ label{
     margin-right: 10px;
 }
 
+
 #Ajouter{
     margin:  20px 10px;
     height: 35px;
@@ -292,6 +293,7 @@ label{
         padding: 1.5em;
         width: 70%;
         margin-top:5%;
+        box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
     }
       
     .haut{
@@ -370,7 +372,21 @@ label{
         width: 1.5vw;
     }
 
+    
     #Ajouter {
         font-size: 1.3vw;
+    }
+
+    .statbtn {
+        background-color: white;
+        border-radius: 20px;
+        font-size: 15px;
+        width: 30%;
+        min-width: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top:1.5vw;
+        margin-bottom: 3vw;
+        box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
     }
 }

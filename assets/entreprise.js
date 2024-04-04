@@ -180,6 +180,9 @@ window.onclick = e => {
   if (regexEdit.test(e.target.id)) {
     ModifEntreprise("edit", e.target.id.replace(/^\D+/g, ''));
   }
+  if (e.target.id == "Stats") {
+    window.location.href = "entreprise/stats"
+  }
 
 
   // console.log(e.target);  // to get the element
