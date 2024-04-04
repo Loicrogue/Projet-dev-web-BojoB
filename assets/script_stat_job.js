@@ -50,7 +50,7 @@ let color = [
 
 function statCompetence() {
   try {
-      fetch("http://bojob.fr/api/offres/statCompetence", {
+      fetch("https://bojob.fr/api/offres/statCompetence", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -80,7 +80,7 @@ function statCompetence() {
 
 function statLocality() {
   try {
-      fetch("http://bojob.fr/api/offres/statLocality", {
+      fetch("https://bojob.fr/api/offres/statLocality", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -110,7 +110,7 @@ function statLocality() {
 
 function statPromotion() {
   try {
-      fetch("http://bojob.fr/api/offres/statPromotion", {
+      fetch("https://bojob.fr/api/offres/statPromotion", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -140,7 +140,7 @@ function statPromotion() {
 
 function statDuration() {
   try {
-      fetch("http://bojob.fr/api/offres/statDuration", {
+      fetch("https://bojob.fr/api/offres/statDuration", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -173,7 +173,7 @@ function statDuration() {
 
 function statWishJob() {
   try {
-      fetch("http://bojob.fr/api/offres/statWishJob", {
+      fetch("https://bojob.fr/api/offres/statWishJob", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"

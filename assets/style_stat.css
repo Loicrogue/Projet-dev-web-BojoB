@@ -124,5 +124,9 @@ canvas{
 
         background: #e7bb82;
         border: solid #CD7F32 5px;
-}
+    }
+
+    .sectioncontainer {
+        margin-top: 0px;
+    }
 }
