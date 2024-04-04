@@ -1,6 +1,6 @@
 let type_utilisateur = localStorage.getItem("type_utilisateur");
 let jobID = 1;
-let apiUrl = 'localhost/Projet_/Projet-dev-web/api/candidatures/read?ID_stage=';
+let apiUrl = 'https://bojob.fr/api/candidatures/read?ID_stage=';
 postuleJob(localStorage.getItem("idStage"));
 
 function toggleMenu() {
@@ -9,13 +9,13 @@ function toggleMenu() {
 }
 
 function annuler() {
-  window.location.href = "/Projet_/Projet-dev-web/findJob.php";
+  window.location.href = "/offres";
 };
 
 function postuleJob(id) {
   apiUrl = apiUrl + id;
-  console.log('localhost/Projet_/Projet-dev-web/api/candidatures/read?ID_stage='+id)
-  fetch('/Projet_/Projet-dev-web/api/candidatures/read')
+  console.log('https://bojob.fr/api/candidatures/read?ID_stage='+id)
+  fetch('https://bojob.fr/api/candidatures/read?ID_stage='+id)
     .then((response) => {
       return response.json();
     })
@@ -38,7 +38,7 @@ function postuleJob(id) {
     // moi
   
     document.addEventListener("DOMContentLoaded", function () {
-      const form = document.querySelector("#form");
+      const form = document.querySelector("form");
       //
   
       form.addEventListener("submit", function (event) {
@@ -56,7 +56,7 @@ function postuleJob(id) {
 function sendPostule(lettreMotivation, CV) {
   try {
     //console.log("post");
-    fetch("/Projet_/Projet-dev-web/api/candidatures/postuler", {
+    fetch("https://bojob.fr/api/candidatures/postuler", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

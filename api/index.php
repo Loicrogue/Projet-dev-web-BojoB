@@ -8,7 +8,7 @@ $_POST = json_decode(file_get_contents("php://input"), true);
 
 try {
 
-    if (!empty ($_GET['demande'])) {
+    if (!empty($_GET['demande'])) {
 
 
         $url = explode("/", filter_var($_GET['demande'], FILTER_SANITIZE_URL));
@@ -21,7 +21,6 @@ try {
             }
         }
 
-
         switch ($url[0]) {
 
             case "connexion":
@@ -29,7 +28,7 @@ try {
                 $reqConnexion = new Authentication(); // parametre a verifier ca amrche
                 $Connexion = $reqConnexion->connexion(); // mais pas la
                 CheckConnexion($Connexion);
-                exit (0);
+                exit(0);
 
 
             case "entreprises":
@@ -62,9 +61,16 @@ try {
                 $response = $reqFavori->controller();
                 sendResponse($response);
                 break;
+            case "candidatures":
+                require_once ("./controllerCandidature.php");
+                // var_dump($_POST);
+                $reqCandidature = new ControllerCandidature($parametreGet, $url);
+                $response = $reqCandidature->controller();
+                sendResponse($response);
+                break;
 
             case "secteur":
-                if (empty ($url[1])) {
+                if (empty($url[1])) {
 
                     require_once ("./class/secteur.php");
 
@@ -78,7 +84,7 @@ try {
                 break;
 
             case "ville":
-                if (empty ($url[1])) {
+                if (empty($url[1])) {
 
                     require_once ("./class/ville.php");
 
@@ -91,7 +97,7 @@ try {
                 }
                 break;
             case "centre":
-                if (empty ($url[1])) {
+                if (empty($url[1])) {
 
                     require_once ("./class/centre.php");
 
@@ -104,7 +110,7 @@ try {
                 }
                 break;
             case "promo":
-                if (empty ($url[1])) {
+                if (empty($url[1])) {
 
                     require_once ("./class/promo.php");
 
@@ -116,6 +122,7 @@ try {
                     throw new Exception("Vous n'avez pas renseigné le numéro de promo");
                 }
                 break;
+
 
             default:
                 throw new Exception("La demande n'est pas valide, vérifiez l'url");

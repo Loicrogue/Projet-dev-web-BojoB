@@ -1,6 +1,6 @@
 
 
-let apiUrl = 'bojob.fr/api/offres/read';
+let apiUrl = 'https://bojob.fr/api/offres/read';
 let jobID = 0;
 //let userPerms = 2;
 let type_utilisateur = 0;
@@ -90,13 +90,13 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   function postuler(id) {
     console.log(id);
     localStorage.setItem("idStage", id);
-    window.location.href = "/postuler";
+    window.location.href = "/offres/postuler";
   }
 
   function modifierOffre(id) {
     console.log(id);
     localStorage.setItem("idStage", id);
-    window.location.href = "/edit";
+    window.location.href = "/offres/edit";
   }
   
 
