@@ -49,11 +49,11 @@ class Compte extends BdBase
         );
 
         foreach ($data as $element) {
-            if (isset ($_POST[$element])) {
+            if (isset($_POST[$element])) {
                 $this->{$element} = $_POST[$element];
             }
         }
-        
+
     }
 
 
@@ -61,27 +61,27 @@ class Compte extends BdBase
     // méthode de requete
     public function Read()
     {
-
         $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
-        utilisateur.description_, promo.ID_promo , ville.nom_ville, candidature.ID_candidature,
+        utilisateur.description_, promo.ID_promo , ville.nom_ville, /*candidature.ID_candidature,*/
         utilisateur.chemin_img from utilisateur
         left join promo on promo.ID_promo = utilisateur.ID_promo
         left join situe on promo.ID_promo = situe.ID_promo
         left join ville on situe.ID_ville = ville.ID_ville
-        left join candidature on candidature.ID_utilisateur = utilisateur.ID_utilisateur
+        /*left join candidature on candidature.ID_utilisateur = utilisateur.ID_utilisateur*/
         where
-        IF (:nom <=> NULL, true, utilisateur.nom = :nom) and
-        IF (:prenom <=> NULL, true, utilisateur.prenom = :prenom) and
+        (IF (:nom <=> NULL, true, utilisateur.nom LIKE CONCAT('%',:nom,'%')) or 
+        IF (:nom <=> NULL, true, utilisateur.prenom LIKE CONCAT('%',:nom,'%'))) and
         IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
         IF (:promo <=> NULL, true, promo.promo = :promo) and
         IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
         utilisateur.type_utilisateur != 2;
+        
         ";
 
         $stmt = $this->conn->prepare($this->req);
 
         $stmt->bindValue(':nom', $this->nom);
-        $stmt->bindValue(':prenom', $this->prenom);
+        //$stmt->bindValue(':prenom', $this->prenom);
         $stmt->bindValue(':ville', $this->ville);
         $stmt->bindValue(':promo', $this->ID_promo);
         $stmt->bindValue(':type_utilisateur', $this->type_utilisateur);

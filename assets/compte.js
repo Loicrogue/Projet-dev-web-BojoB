@@ -73,6 +73,8 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
 
 
 function AddCompte() {
+  console.log(apiUrl);
+
   fetch(apiUrl)
     .then((response) => {
       return response.json();
@@ -228,7 +230,7 @@ if (window.location.pathname == "/compte") {
     AddFilter("ville", localite);
     AddFilter("note", note);
     */
-  AddMoreCompte(5);
+  
   /*
     document.getElementById("form").addEventListener('change', function () {
       // Reset la page
@@ -323,7 +325,7 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
   AddFilter("centre", centres);
   AddFilter("promo", promos);
   //AddFilter("comptes/getTypes", user_type);
-  //AddMoreEntreprise(5);
+  AddMoreCompte(5);
 
 
   document.getElementById("form_recherche").addEventListener('change', function () {
@@ -335,6 +337,7 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
 
     centreFilter = document.getElementById("centre").value;
     promotionFilter = document.getElementById("promo").value;
+    searchFilter = document.getElementById("searchInput").value;
     //typeuserFilter = document.getElementById("typeuser").value;
 
     if (centreFilter != "Tous") {
@@ -343,10 +346,13 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
     if (promotionFilter != "Toutes") {
       apiUrl += ("ID_promo=" + promotionFilter + "&");
     }
+    if (searchFilter != "") {
+      apiUrl += ("nom=" + searchFilter + "&");
+    }
     // if (typeuserFilter != "Tous") {
     //   apiUrl += ("type_utilisateur=" + typeuserFilter + "&");
     // }
-    if (centreFilter == "Tous" && promotionFilter == "Toutes") {
+    if (centreFilter == "Tous" && promotionFilter == "Toutes" && searchFilter == "") {
       apiUrl = 'https://bojob.fr/api/comptes/read';
     }
     localStorage.setItem("apiUrl", apiUrl);
@@ -462,8 +468,6 @@ else if (window.location.pathname == "/compte/edit") {
   }
 
 }
-
-AddMoreCompte(5);
 
 // ajout entreprise
 
