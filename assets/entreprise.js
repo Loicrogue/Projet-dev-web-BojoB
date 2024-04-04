@@ -8,7 +8,6 @@ let nbpostul = ["Pas de filtre", "Croissant", "Décroissant"]
 let IDSelect = 0;
 
 let apiUrl = 'https://bojob.fr/api/entreprises/read';
-localStorage.setItem("apiUrlEntreprise", apiUrl);
 
 function test() {
   alert("pouet");
@@ -215,7 +214,7 @@ function ModifEntreprise(mode, id) { // modes : edit | add
 }
 
 function FillInputsEntreprise(id) {
-  localStorage.getItem("apiUrlEntreprise");
+  
   console.log(apiUrl);
   fetch(apiUrl)
     .then((response) => {
@@ -252,6 +251,8 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
   AddFilter("note", note);
 
   AddMoreEntreprise(5);
+
+  localStorage.setItem("apiUrlEntreprise", apiUrl);
 
   document.getElementById("form").addEventListener('change', function () {
     // Reset la page
@@ -298,6 +299,8 @@ else if (window.location.pathname == "/entreprise/edit") {
 
   AddFilter('ville', localite);
   AddFilter('secteur', secteurs);
+
+  apiUrl = localStorage.getItem("apiUrlEntreprise");
 
   // console.log(apiUrl)
 
