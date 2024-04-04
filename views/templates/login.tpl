@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/assets/{block name="css"}login{/block}.css">
   <title>Bojob.fr - {block name="title"}login{/block}</title>
   <script src="/assets/{block name="script"}login{/block}.js" defer></script>
+  <link rel="manifest" href="manifest.json">
 
 </head>
 
