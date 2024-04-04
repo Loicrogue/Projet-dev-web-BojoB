@@ -18,9 +18,6 @@
       <label>Lettre de motivation</label>
       <textarea type="text id="textarea" placeholder="..."></textarea>
 
-    <label>Lettre de motivation</label>
-    <textarea type="text" placeholder="..."></textarea>
-
     <label>CV*</label>
     <br>
     <input type="file">
