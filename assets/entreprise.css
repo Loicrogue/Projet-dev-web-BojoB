@@ -8,9 +8,16 @@
     width: 80vw;
     align-items: center;
     display: flex;
-    margin-top: 20vw;
+    /* margin-top: 20vw; */
     margin-right: 10vw;
     margin-left: 10vw;
+}
+
+main h1 {
+    text-align: center;
+    font-size: 7vw;
+    margin-top: 1vw;
+    margin-bottom: 1vw;
 }
 
 #searchInput {
@@ -321,7 +328,7 @@ label {
 }
 
 main {
-    margin-top: 25vw;
+    margin-top: 20vw;
     margin-bottom: 5vw;
 }
 
@@ -620,6 +627,23 @@ main {
 @media screen and (min-width:769px) {
     /* mode PC */
 
+body {
+    min-height: 100%;
+}
+
+    main {
+        margin-top: 0vw;
+        margin-bottom: 5vw;
+        min-height: 310%;
+    }
+
+    main h1 {
+        text-align: center;
+        font-size: 4vw;
+        margin-top: 1vw;
+        margin-bottom: 1vw;
+    }
+
     /* FILTRES */
 
     .combobox {
@@ -706,7 +730,6 @@ main {
         align-items: flex-start;
         padding-bottom: 0.5%;
         flex: 1 0 auto;
-        min-height: 270%;
         height: fit-content;
     }
 

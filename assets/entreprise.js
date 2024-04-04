@@ -17,22 +17,22 @@ function AddStars(note, id) {
   const dest = document.getElementById("stars" + (id));
   const template = document.createElement("div");
   if (note == 0) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.png" class="star"  alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.webp" class="star"  alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star">';
   }
   else if (note == 1) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star">';
   }
   else if (note == 2) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star">';
   }
   else if (note == 3) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star">';
   }
   else if (note == 4) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="star" alt="empty_star">';
   }
   else if (note == 5) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="star" alt="full_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="star" alt="full_star">';
   }
 
   dest.appendChild(template);
@@ -48,18 +48,18 @@ function templateEntreprise(icon, banner, name, mail, address, city, website, de
   <div class="stars" id="stars`+ id + `">
   </div>
   <div class="imgTxt">
-    <img src="/images/icons/mail.png" draggable="false" class="star" alt="mail">
+    <img src="/images/icons/mail.webp" draggable="false" class="star" alt="mail">
     <p class="mediumtext">`+ mail + `</p>
   </div>
   <div class="imgTxt">
-    <img src="/images/icons/building.png" draggable="false" class="star" alt="building">
+    <img src="/images/icons/building.webp" draggable="false" class="star" alt="building">
     <div class="adress">
       <p class="mediumtext">`+ address + `\n</p>
       <p class="mediumtext">`+ city + `</p>
     </div>
   </div>
   <div class="imgTxt">
-    <img src="/images/icons/internet.png" draggable="false" class="star" alt="internet">
+    <img src="/images/icons/internet.webp" draggable="false" class="star" alt="internet">
     <p class="mediumtext">` + website + `</p>
   </div>
   <div class="description">
@@ -84,7 +84,7 @@ function templateEntreprise(icon, banner, name, mail, address, city, website, de
       <p>` + revenue + `€</p>
     </div>
   </div>
-  <img src="/images/icons/pencil.png" draggable="false" class="icon" id="edit`+ id + `" alt="pencil">
+  <img src="/images/icons/pencil.webp" draggable="false" class="icon" id="edit`+ id + `" alt="pencil">
   `;
 }
 
@@ -187,16 +187,6 @@ window.onclick = e => {
 
   // console.log(e.target);  // to get the element
   // console.log(e.target.id);  // to get the element tag name alone
-}
-
-document.getElementById("toggleButton").addEventListener("click", function(event) {
-  event.preventDefault(); // Empêcher le rechargement de la page
-  toggleMenu();
-});
-
-function toggleMenu() {
-  var menu = document.getElementById("menu");
-  menu.style.display = (menu.style.display === "block") ? "none" : "block";
 }
 
 function ModifEntreprise(mode, id) { // modes : edit | add

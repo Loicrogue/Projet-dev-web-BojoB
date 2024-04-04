@@ -1,6 +1,13 @@
 
-header{
-    margin-bottom: 110px;
+main h1{
+    text-align: center;
+    font-size: 7vw;
+    margin-top: 1vw;
+    margin-bottom: 1vw;
+}
+
+main {
+    margin-top: 20vw;
 }
 
 /* Intérieur */
@@ -232,6 +239,18 @@ label{
 }
 
 @media screen and (min-width: 769px) {              /* mode PC */
+    
+    main h1{
+        text-align: center;
+        font-size: 4vw;
+        margin-top: 1vw;
+        margin-bottom: 1vw;
+    }
+    
+    main {
+        margin-top: 0vw;
+    }
+    
     #menu {
         display: none;
     }

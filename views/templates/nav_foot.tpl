@@ -14,26 +14,27 @@
   <link rel="stylesheet" href="/assets/popup.css">
   <link rel="stylesheet" href="/assets/navfoot.css">
   <title>Bojob.fr - {block name="title"}default{/block}</title>
-  <script src="/assets/{block name="script"}{/block}.js" defer></script>
   <script src="/assets/popup.js" defer></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/{block name="script"}{/block}.js" defer></script>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
   <meta name="msapplication-TileColor" content="#2d89ef">
   <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
 
 </head>
 
 <body>
   <header>
     <nav>
-      <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
+      <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.webp" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" type="button" id="toggleButton"><img src="/images/icons/menu.png" class="menu-button"
-          alt="Home"></a>
-      <img src="/images/icons/logo.png" alt="logo" class="logo phone">
+      <a href="" class="home phone" type="button" id="toggleButton"><img src="/images/icons/menu.webp"
+          class="menu-button" alt="Home"></a>
+      <img src="/images/icons/logo.webp" alt="logo" class="logo phone">
 
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
       <a href="/offres" class="pc">Trouver un job</a>
@@ -45,7 +46,7 @@
       <a href="/compte" class="tablette">🔎 Profil</a>
       <a href="#" class="tablette">💾 Offres</a>
 
-      <a href="#"><img src="/images/icons/settings.png" id="tet" alt="Settings"
+      <a href="#"><img src="/images/icons/settings.webp" id="tet" alt="Settings"
           class="rotating-image settings-button"></a>
     </nav>
 

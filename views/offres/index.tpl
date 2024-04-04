@@ -6,11 +6,13 @@
 
 {block name="title"}Les offres{/block}
 {block name="content"}
+  <main>
+    <h1>Chercher une offre</h1>
     <form>
       <div class="search-container">
-        <img src="images/loupe.png" alt="Loupe" id="searchButton">
+        <img src="images/icons/loupe.webp" alt="Loupe" id="searchButton">
         <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-        <img src="images/close.png" alt="Close" id="resetButton" type="reset">
+        <img src="images/icons/close.webp" alt="Close" id="resetButton" type="reset">
       </div>
     </form>
     <div class="add-job">
@@ -19,6 +21,7 @@
     </div>
     <div id="cadre"></div>
     <div class="add-job">
-    <button id="afficherPlus" onclick="AddMoreJob(5)" class="bodybtn">Afficher plus</button>
+      <button id="afficherPlus" onclick="AddMoreJob(5)" class="bodybtn">Afficher plus</button>
     </div>
+  </main>
 {/block}

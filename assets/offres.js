@@ -6,17 +6,6 @@ let jobID = 0;
 let type_utilisateur = 0;
 localStorage.setItem("type_utilisateur", type_utilisateur);
 
-
-document.getElementById("toggleButton").addEventListener("click", function(event) {
-  event.preventDefault(); // Empêcher le rechargement de la page
-  toggleMenu();
-});
-
-function toggleMenu() {
-  var menu = document.getElementById("menu");
-  menu.style.display = (menu.style.display === "block") ? "none" : "block";
-}
-
 function templateJob(id, intitule, description, mail, adresse, ville, site, promo, debut, fin, entreprise, salaire, placeDispo, competence, elevePostule) {
 
     return `
@@ -52,7 +41,7 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   </div>
 
   <div class="part3_rechercher">
-        <img src="images/crayon.png" onclick="modifierOffre(${id})" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
+        <img src="images/icons/pencil.webp" onclick="modifierOffre(${id})" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
   </div>
     `;
   }

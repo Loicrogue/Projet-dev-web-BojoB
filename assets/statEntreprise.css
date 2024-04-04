@@ -4,6 +4,10 @@ canvas {
     height: 90vw;
 }
 
+main {
+    margin-top: 20vw;
+}
+
 @media screen and (min-width: 426px) and (max-width: 768px) {
 
     /* mode Tablette */
