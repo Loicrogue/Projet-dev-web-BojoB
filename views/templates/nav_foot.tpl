@@ -31,7 +31,7 @@
     <nav>
       <a href="/accueil" class="home pc tablette"><img src="/images/icons/home.png" class="menu-button" alt="Home"></a>
 
-      <a href="" class="home phone" onclick="toggleMenu()"><img src="/images/icons/menu.png" class="menu-button"
+      <a href="" class="home phone" type="button" id="toggleButton"><img src="/images/icons/menu.png" class="menu-button"
           alt="Home"></a>
       <img src="/images/icons/logo.png" alt="logo" class="logo phone">
 

@@ -68,7 +68,7 @@ function topEntreprise() {
 function topOffres() {
   try {
     const req = new XMLHttpRequest();
-    req.open("GET", "/api/stat");
+    req.open("GET", "/api/offres/stat");
     req.send();
     req.responseType = "json";
 
@@ -121,6 +121,11 @@ function optionSelectionnee(id) {   // menu deroulant
   }
 
 }
+
+document.getElementById("toggleButton").addEventListener("click", function(event) {
+  event.preventDefault(); // Empêcher le rechargement de la page
+  toggleMenu();
+});
 
 function toggleMenu() {
   var menu = document.getElementById("menu");
