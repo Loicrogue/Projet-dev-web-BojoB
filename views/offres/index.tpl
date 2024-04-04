@@ -4,7 +4,7 @@
 
 {block name="script"}offres{/block}
 
-
+{block name="title"}Les offres{/block}
 {block name="content"}
     <form>
       <div class="search-container">

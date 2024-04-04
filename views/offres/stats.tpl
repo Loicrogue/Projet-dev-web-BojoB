@@ -4,7 +4,7 @@
 
 {block name="script"}script_stat_job{/block}
 
-
+{block name="title"}Statistiques des offres{/block}
 {block name="content"}
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
    <div class="sectioncontainer">                <!-- Début -->

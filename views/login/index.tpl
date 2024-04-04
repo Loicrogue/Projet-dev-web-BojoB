@@ -1,5 +1,6 @@
 {extends file="views/templates/login.tpl"}
 
+{block name="title"}Se connecter{/block}
 {block name="content"}
 
 <body>

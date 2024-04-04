@@ -4,8 +4,9 @@
 
 {block name="script"}statEntreprise{/block}
 
-
+{block name="title"}Statistiques des entreprises{/block}
 {block name="content"}
+
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 

@@ -5,6 +5,7 @@
 {block name="script"}accueil{/block}
 
 
+{block name="title"}Accueil{/block}
 {block name="content"}
 
     <section class="header">

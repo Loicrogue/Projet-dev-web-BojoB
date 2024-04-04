@@ -4,6 +4,7 @@
 
 {block name="script"}entreprise{/block}
 
+{block name="title"}Les entreprises{/block}
 
 {block name="content"}
  
