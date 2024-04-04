@@ -8,12 +8,13 @@
 
 {block name="content"}
  
-  <br>
+  <main>
+  <h1>Chercher une entreprise</h1>
   <form class="filters" id="form">
     <div class="search-container">
-      <img src="/images/icons/loupe.png" draggable="false" alt="Loupe" id="searchButton">
+      <img src="/images/icons/loupe.webp" draggable="false" alt="Loupe" id="searchButton">
       <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-      <img src="/images/icons/cross.png" draggable="false" alt="Croix" id="resetButton"
+      <img src="/images/icons/cross.webp" draggable="false" alt="Croix" id="resetButton"
         onclick="document.getElementById('form').reset()">
     </div>
     <div id="filters" class="filters">
@@ -48,4 +49,5 @@
   <button type="button" onclick="AddMoreEntreprise(5)" class="addbtn" id="showmorebtn">
     Afficher plus d'entreprises
   </button>
+  </main>
 {/block}

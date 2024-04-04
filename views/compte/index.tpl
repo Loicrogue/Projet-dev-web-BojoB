@@ -11,9 +11,9 @@
         <h1>Chercher un compte</h1>
         <form id="form_recherche">
             <div class="search-container">
-                <img src="images/icons/loupe.png" alt="Loupe" width="18px" height="18px" id="searchButton">
+                <img src="images/icons/loupe.webp" alt="Loupe" width="18px" height="18px" id="searchButton">
                 <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
-                <img src="images/icons/close.png" alt="Close" width="12px" height="12px" id="resetButton">
+                <img src="images/icons/close.webp" alt="Close" width="12px" height="12px" id="resetButton">
             </div>
             <div id="filters" class="filters">
                 <div class="filter">

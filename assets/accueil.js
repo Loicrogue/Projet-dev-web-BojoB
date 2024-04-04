@@ -2,22 +2,22 @@ function AddStars(note, id) {
   const dest = document.getElementById("stars" + (id));
   const template = document.createElement("div");
   if (note == 0) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.png" class="article-star"  alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/empty_star.webp" class="article-star"  alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star">';
   }
   else if (note == 1) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star">';
   }
   else if (note == 2) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star">';
   }
   else if (note == 3) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star">';
   }
   else if (note == 4) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.png" class="article-star" alt="empty_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/empty_star.webp" class="article-star" alt="empty_star">';
   }
   else if (note == 5) {
-    template.innerHTML = '<img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.png" class="article-star" alt="full_star">';
+    template.innerHTML = '<img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star"><img draggable="false" src="/images/icons/star.webp" class="article-star" alt="full_star">';
   }
 
   dest.appendChild(template);
@@ -133,17 +133,6 @@ function optionSelectionnee(id) {   // menu deroulant
   }
 
 }
-
-document.getElementById("toggleButton").addEventListener("click", function(event) {
-  event.preventDefault(); // Empêcher le rechargement de la page
-  toggleMenu();
-});
-
-function toggleMenu() {
-  var menu = document.getElementById("menu");
-  menu.style.display = (menu.style.display === "block") ? "none" : "block";
-}
-
 
 // test pop up 
 

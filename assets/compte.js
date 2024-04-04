@@ -1,14 +1,5 @@
 
 
-document.getElementById("toggleButton").addEventListener("click", function (event) {
-  event.preventDefault(); // Empêcher le rechargement de la page
-  toggleMenu();
-});
-
-function toggleMenu() {
-  var menu = document.getElementById("menu");
-  menu.style.display = (menu.style.display === "block") ? "none" : "block";
-}
 
 //let entrepriseID = 0;
 let userPerms = 2; // 0 = Etudiant, 1 = Pilote, 2 = Admin
@@ -40,18 +31,18 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
   return `
   <div class="part1_rechercher">
       <div class="sous_part1_rechercher">
-          <img src="images/icons/pilote.png" alt="Pilote" width="40px" height="40px" id="pilote">
+          <img src="images/icons/pilote.webp" alt="Pilote" width="40px" height="40px" id="pilote">
           <p id="nomPrenom">`+ nom + ` ` + prenom + `</p>
           
       </div>
       <div class="sous_part1_rechercher">
           <div>
-              <img src="images/icons/logo.png" alt="Profil" id="profil">
+              <img src="images/icons/logo.webp" alt="Profil" id="profil">
           </div>
 
           <div class="sous_sous_part1_rechercher">
               <div class="part_mail">
-                  <img src="images/icons/mail.png" alt="Mail" width="25px" height="25px" id="mail">
+                  <img src="images/icons/mail.webp" alt="Mail" width="25px" height="25px" id="mail">
                   <p>Mail : `+ mail + `</p>
               </div>
               <div>
@@ -68,7 +59,7 @@ function templateCompte(id, description, nom, prenom, mail, age, user) {
       <textarea id="description_rechercher`+ CompteID + `" class="descrechercher" placeholder="` + description + `" rows="10" readonly></textarea>
   </div>
   <div class="part3_rechercher">
-      <img src="images/icons/pencil.png" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
+      <img src="images/icons/pencil.webp" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit`+ id + `">
   </div>
   `;
 }

@@ -494,6 +494,13 @@ input:not([type="file"]) {
         margin-top: 0vw;
     }    
 
+    main h1 {
+        text-align: center;
+        font-size: 4vw;
+        margin-top: 1vw;
+        margin-bottom: 1vw;
+    }
+
     #form_recherche {
         display: flex;
         flex-wrap: wrap;
@@ -531,6 +538,8 @@ input:not([type="file"]) {
         font-size: 1.5vw;
         width:60vw;
         height:7vw;
+        margin-bottom: 1vw;
+        margin-top: 1vw;
     }
 
     .filters {
@@ -567,9 +576,18 @@ input:not([type="file"]) {
     }
 
     #Ajouter {
-        font-size: 1.3vw;
-        margin-bottom: 2vw;
-        box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
+        margin: 0px 10px;
+        margin-bottom:2vw;
+    height: 35px;
+    border-radius: 20px;
+    width: 15vw;
+    font-weight: bold;
+    background-color: #FFFFFF;
+    border: none;
+    outline: 2px solid #000000;
+    padding: 0px 20px;
+    font-size: 1.3vw;
+    box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
     }
 
     #nomPrenom {
