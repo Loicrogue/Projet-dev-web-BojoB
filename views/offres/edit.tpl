@@ -1,8 +1,8 @@
 {extends file="views/templates/nav_foot.tpl"}
 
-{block name="css"}editOffres{/block}
+{block name="css"}editOffre{/block}
 
-{block name="script"}editOffres{/block}
+{block name="script"}editOffre{/block}
 
 {block name="title"}Éditer une offre{/block}
 {block name="content"}
