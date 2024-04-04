@@ -1,3 +1,7 @@
+
+header{
+    margin-bottom: 110px;
+}
 nav {
     position: fixed;
     background: #FFFFFF;
@@ -274,7 +278,7 @@ label{
 }
 
 #Ajouter{
-    margin: 0px 10px;
+    margin:  20px 10px;
     height: 35px;
     border-radius: 20px;
     font-size: 3.5vw;

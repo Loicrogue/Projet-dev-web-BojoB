@@ -186,6 +186,11 @@ window.onclick = e => {
   // console.log(e.target.id);  // to get the element tag name alone
 }
 
+document.getElementById("toggleButton").addEventListener("click", function(event) {
+  event.preventDefault(); // Empêcher le rechargement de la page
+  toggleMenu();
+});
+
 function toggleMenu() {
   var menu = document.getElementById("menu");
   menu.style.display = (menu.style.display === "block") ? "none" : "block";
