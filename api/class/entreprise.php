@@ -51,6 +51,7 @@ class Entreprise extends BdBase
         foreach ($param as $key => $value) {
             // Assigner la valeur de $param à la propriété de l'objet
             $this->$key = $value;
+
         }
 
         // pour le POST
@@ -79,9 +80,6 @@ class Entreprise extends BdBase
     // méthode de requete
     public function Read()
     {
-
-
-
         $this->req = "SELECT secteur.ID_secteur, ville.ID_ville, entreprise.ID_entreprise, AVG(evaluation.note) AS moyenne_note, COUNT(candidature.ID_candidature) AS nb_candidature, entreprise.chemin_logo, entreprise.chemin_banniere, YEAR(entreprise.date_creation) AS date_creation, entreprise.CA, entreprise.nb_collab, entreprise.mail, ville.adresse, entreprise.Web, entreprise.nom_entreprise, secteur.activite, ville.nom_ville, entreprise.description_ 
 
         FROM entreprise
@@ -114,6 +112,23 @@ class Entreprise extends BdBase
         $this->prepaRequete($stmt);
         return $this->data;
     }
+
+
+
+    public function selectEntreprise()
+    {
+        $this->req = "SELECT ID_entreprise
+        from entreprise
+        where nom_entreprise = :nomEntreprise;";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nomEntreprise', $this->nom);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+    
 
 
     public function create()

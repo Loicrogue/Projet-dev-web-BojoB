@@ -22,6 +22,10 @@ class ControllerEntreprise
                 $response = $this->reqEntreprise->Read();
                 break;
 
+            case "readOnly":
+                $response = $this->reqEntreprise->selectEntreprise();
+                break;
+
             case "create":
                 $response = $this->reqEntreprise->create();
                 break;
