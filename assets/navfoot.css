@@ -169,6 +169,8 @@ nav div {
         border-bottom: 3px solid #000000;
     }
 
+    
+
     .menu-button {
         height: 2em;
         width: 2em;
@@ -183,12 +185,13 @@ nav div {
     nav a:last-child {
         padding: 1em 1em 1em 1em;
     }
+
     /* FOOTER */
     footer {
         background-color: #262626;
         color: white;
         width: 100%;
-        padding-top:0.5vw ;
+        padding-top: 0.5vw;
         flex-shrink: 0;
         text-align: center;
     }

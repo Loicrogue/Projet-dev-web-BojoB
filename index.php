@@ -11,6 +11,7 @@ $params = explode("/", $_GET['p']);
 // Est-ce qu'un paramètre existe
 if ($params[0] != '') {
     session_start();
+    //var_dump($_SESSION);
     $controller = ucfirst($params[0]);
 
     $action = isset ($params[1]) ? $params[1] : 'index';
