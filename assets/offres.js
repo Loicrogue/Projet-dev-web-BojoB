@@ -7,10 +7,15 @@ let type_utilisateur = 0;
 localStorage.setItem("type_utilisateur", type_utilisateur);
 
 
+document.getElementById("toggleButton").addEventListener("click", function(event) {
+  event.preventDefault(); // Empêcher le rechargement de la page
+  toggleMenu();
+});
+
 function toggleMenu() {
-    var menu = document.getElementById("menu");
-    menu.style.display = (menu.style.display === "block") ? "none" : "block";
-  }
+  var menu = document.getElementById("menu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
 
 function templateJob(id, intitule, description, mail, adresse, ville, site, promo, debut, fin, entreprise, salaire, placeDispo, competence, elevePostule) {
 
