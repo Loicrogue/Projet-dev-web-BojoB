@@ -37,8 +37,15 @@
                         <input type="password" id="mdp">
                     </div>
                     <div>
-                        <label for="typeCompte">Type de compte</label>
-                        <input type="text" name="type_utilisateur" id="typeCompte">
+                        <label for="typeCompte">Type</label>
+                        <select name="type_utilisateur" id="typeCompte">
+                            <option value="0">Etudiant</option>
+                            <option value="1">Pilote</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="promotion">Promo</label>
+                        <input type="number" name="promotion" id="promotion" min="0">
                     </div>
                 </div>
                 <div class="part2_modif">

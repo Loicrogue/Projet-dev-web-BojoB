@@ -62,7 +62,7 @@ class Compte extends BdBase
     public function Read()
     {
         $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
-        utilisateur.description_, promo.ID_promo , ville.nom_ville, /*candidature.ID_candidature,*/
+        utilisateur.description_, promo.ID_promo , ville.nom_ville, utilisateur.ID_utilisateur, utilisateur.age,/*candidature.ID_candidature,*/
         utilisateur.chemin_img from utilisateur
         left join promo on promo.ID_promo = utilisateur.ID_promo
         left join situe on promo.ID_promo = situe.ID_promo

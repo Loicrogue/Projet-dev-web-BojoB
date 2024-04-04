@@ -319,6 +319,7 @@ function FillInputsCompte(id) {
       // document.getElementById("").file   = data[id].;
       document.getElementById("mdp").value = data[id].Mot_de_passe;
       document.getElementById("description_modif").value = data[id].description_;
+      document.getElementById("promotion").value = data[id].ID_promo;
     });
 }
 
@@ -394,7 +395,7 @@ else if (window.location.pathname == "/compte/edit") {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const type_utilisateur = form.querySelector("input[name='type_utilisateur']").value;
+      const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
       const nom = form.querySelector("input[name='nom']").value;
       const prenom = form.querySelector("input[name='prenom']").value;
       const age = form.querySelector("input[name='age']").value;
@@ -403,11 +404,11 @@ else if (window.location.pathname == "/compte/edit") {
       const description_ = form.querySelector("textarea[name='description_']").value;
       const cheminImg = "random";
       //const promo = form.querySelector("input[name='promo']").value;
-      const ID_promo = 2;
+      const ID_promo = form.querySelector("input[name='promotion']").value;
       const ID_utilisateur = CompteID;//IDSelect;
       // console.log("aaaaa :", type_utilisateur);
       //console.log(type_utilisateur, age, nom, description_);
-
+      console.log(age);
       //alert(login, password);      
       sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
     });
@@ -490,7 +491,7 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const type_utilisateur = form.querySelector("input[name='type_utilisateur']").value;
+      const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
       const nom = form.querySelector("input[name='nom']").value;
       const prenom = form.querySelector("input[name='prenom']").value;
       const age = form.querySelector("input[name='age']").value;
@@ -499,7 +500,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const description_ = form.querySelector("textarea[name='description_']").value;
       const cheminImg = "testrandom.jpg";
       const login = "random ta capte";
-      const ID_promo = 2;
+      const ID_promo = form.querySelector("input[name='promotion']").value;
 
       let apiUrlCreate;
 
