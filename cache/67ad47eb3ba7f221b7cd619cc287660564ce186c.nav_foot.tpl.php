@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 4.5.1, created on 2024-04-02 15:26:09
+/* Smarty version 4.5.1, created on 2024-04-04 11:28:13
   from 'C:\www\Projet-dev-web\templates\nav_foot.tpl' */
 
 /* @var Smarty_Internal_Template $_smarty_tpl */
 if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   'version' => '4.5.1',
-  'unifunc' => 'content_660c0771f2d569_49762721',
+  'unifunc' => 'content_660e72ad7c5a49_77722464',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -18,7 +18,7 @@ if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
   ),
   'cache_lifetime' => 1,
 ),true)) {
-function content_660c0771f2d569_49762721 (Smarty_Internal_Template $_smarty_tpl) {
+function content_660e72ad7c5a49_77722464 (Smarty_Internal_Template $_smarty_tpl) {
 ?><!DOCTYPE html>
 <html lang="fr">
 
@@ -26,9 +26,9 @@ function content_660c0771f2d569_49762721 (Smarty_Internal_Template $_smarty_tpl)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="assets/style_postuler.css">
-    <title>Bojob - Postuler</title>
-    <script src="assets/script.js" defer></script>
+    <link rel="stylesheet" href="assets/style_find_job.css">
+    <title>Bojob - Trouver un job</title>
+    <script src="assets/script_job.js" defer></script>
 
 </head>
 
@@ -62,28 +62,20 @@ function content_660c0771f2d569_49762721 (Smarty_Internal_Template $_smarty_tpl)
       </header>
 
     <div class="sectioncontainer">                <!-- Début -->
-    <h1>Postuler</h1>
+    <h1>Trouver un job</h1>
        
-    <div class="cont">
-    <div>
-      <h3>Programmeur python</h3>
-      <label>Chez Aztek</label>
+    <form>
+      <div class="search-container">
+        <img src="images/loupe.png" alt="Loupe" id="searchButton">
+        <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
+        <img src="images/close.png" alt="Close" id="resetButton" type="reset">
+      </div>
+    </form>
+    <div class="add-job">
+      <button id="Ajouter" onclick="AddMoreJob(5)">Ajouter un job</button>
     </div>
-
-    <label>Description du poste</label>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate, cum ea obcaecati beatae !</p>
-
-    <label>Lettre de motivation</label>
-    <textarea type="text" placeholder="..."></textarea>
-
-    <label>CV*</label>
-    <br>
-    <input type="file">
-    <div class="btn">
-      <button class="confirm">Confirmer</button>
-      <button class="cancel">Annuler</button>
-    </div>
-  </div>
+    <div id="cadre"></div>
+    
     </div>                                        <!-- Fin -->
     
     <footer>

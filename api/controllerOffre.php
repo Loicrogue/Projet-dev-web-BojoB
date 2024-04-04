@@ -42,6 +42,27 @@ class ControllerOffre
                 $response = $this->reqOffre->stat();
                 break;
 
+
+            case "statCompetence":
+                $response = $this->reqOffre->statCompetence();
+                break;
+
+            case "statLocality":
+                $response = $this->reqOffre->statLocality();
+                break;
+
+            case "statPromotion":
+                $response = $this->reqOffre->statPromotion();
+                break;
+
+            case "statDuration":
+                $response = $this->reqOffre->statDuration();
+                break;
+
+            case "statWishJob":
+                $response = $this->reqOffre->statWishJob();
+                break;
+
             default:
                 throw new Exception("Erreur de requete.");
         }
