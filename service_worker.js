@@ -10,6 +10,12 @@ const src = [   // éléments à mettre en cache
     '/assets/login.css',
 ];
 
+if (navigator.onLine) {
+    console.log("En ligne");
+} else {
+    console.log("Hors ligne");
+}
+
 // installation du service worker
 self.addEventListener('install', evt => {  // on vérifie que le service worker est bien installé
     //console.log('service worker has been installed');
