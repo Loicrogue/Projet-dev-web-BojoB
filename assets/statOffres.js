@@ -50,13 +50,13 @@ let color = [
 
 function statCompetence() {
   try {
-      fetch("https://bojob.fr/api/offres/statCompetence", {
-          method: "GET",
-          headers: {
-              "Content-Type": "application/json"
-          },
-      })
-          .then(response => {
+    fetch("https://bojob.fr/api/offres/statCompetence", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      },
+    })
+      .then(response => {
 
         return response.json();
       })
@@ -80,13 +80,13 @@ function statCompetence() {
 
 function statLocality() {
   try {
-      fetch("https://bojob.fr/api/offres/statLocality", {
-          method: "GET",
-          headers: {
-              "Content-Type": "application/json"
-          },
-      })
-          .then(response => {
+    fetch("https://bojob.fr/api/offres/statLocality", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      },
+    })
+      .then(response => {
 
         return response.json();
       })
@@ -110,20 +110,20 @@ function statLocality() {
 
 function statPromotion() {
   try {
-      fetch("https://bojob.fr/api/offres/statPromotion", {
-          method: "GET",
-          headers: {
-              "Content-Type": "application/json"
-          },
-      })
-          .then(response => {
+    fetch("https://bojob.fr/api/offres/statPromotion", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      },
+    })
+      .then(response => {
 
         return response.json();
       })
       .then(data => {
 
         data.forEach(element => {
-          nom[2].push(element["promo"]);
+          nom[2].push(element["promotion"]);
           dataStat[2].push(element["count(prend.ID_stage)"]);
         });
         graph(2);
@@ -140,13 +140,13 @@ function statPromotion() {
 
 function statDuration() {
   try {
-      fetch("https://bojob.fr/api/offres/statDuration", {
-          method: "GET",
-          headers: {
-              "Content-Type": "application/json"
-          },
-      })
-          .then(response => {
+    fetch("https://bojob.fr/api/offres/statDuration", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      },
+    })
+      .then(response => {
 
         return response.json();
       })
@@ -173,13 +173,13 @@ function statDuration() {
 
 function statWishJob() {
   try {
-      fetch("https://bojob.fr/api/offres/statWishJob", {
-          method: "GET",
-          headers: {
-              "Content-Type": "application/json"
-          },
-      })
-          .then(response => {
+    fetch("https://bojob.fr/api/offres/statWishJob", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      },
+    })
+      .then(response => {
 
         return response.json();
       })
@@ -188,8 +188,6 @@ function statWishJob() {
         let i = 0;
         data.forEach(element => {
           document.getElementById(IDBox[i]).innerHTML = element["nom_stage"]
-          console.log(element["nom_stage"]);
-          console.log(element["nb"]);
           i++;
         });
       })
