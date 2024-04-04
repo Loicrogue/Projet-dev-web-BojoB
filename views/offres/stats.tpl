@@ -1,8 +1,8 @@
 {extends file="views/templates/nav_foot.tpl"}
 
-{block name="css"}statOffre{/block}
+{block name="css"}statOffres{/block}
 
-{block name="script"}statOffre{/block}
+{block name="script"}statOffres{/block}
 
 {block name="title"}Statistiques des offres{/block}
 {block name="content"}
