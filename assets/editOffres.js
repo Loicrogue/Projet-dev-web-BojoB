@@ -3,6 +3,11 @@ let jobID = 1;
 let apiUrl = 'https://bojob.fr/api/candidatures/read?ID_stage=';
 postuleJob(localStorage.getItem("idStage"));
 
+document.getElementById("toggleButton").addEventListener("click", function(event) {
+  event.preventDefault(); // Empêcher le rechargement de la page
+  toggleMenu();
+});
+
 function toggleMenu() {
   var menu = document.getElementById("menu");
   menu.style.display = (menu.style.display === "block") ? "none" : "block";
