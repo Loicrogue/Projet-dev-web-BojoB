@@ -70,7 +70,7 @@
       <textarea rows="1" type="text" id="salaire"></textarea>
 
       <div class="btn">
-        <button class="confirm">Confirmer</button>
+        <button type="submit" class="confirm">Confirmer</button>
         <button class="cancel">Annuler</button>
       </div>
 

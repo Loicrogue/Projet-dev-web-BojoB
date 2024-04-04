@@ -61,11 +61,20 @@ try {
                 $response = $reqFavori->controller();
                 sendResponse($response);
                 break;
+
             case "candidatures":
                 require_once ("./controllerCandidature.php");
                 // var_dump($_POST);
                 $reqCandidature = new ControllerCandidature($parametreGet, $url);
                 $response = $reqCandidature->controller();
+                sendResponse($response);
+                break;
+
+            case "promos":
+                require_once ("./controllerPromo.php");
+                // var_dump($_POST);
+                $reqPromo = new ControllerPromo($parametreGet, $url);
+                $response = $reqPromo->controller();
                 sendResponse($response);
                 break;
 

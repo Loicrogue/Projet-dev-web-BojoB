@@ -9,9 +9,16 @@ class Offre extends BdBase
     private $req;
     private $data;
     private $competence = NULL;
+    private $date_debut = NULL;
     private $ville = NULL;
     private $promo = NULL;
-    private $date_debut = NULL;
+    private $nom_stage = NULL;
+    private $salaire = NULL;
+    private $ID_stage = NULL;
+    private $ID_promo = NULL;
+    private $ID_entreprise = NULL;
+    private $description_ = NULL;
+    
 
 
     // constructeur
@@ -29,6 +36,13 @@ class Offre extends BdBase
             "ville",
             "promo",
             "date_debut",
+            "description_",
+            "ID_entreprise",
+            "ID_promo",
+            "ID_stage",
+            "salaire",
+            "nom_stage"
+
             // a add qd j en aurais besoin
         );
 
@@ -93,12 +107,43 @@ class Offre extends BdBase
 
 
     public function update()
-    {  // requete a ajuster dans votre cas
-        $this->req = '';
+    {
+        $this->req = "UPDATE Offre_Stage
+                      SET nom_stage = :nom_stage,
+                          salaire = :salaire,
+                          description_ = :description_
+                      WHERE ID_stage = :ID_stage;";
+        
+        $stmt = $this->conn->prepare($this->req);
+        
+        $stmt->bindParam(':nom_stage', $this->nom_stage);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':description_', $this->description_);
+        $stmt->bindParam(':ID_stage', $this->ID_stage);
+    
+        $this->prepaRequete($stmt);
 
+        $this->update1();
+
+        return $this->data;
+    }
+
+
+    public function update1()
+    {
+        $this->req = "UPDATE prend
+                      SET ID_promo = :ID_promo
+                      WHERE ID_stage = :ID_stage;";
+        
         $stmt = $this->conn->prepare($this->req);
 
+        $stmt->bindParam(':ID_stage', $this->ID_stage);
+        $stmt->bindParam(':ID_promo', $this->ID_promo);
+    
         $this->prepaRequete($stmt);
+
+
+
         return $this->data;
     }
 
