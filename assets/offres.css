@@ -138,6 +138,19 @@ label{
     margin-right: 10px;
 }
 
+.bodybtn{
+    background-color: white;
+    border-radius: 20px;
+    font-size: 15px;
+    width: 30%;
+    min-width: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom:3vw;
+    margin-top:3vw;
+    box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
+}
+
 
 /* #Ajouter{
     margin:  20px 10px;
