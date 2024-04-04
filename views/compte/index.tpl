@@ -16,20 +16,20 @@
             </div>
             <div id="filters" class="filters">
                 <div class="filter">
-                    <label name="centre">Centre</label>
+                    <label name="centre" id="centrelabel" class="">Centre</label>
                     <select name="centre" id="centre" class="combobox">
                     </select>
                 </div>
                 <div class="filter">
-                    <label name="promo">Promotion</label>
+                    <label name="promo" id="promolabel" class="">Promotion</label>
                     <select name="promo" id="promo" class="combobox">
                     </select>
                 </div>
-                {* <div class="filter">
+                <div class="filter">
                     <label name="typeuser">Type d'utilisateur</label>
                     <select name="typeuser" id="typeuser" class="combobox">
                     </select>
-                </div> *}
+                </div>
             </div>
         </form>
 

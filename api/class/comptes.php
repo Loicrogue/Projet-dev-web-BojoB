@@ -61,22 +61,40 @@ class Compte extends BdBase
     // méthode de requete
     public function Read()
     {
-        $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
-        utilisateur.description_, promo.ID_promo , ville.nom_ville, utilisateur.ID_utilisateur, utilisateur.age,/*candidature.ID_candidature,*/
-        utilisateur.chemin_img from utilisateur
-        left join promo on promo.ID_promo = utilisateur.ID_promo
-        left join situe on promo.ID_promo = situe.ID_promo
-        left join ville on situe.ID_ville = ville.ID_ville
-        /*left join candidature on candidature.ID_utilisateur = utilisateur.ID_utilisateur*/
-        where
-        (IF (:nom <=> NULL, true, utilisateur.nom LIKE CONCAT('%',:nom,'%')) or 
-        IF (:nom <=> NULL, true, utilisateur.prenom LIKE CONCAT('%',:nom,'%'))) and
-        IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
-        IF (:promo <=> NULL, true, promo.promo = :promo) and
-        IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
-        utilisateur.type_utilisateur != 2;
-        
-        ";
+        if ($this->type_utilisateur == 0) {
+            $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
+            utilisateur.description_, promo.ID_promo , ville.nom_ville, utilisateur.ID_utilisateur, utilisateur.age,/*candidature.ID_candidature,*/
+            utilisateur.chemin_img from utilisateur
+            left join promo on promo.ID_promo = utilisateur.ID_promo
+            left join situe on promo.ID_promo = situe.ID_promo
+            left join ville on situe.ID_ville = ville.ID_ville
+            /*left join candidature on candidature.ID_utilisateur = utilisateur.ID_utilisateur*/
+            where
+            (IF (:nom <=> NULL, true, utilisateur.nom LIKE CONCAT('%',:nom,'%')) or 
+            IF (:nom <=> NULL, true, utilisateur.prenom LIKE CONCAT('%',:nom,'%'))) and
+            IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
+            IF (:promo <=> NULL, true, promo.ID_promo = :promo) and
+            IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
+            utilisateur.type_utilisateur != 2;
+            ";
+        } else if ($this->type_utilisateur == 1) {
+            $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
+            utilisateur.description_, promo.ID_promo , ville.nom_ville, utilisateur.ID_utilisateur, utilisateur.age,
+            utilisateur.chemin_img from utilisateur
+            left join gere on gere.ID_utilisateur = utilisateur.ID_utilisateur
+            left join promo on promo.ID_promo = gere.ID_promo
+            left join situe on promo.ID_promo = situe.ID_promo
+            left join ville on situe.ID_ville = ville.ID_ville
+            /*left join candidature on candidature.ID_utilisateur = utilisateur.ID_utilisateur*/
+            where
+            (IF (:nom <=> NULL, true, utilisateur.nom LIKE CONCAT('%',:nom,'%')) or 
+            IF (:nom <=> NULL, true, utilisateur.prenom LIKE CONCAT('%',:nom,'%'))) and
+            IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
+            IF (:promo <=> NULL, true, promo.ID_promo = :promo) and
+            IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
+            utilisateur.type_utilisateur != 2;
+            ";
+        }
 
         $stmt = $this->conn->prepare($this->req);
 

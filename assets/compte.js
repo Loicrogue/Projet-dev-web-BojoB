@@ -1,6 +1,6 @@
 
 
-document.getElementById("toggleButton").addEventListener("click", function(event) {
+document.getElementById("toggleButton").addEventListener("click", function (event) {
   event.preventDefault(); // Empêcher le rechargement de la page
   toggleMenu();
 });
@@ -170,23 +170,31 @@ function AddFilter(name, table) {
             table.push(data[i].nom_ville);
           }
           else if (name == "promo") {
-            table.push(data[i].promo);
+            table.push([data[i].promo, data[i].ID_promo]);
           }
           else if (name == "comptes/getTypes") {
             table.push(data[i].type_utilisateur);
           }
         }
+        console.log(table);
 
         let s = ""
-        if (name != "comptes/getTypes") {
+        if (name == "centre") {
           for (let i = 0; i < table.length; i++) {
-            s += `<option value="` + encodeURIComponent(table[i].trim()) + `">` + table[i] + `</option>`;
+            s += `<option value="` + table[i] + `">` + table[i] + `</option>`;
+          }
+          document.getElementById(name).innerHTML = s;
+        }
+        else if (name == "promo") {
+          s += `<option value="` + table[0] + `">` + table[0] + `</option>`;
+          for (let i = 1; i < table.length; i++) {
+            s += `<option value="` + table[i][1] + `">` + table[i][0] + `</option>`;
           }
           document.getElementById(name).innerHTML = s;
         }
         else {
           s += `<option value="` + table[0] + `">` + table[0] + `</option>`;
-          for (let i = 1; i < table.length-1; i++) {
+          for (let i = 1; i < table.length - 1; i++) {
             let type_user = "";
             switch (parseInt(table[i])) {
               case 0:
@@ -203,7 +211,7 @@ function AddFilter(name, table) {
           document.getElementById("typeuser").innerHTML = s;
         }
       });
-    }
+  }
 }
 
 function CheckPerms(CompteID) {
@@ -235,7 +243,7 @@ if (window.location.pathname == "/compte") {
     AddFilter("ville", localite);
     AddFilter("note", note);
     */
-  
+
   /*
     document.getElementById("form").addEventListener('change', function () {
       // Reset la page
@@ -331,22 +339,43 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
   console.log("reset to default : " + apiUrl)
   AddFilter("centre", centres);
   AddFilter("promo", promos);
-  //AddFilter("comptes/getTypes", user_type);
+  AddFilter("comptes/getTypes", user_type);
   AddMoreCompte(5);
+
+  // cache par défaut tout les filtres sauf le type de compte
+  document.getElementById("centre").className = "hidden";
+  document.getElementById("promo").className = "hidden";
+  document.getElementById("centrelabel").style.display = "none";
+  document.getElementById("promolabel").style.display = "none";
 
 
   document.getElementById("form_recherche").addEventListener('change', function () {
     // Reset la page
     document.getElementById("sectioncontainer2").innerHTML = "";
     CompteID = 0;
+    document.getElementById("centre").className = "hidden";
+    document.getElementById("promo").className = "hidden";
+    document.getElementById("centrelabel").style.display = "none";
+    document.getElementById("promolabel").style.display = "none";
 
     apiUrl = 'https://bojob.fr/api/comptes/read?'
 
     centreFilter = document.getElementById("centre").value;
     promotionFilter = document.getElementById("promo").value;
     searchFilter = document.getElementById("searchInput").value;
-    //typeuserFilter = document.getElementById("typeuser").value;
+    typeuserFilter = document.getElementById("typeuser").value;
 
+    // Afficher les autres filtres si le type de compte est sélectionné
+    if (typeuserFilter != "Tous") {
+      document.getElementById("centre").className = "combobox";
+      document.getElementById("promo").className = "combobox";
+      document.getElementById("centrelabel").style.display = "flex";
+      document.getElementById("promolabel").style.display = "flex";
+    }
+    // Application des filtres à l'URL de la requête d'API
+    if (typeuserFilter != "Tous") {
+      apiUrl += ("type_utilisateur=" + typeuserFilter + "&");
+    }
     if (centreFilter != "Tous") {
       apiUrl += ("ville=" + centreFilter + "&");
     }
@@ -356,15 +385,15 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
     if (searchFilter != "") {
       apiUrl += ("nom=" + searchFilter + "&");
     }
-    // if (typeuserFilter != "Tous") {
-    //   apiUrl += ("type_utilisateur=" + typeuserFilter + "&");
-    // }
-    if (centreFilter == "Tous" && promotionFilter == "Toutes" && searchFilter == "") {
+    if (centreFilter == "Tous" && promotionFilter == "Toutes" && searchFilter == "" && typeuserFilter == "Tous") {
       apiUrl = 'https://bojob.fr/api/comptes/read';
     }
+    // Stocke l'URL de la requête API pour le transmettre à la page d'édition 
     localStorage.setItem("apiUrlComptes", apiUrl);
-    console.log("changed with filters : " + apiUrl);
+    // console.log("changed with filters : " + apiUrl);
     AddMoreCompte(5);
+
+
 
   });
 }
@@ -392,27 +421,27 @@ else if (window.location.pathname == "/compte/edit") {
     const form = document.querySelector("form");
 
     if (localStorage.getItem("editCompteMode") == "edit") {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-      const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
-      const nom = form.querySelector("input[name='nom']").value;
-      const prenom = form.querySelector("input[name='prenom']").value;
-      const age = form.querySelector("input[name='age']").value;
-      const mail = form.querySelector("input[type='email']").value;
-      const password = form.querySelector("input[type='password']").value;
-      const description_ = form.querySelector("textarea[name='description_']").value;
-      const cheminImg = "random";
-      //const promo = form.querySelector("input[name='promo']").value;
-      const ID_promo = form.querySelector("input[name='promotion']").value;
-      const ID_utilisateur = CompteID;//IDSelect;
-      // console.log("aaaaa :", type_utilisateur);
-      //console.log(type_utilisateur, age, nom, description_);
-      console.log(age);
-      //alert(login, password);      
-      sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
-    });
-  }
+        const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
+        const nom = form.querySelector("input[name='nom']").value;
+        const prenom = form.querySelector("input[name='prenom']").value;
+        const age = form.querySelector("input[name='age']").value;
+        const mail = form.querySelector("input[type='email']").value;
+        const password = form.querySelector("input[type='password']").value;
+        const description_ = form.querySelector("textarea[name='description_']").value;
+        const cheminImg = "random";
+        //const promo = form.querySelector("input[name='promo']").value;
+        const ID_promo = form.querySelector("input[name='promotion']").value;
+        const ID_utilisateur = CompteID;//IDSelect;
+        // console.log("aaaaa :", type_utilisateur);
+        //console.log(type_utilisateur, age, nom, description_);
+        console.log(age);
+        //alert(login, password);      
+        sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
+      });
+    }
     document.getElementById("annuler").addEventListener("click", (event) => {
       console.log("annuler");
       window.location.href = "/compte";
