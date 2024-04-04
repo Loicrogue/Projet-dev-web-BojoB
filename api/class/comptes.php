@@ -20,12 +20,17 @@ class Compte extends BdBase
     private $cheminImg;
     private $ID_promo;
     private $login;
+    private $ville;
 
 
     // constructeur
     public function __construct($param)
     {
 
+        foreach ($param as $key => $value) {
+            // Assigner la valeur de $param à la propriété de l'objet
+            $this->$key = $value;
+        }
 
         parent::__construct();
         ;
@@ -57,7 +62,41 @@ class Compte extends BdBase
     public function Read()
     {
 
-        $this->req = "SELECT * from utilisateur";
+        $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
+        utilisateur.description_, promo.ID_promo , ville.nom_ville, candidature.ID_candidature,
+        utilisateur.chemin_img from utilisateur
+        left join promo on promo.ID_promo = utilisateur.ID_promo
+        left join situe on promo.ID_promo = situe.ID_promo
+        left join ville on situe.ID_ville = ville.ID_ville
+        left join candidature on candidature.ID_utilisateur = utilisateur.ID_utilisateur
+        where
+        IF (:nom <=> NULL, true, utilisateur.nom = :nom) and
+        IF (:prenom <=> NULL, true, utilisateur.prenom = :prenom) and
+        IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
+        IF (:promo <=> NULL, true, promo.promo = :promo) and
+        IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
+        utilisateur.type_utilisateur != 2;
+        ";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindValue(':nom', $this->nom);
+        $stmt->bindValue(':prenom', $this->prenom);
+        $stmt->bindValue(':ville', $this->ville);
+        $stmt->bindValue(':promo', $this->ID_promo);
+        $stmt->bindValue(':type_utilisateur', $this->type_utilisateur);
+
+        $this->prepaRequete($stmt);
+        return $this->data;
+    }
+
+    public function getTypes()
+    {
+
+        $this->req = "SELECT utilisateur.type_utilisateur 
+        from utilisateur
+        group by utilisateur.type_utilisateur
+        ";
 
         $stmt = $this->conn->prepare($this->req);
 
@@ -126,36 +165,36 @@ class Compte extends BdBase
 
     public function updateEtudiant()
     {
-        // var_dump("nom :", $this->nom);
-        // var_dump("ID :", $this->ID_utilisateur);
-        // var_dump("type :", $this->type_utilisateur);
+        var_dump("nom :", $this->nom);
+        var_dump("ID :", $this->ID_utilisateur);
+        var_dump("type :", $this->type_utilisateur);
         $this->req = "UPDATE Utilisateur
         SET
-        prenom = 'test',
-        nom = 'test',
-        age = 15,
-        Mot_de_passe = 'test',
-        mail = 'test',
-        description_ = 'test',
-        chemin_img = 'test',
-        ID_promo = 2,
-        type_utilisateur = 0
+        prenom = :prenom,
+        nom = :nom,
+        age = :age,
+        Mot_de_passe = :mot_de_passe,
+        mail = :mail,
+        description_ = :description_,
+        chemin_img = :cheminImg,
+        ID_promo = :ID_promo,
+        type_utilisateur = :type_utilisateur
 
-        WHERE ID_utilisateur = 4
-        and type_utilisateur = 0;";
+        WHERE ID_utilisateur = :ID_utilisateur
+        and type_utilisateur = :type_utilisateur;";
 
         $stmt = $this->conn->prepare($this->req);
 
-        // $stmt->bindParam(':type_utilisateur', $this->type_utilisateur, PDO::PARAM_INT);
-        // $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur, PDO::PARAM_INT);
-        // //$stmt->bindParam(':nom', $this->nom, PDO::PARAM_STR);
-        // $stmt->bindParam(':prenom', $this->prenom, PDO::PARAM_STR);
-        // $stmt->bindParam(':age', $this->age, PDO::PARAM_INT);
-        // $stmt->bindParam(':mot_de_passe', $this->password, PDO::PARAM_STR);
-        // $stmt->bindParam(':mail', $this->mail, PDO::PARAM_STR);
-        // $stmt->bindParam(':description_', $this->description_, PDO::PARAM_STR);
-        // $stmt->bindParam(':cheminImg', $this->cheminImg, PDO::PARAM_STR);
-        // $stmt->bindParam(':ID_promo', $this->ID_promo, PDO::PARAM_INT);
+        $stmt->bindParam(':type_utilisateur', $this->type_utilisateur, PDO::PARAM_INT);
+        $stmt->bindParam(':ID_utilisateur', $this->ID_utilisateur, PDO::PARAM_INT);
+        $stmt->bindParam(':nom', $this->nom, PDO::PARAM_STR);
+        $stmt->bindParam(':prenom', $this->prenom, PDO::PARAM_STR);
+        $stmt->bindParam(':age', $this->age, PDO::PARAM_INT);
+        $stmt->bindParam(':mot_de_passe', $this->password, PDO::PARAM_STR);
+        $stmt->bindParam(':mail', $this->mail, PDO::PARAM_STR);
+        $stmt->bindParam(':description_', $this->description_, PDO::PARAM_STR);
+        $stmt->bindParam(':cheminImg', $this->cheminImg, PDO::PARAM_STR);
+        $stmt->bindParam(':ID_promo', $this->ID_promo, PDO::PARAM_INT);
 
         $this->prepaRequete($stmt);
         return $this->data;

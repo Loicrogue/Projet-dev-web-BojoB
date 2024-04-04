@@ -55,15 +55,14 @@ try {
                 sendResponse($response);
                 break;
 
-
             case "favori":
                 require_once ("./controllerFavori.php");
                 var_dump($_POST);
                 $reqFavori = new ControllerFavori($parametreGet, $url);
                 $response = $reqFavori->controller();
                 sendResponse($response);
-            break;
-            
+                break;
+
             case "secteur":
                 if (empty ($url[1])) {
 
@@ -83,12 +82,38 @@ try {
 
                     require_once ("./class/ville.php");
 
-                    $reqSecteur = new Ville();
-                    $response = $reqSecteur->Read();
+                    $reqVille = new Ville();
+                    $response = $reqVille->Read();
                     sendResponse($response);
 
                 } else {
                     throw new Exception("Vous n'avez pas renseigné le numéro de ville");
+                }
+                break;
+            case "centre":
+                if (empty ($url[1])) {
+
+                    require_once ("./class/centre.php");
+
+                    $reqCentre = new Centre();
+                    $response = $reqCentre->Read();
+                    sendResponse($response);
+
+                } else {
+                    throw new Exception("Vous n'avez pas renseigné le numéro de centre");
+                }
+                break;
+            case "promo":
+                if (empty ($url[1])) {
+
+                    require_once ("./class/promo.php");
+
+                    $reqPromo = new Promo();
+                    $response = $reqPromo->Read();
+                    sendResponse($response);
+
+                } else {
+                    throw new Exception("Vous n'avez pas renseigné le numéro de promo");
                 }
                 break;
 
