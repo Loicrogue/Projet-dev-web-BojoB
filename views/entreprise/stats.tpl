@@ -13,5 +13,5 @@
     <div class="chart"><canvas id="secteur"></canvas></div>
     <div class="chart"><canvas id="ville"></canvas></div>
 </div>
-<div class="chart"><canvas id="candidature"></canvas></div>
+
 {/block}

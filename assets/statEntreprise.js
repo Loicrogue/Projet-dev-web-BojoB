@@ -1,31 +1,26 @@
 let pieCanvas = [
     document.getElementById('secteur'),
-    document.getElementById('ville'),
-    document.getElementById('candidature')
+    document.getElementById('ville')
 ];
 
 let dataStat = [
-    [],
     [],
     []
 ];
 
 let nom = [
     [],
-    [],
     []
 ];
 
 let title = [
     'Secteurs dactivités des entreprises',
-    'Présence des entreprises par ville',
-    'Entreprises ayant les annonces les plus sollicités'
+    'Présence des entreprises par ville'
 ];
 
 let label = [
     '',
-    '',
-    '',
+    ''
 ];
 
 let color = [
@@ -58,15 +53,19 @@ function statSecteur() {
             .then(data => {
 
 
-                let somme = 0;
+                // let somme = 0;
+                // data.forEach(element => {
+                //     somme = somme + parseInt(element["COUNT(secteur.activite)"]);
+                // });
+
+                // data.forEach(item => {
+                //     pourcentage(item.activite, item["COUNT(secteur.activite)"], somme);
+                // });
+
                 data.forEach(element => {
-                    somme = somme + parseInt(element["COUNT(secteur.activite)"]);
+                    nom[0].push(element.activite);
+                    dataStat[0].push(element['COUNT(secteur.activite)']);
                 });
-
-                data.forEach(item => {
-                    pourcentage(item.activite, item["COUNT(secteur.activite)"], somme);
-                });
-
                 graph(0);
             })
 
@@ -93,13 +92,9 @@ function statVille() {
             })
             .then(data => {
 
-                let somme = 0;
                 data.forEach(element => {
-                    somme = somme + parseInt(element["COUNT(ville.nom_ville)"]);
-                });
-
-                data.forEach(item => {
-                    pourcentage2(item.nom_ville, item["COUNT(ville.nom_ville)"], somme);
+                    nom[1].push(element.nom_ville);
+                    dataStat[1].push(element['COUNT(ville.nom_ville)']);
                 });
                 graph(1);
             })
@@ -112,45 +107,6 @@ function statVille() {
     }
 };
 
-
-function statCandidature() {
-    try {
-        fetch("https://bojob.fr/api/entreprises/statCandidature", {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
-            },
-        })
-            .then(response => {
-
-                return response.json();
-            })
-            .then(data => {
-
-                let somme = 0;
-                data.forEach(element => {
-                    somme = somme + parseInt(element["nombre_candidature"]);
-                });
-
-                data.forEach(item => {
-                    pourcentage3(item.nom_entreprise, item["nombre_candidature"], somme);
-                });
-
-
-                data.forEach(element => {
-                    nom[2].push(element["promo"]);
-                    dataStat[2].push(element["count(prend.ID_stage)"]);
-                });
-                graph(2);
-            })
-
-            .catch(error => {
-                console.error('Erreur de requête fetch:', error);
-            });
-    } catch (error) {
-        console.error('Erreur:', error);
-    }
-};
 
 function graph(i) {
     new Chart(pieCanvas[i], {
@@ -188,4 +144,3 @@ function graph(i) {
 
 statSecteur()
 statVille()
-statCandidature()    
