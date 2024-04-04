@@ -9,6 +9,7 @@ nav {
     justify-content: space-between;
     border-bottom: 0.08em solid #000000;
     height: fit-content;
+
 }
 
 nav a:first-child, nav a:first-child+a, nav a:last-child{
@@ -146,6 +147,8 @@ h1{
 
     margin-left: auto;
     margin-right: auto;
+    margin-top: 6em;
+    margin-bottom: 5em;
     font-size: 6vw;
 
     text-align: center;
