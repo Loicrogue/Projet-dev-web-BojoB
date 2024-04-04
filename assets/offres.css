@@ -133,12 +133,13 @@ label{
 
   .add-job{ /*Bouton ajouter*/
     display: flex;
-    width: 90%;
-    justify-content: end;
+    width: 100%;
+    justify-content: center;
     margin-right: 10px;
 }
 
-#Ajouter{
+
+/* #Ajouter{
     margin:  20px 10px;
     height: 35px;
     border-radius: 20px;
@@ -148,7 +149,7 @@ label{
     border: none;
     outline: 2px solid #000000;
     padding: 0px 20px;
-}
+} */
 
   /* Media queries */
 
@@ -211,9 +212,9 @@ label{
         width: 6vw;
     }
 
-    #Ajouter{
+    /* #Ajouter{
         font-size: 2.2vw;
-    }
+    } */
 
 }
 
@@ -292,6 +293,7 @@ label{
         padding: 1.5em;
         width: 70%;
         margin-top:5%;
+        box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
     }
       
     .haut{
@@ -370,7 +372,21 @@ label{
         width: 1.5vw;
     }
 
-    #Ajouter {
+    
+    /* #Ajouter {
         font-size: 1.3vw;
+    } */
+
+    .bodybtn {
+        background-color: white;
+        border-radius: 20px;
+        font-size: 15px;
+        width: 30%;
+        min-width: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top:1.5vw;
+        margin-bottom: 3vw;
+        box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
     }
 }

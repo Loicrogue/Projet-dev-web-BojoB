@@ -50,7 +50,7 @@ let color = [
 
 function statCompetence() {
   try {
-      fetch("http://bojob.fr/api/offres/statCompetence", {
+      fetch("https://bojob.fr/api/offres/statCompetence", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -58,29 +58,29 @@ function statCompetence() {
       })
           .then(response => {
 
-              return response.json();
-          })
-          .then(data => {
+        return response.json();
+      })
+      .then(data => {
 
-            data.forEach(element => {
-              nom[0].push(element["competence"]);
-              dataStat[0].push(element["count(d.ID_competence)"]);
-            });
-            graph(0);
-          })
+        data.forEach(element => {
+          nom[0].push(element["competence"]);
+          dataStat[0].push(element["count(d.ID_competence)"]);
+        });
+        graph(0);
+      })
 
-          .catch(error => {
-              console.error('Erreur de requête fetch:', error);
-          });
+      .catch(error => {
+        console.error('Erreur de requête fetch:', error);
+      });
   } catch (error) {
-      console.error('Erreur:', error);
+    console.error('Erreur:', error);
   }
 };
 
 
 function statLocality() {
   try {
-      fetch("http://bojob.fr/api/offres/statLocality", {
+      fetch("https://bojob.fr/api/offres/statLocality", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -88,29 +88,29 @@ function statLocality() {
       })
           .then(response => {
 
-              return response.json();
-          })
-          .then(data => {
+        return response.json();
+      })
+      .then(data => {
 
-            data.forEach(element => {
-              nom[1].push(element["nom_ville"]);
-              dataStat[1].push(element["count(l.ID_stage)"]);
-            });
-            graph(1);
-          })
+        data.forEach(element => {
+          nom[1].push(element["nom_ville"]);
+          dataStat[1].push(element["count(l.ID_stage)"]);
+        });
+        graph(1);
+      })
 
-          .catch(error => {
-              console.error('Erreur de requête fetch:', error);
-          });
+      .catch(error => {
+        console.error('Erreur de requête fetch:', error);
+      });
   } catch (error) {
-      console.error('Erreur:', error);
+    console.error('Erreur:', error);
   }
 };
 
 
 function statPromotion() {
   try {
-      fetch("http://bojob.fr/api/offres/statPromotion", {
+      fetch("https://bojob.fr/api/offres/statPromotion", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -118,29 +118,29 @@ function statPromotion() {
       })
           .then(response => {
 
-              return response.json();
-          })
-          .then(data => {
+        return response.json();
+      })
+      .then(data => {
 
-            data.forEach(element => {
-              nom[2].push(element["promo"]);
-              dataStat[2].push(element["count(prend.ID_stage)"]);
-            });
-            graph(2);
-          })
+        data.forEach(element => {
+          nom[2].push(element["promo"]);
+          dataStat[2].push(element["count(prend.ID_stage)"]);
+        });
+        graph(2);
+      })
 
-          .catch(error => {
-              console.error('Erreur de requête fetch:', error);
-          });
+      .catch(error => {
+        console.error('Erreur de requête fetch:', error);
+      });
   } catch (error) {
-      console.error('Erreur:', error);
+    console.error('Erreur:', error);
   }
 };
 
 
 function statDuration() {
   try {
-      fetch("http://bojob.fr/api/offres/statDuration", {
+      fetch("https://bojob.fr/api/offres/statDuration", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -148,32 +148,32 @@ function statDuration() {
       })
           .then(response => {
 
-              return response.json();
-          })
-          .then(data => {
-              nom[3].push(['Moins d\'un mois']);
-              nom[3].push(['Entre 1 et 2 mois']);
-              nom[3].push(['Entre 2 et 3 mois']);
-              nom[3].push(['Plus de 3 mois']);
-              
-              dataStat[3].push(data[0]["moins_un"]);
-              dataStat[3].push(data[0]["un_a_deux"]);
-              dataStat[3].push(data[0]["deux_a_trois"]);
-              dataStat[3].push(data[0]["plus_trois"]);
-            graph(3);
-          })
+        return response.json();
+      })
+      .then(data => {
+        nom[3].push(['Moins d\'un mois']);
+        nom[3].push(['Entre 1 et 2 mois']);
+        nom[3].push(['Entre 2 et 3 mois']);
+        nom[3].push(['Plus de 3 mois']);
 
-          .catch(error => {
-              console.error('Erreur de requête fetch:', error);
-          });
+        dataStat[3].push(data[0]["moins_un"]);
+        dataStat[3].push(data[0]["un_a_deux"]);
+        dataStat[3].push(data[0]["deux_a_trois"]);
+        dataStat[3].push(data[0]["plus_trois"]);
+        graph(3);
+      })
+
+      .catch(error => {
+        console.error('Erreur de requête fetch:', error);
+      });
   } catch (error) {
-      console.error('Erreur:', error);
+    console.error('Erreur:', error);
   }
 };
 
 function statWishJob() {
   try {
-      fetch("http://bojob.fr/api/offres/statWishJob", {
+      fetch("https://bojob.fr/api/offres/statWishJob", {
           method: "GET",
           headers: {
               "Content-Type": "application/json"
@@ -181,29 +181,29 @@ function statWishJob() {
       })
           .then(response => {
 
-              return response.json();
-          })
-          .then(data => {
-            let IDBox = ['p-eme','d-eme','t-eme'];
-            let i = 0;
-            data.forEach(element => {
-              document.getElementById(IDBox[i]).innerHTML = element["nom_stage"]
-              console.log(element["nom_stage"]);
-              console.log(element["nb"]);
-              i++;
-            });
-          })
+        return response.json();
+      })
+      .then(data => {
+        let IDBox = ['p-eme', 'd-eme', 't-eme'];
+        let i = 0;
+        data.forEach(element => {
+          document.getElementById(IDBox[i]).innerHTML = element["nom_stage"]
+          console.log(element["nom_stage"]);
+          console.log(element["nb"]);
+          i++;
+        });
+      })
 
-          .catch(error => {
-              console.error('Erreur de requête fetch:', error);
-          });
+      .catch(error => {
+        console.error('Erreur de requête fetch:', error);
+      });
   } catch (error) {
-      console.error('Erreur:', error);
+    console.error('Erreur:', error);
   }
 };
 
 
-function graph(i){
+function graph(i) {
   new Chart(pieCanvas[i], {
     type: 'pie',
     data: {
@@ -212,7 +212,7 @@ function graph(i){
         label: label[i],
         data: dataStat[i],
         backgroundColor: color,
-        hoverOffset:40
+        hoverOffset: 40
       }]
     },
     options: {
@@ -220,13 +220,13 @@ function graph(i){
       plugins: {
         title: {
           display: true,
-          text:title[i],
+          text: title[i],
           font: {
             size: 28
           }
         },
-        legend:{
-          labels:{
+        legend: {
+          labels: {
             font: {
               size: 18
             }

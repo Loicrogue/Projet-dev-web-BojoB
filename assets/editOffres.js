@@ -1,9 +1,16 @@
-let type_utilisateur = localStorage.getItem("type_utilisateur");
-let jobID = 1;
-let apiUrl = 'https://bojob.fr/api/candidatures/read?ID_stage=';
-postuleJob(localStorage.getItem("idStage"));
+//let type_utilisateur = localStorage.getItem("type_utilisateur");
 
-document.getElementById("toggleButton").addEventListener("click", function(event) {
+let apiUrl = 'https://bojob.fr/api/candidatures/read?ID_stage=';
+//postuleJob(localStorage.getItem("idStage"));
+let id = localStorage.getItem("idStage");
+let mode = localStorage.getItem("mode");
+
+//alert(mode)
+
+
+modifOffre(mode, id);
+
+document.getElementById("toggleButton").addEventListener("click", function (event) {
   event.preventDefault(); // Empêcher le rechargement de la page
   toggleMenu();
 });
@@ -13,80 +20,138 @@ function toggleMenu() {
   menu.style.display = (menu.style.display === "block") ? "none" : "block";
 }
 
+
+//////////////////////////////////////////
+
 function annuler() {
   window.location.href = "/offres";
 };
 
-function postuleJob(id) {
+
+///////////////////////////////////////////
+
+
+function modifOffre(mode, id) { // modes : edit | add
+  if (mode == "add") {
+    console.log("Entering creator mod");
+
+  }
+  else if (mode == "edit") {
+    console.log("Entering editor mod " + id);
+    FillInputsOffre(id);
+  }
+  else {
+    console.log("Error : No mode selected");
+  }
+}
+
+
+
+
+
+function FillInputsOffre(id) {
   apiUrl = apiUrl + id;
-  console.log('https://bojob.fr/api/candidatures/read?ID_stage='+id)
-  fetch('https://bojob.fr/api/candidatures/read?ID_stage='+id)
+  console.log('https://bojob.fr/api/offres/read?ID_stage='+id)
+  fetch('https://bojob.fr/api/offres/read?ID_stage='+id)
     .then((response) => {
       return response.json();
     })
     .then((data) => {
-      try {
-        jobID = data[id].ID_stage;
-        console.log(id);
-        console.log(jobID);
-        document.getElementById("nomstage").textContent = data[id].nom_stage;
-        document.getElementById("nomentreprise").textContent = data[id].nom_entreprise;
-        document.getElementById("description").textContent = data[id].description_;
-      } catch (error) {
-        return;
+      jobID = data[id].ID_stage;
+      //alert(jobID);
+      
+      document.getElementById("nomOffre").value = data[id].nom_stage;
+      document.getElementById("nomEntreprise").value = data[id].nom_entreprise;
+      document.getElementById("description").innerText = data[id].description_;
+      document.getElementById("salaire").value = data[id].salaire;
+
+      switch(data[id].promo) {
+        case 'A1 informatique':
+          document.getElementById("A1I").checked = data[id].promo;
+          break;
+        case 'A2 informatique':
+          document.getElementById("A2I").checked = data[id].promo;
+          break;
+        case 'A1 BTP':
+          document.getElementById("A1B").checked = data[id].promo;
+          break;
+        case 'A2 BTP':
+          document.getElementById("A2B").checked = data[id].promo;
+          break;
+        case 'A3 BTP':
+          document.getElementById("A3B").checked = data[id].promo;
+          break;
       }
     });
 }
 
 
-//const form = document.querySelector("form");
-    // moi
-  
-    document.addEventListener("DOMContentLoaded", function () {
-      const form = document.querySelector("form");
-      //
-  
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        const description = form.querySelector("textarea").value;
-        const CV = "CV_test.pdf";
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.querySelector("form");
 
-    
-        sendPostule(description, CV);
-      });
+  if (localStorage.getItem("editOffreMode") == "edit") {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
+      const nom = form.querySelector("input[name='nom']").value;
+      const prenom = form.querySelector("input[name='prenom']").value;
+      const age = form.querySelector("input[name='age']").value;
+      const mail = form.querySelector("input[type='email']").value;
+      const password = form.querySelector("input[type='password']").value;
+      const description_ = form.querySelector("textarea[name='description_']").value;
+      const cheminImg = "random";
+      //const promo = form.querySelector("input[name='promo']").value;
+      const ID_promo = form.querySelector("input[name='promotion']").value;
+      const ID_utilisateur = OffreID;//IDSelect;
+      // console.log("aaaaa :", type_utilisateur);
+      //console.log(type_utilisateur, age, nom, description_);
+      console.log(age);
+      //alert(login, password);      
+      sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
     });
-
-
-
-function sendPostule(lettreMotivation, CV) {
-  try {
-    //console.log("post");
-    fetch("https://bojob.fr/api/candidatures/postuler", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-
-        ID_utilisateur: 1,
-        ID_stage: 8,
-        CV: CV,
-        lettreMotivation: lettreMotivation,
-        date: "2020-02-02"
-      }),
-    })
-      .then(response => {
-        console.log(response);
-        if (!response.ok) {
-          throw new Error(`Erreur: ${response.status}`);
-        }
-        return response.text(); // Retourne la promesse du texte de la réponse
-      })
-      .then(text => {
-        //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
-      })
-
-  } catch (e) {
-    console.error(e);
   }
-}
+});
+
+
+
+
+
+// ajout 
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.querySelector("form");
+
+  if (localStorage.getItem("editOffreMode") == "add") {
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
+      const nom = form.querySelector("input[name='nom']").value;
+      const prenom = form.querySelector("input[name='prenom']").value;
+      const age = form.querySelector("input[name='age']").value;
+      const mail = form.querySelector("input[type='email']").value;
+      const password = form.querySelector("input[type='password']").value;
+      const description_ = form.querySelector("textarea[name='description_']").value;
+      const cheminImg = "testrandom.jpg";
+      const login = "random ta capte";
+      const ID_promo = form.querySelector("input[name='promotion']").value;
+
+      let apiUrlCreate;
+
+      if (type_utilisateur == 0) {
+        apiUrlCreate = "https://bojob.fr/api/Offres/createEtudiant"
+      }
+      else if (type_utilisateur == 1) {
+        apiUrlCreate = "https://bojob.fr/api/Offres/createPilote"
+      }
+
+      create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
+    });
+  }
+});
+
+

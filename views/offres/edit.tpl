@@ -10,14 +10,14 @@
     <div class="cont">
 
       <div class="haut">
-        <input type="text" placeholder="Nom de l\'offre*">
-        <input type="text" placeholder="Nom de l\'entreprise*">
+        <input type="text" id="nomOffre" placeholder="Nom de l'offre*">
+        <input type="text" id="nomEntreprise" placeholder="Nom de l'entreprise*">
       </div>
 
       <label for="description">Description du poste*</label>
       <textarea rows="6" type="text" id="description"></textarea>
 
-      <label for="flag">Bannière</label>
+      <label id="baniere" for="flag">Bannière</label>
       <input type="file" id="flag">
 
       <label>Promotion voulue*</label>
