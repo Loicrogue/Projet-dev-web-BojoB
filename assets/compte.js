@@ -391,7 +391,7 @@ else if (window.location.pathname == "/compte/edit") {
   document.addEventListener("DOMContentLoaded", function () {
     const form = document.querySelector("form");
 
-
+    if (localStorage.getItem("editCompteMode") == "edit") {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -412,18 +412,18 @@ else if (window.location.pathname == "/compte/edit") {
       //alert(login, password);      
       sendData(ID_utilisateur, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
     });
-
+  }
     document.getElementById("annuler").addEventListener("click", (event) => {
       console.log("annuler");
       window.location.href = "/compte";
     });
 
 
-
     document.getElementById("supprimer").addEventListener("click", (event) => {
 
       if (window.confirm("Voulez-vous vraiment supprimer cette entreprise ?")) {
         supprimer();
+        window.location.href = "/compte";
         // console.log("AAAAAAAAAAAAA", CompteID);
       }
     }
@@ -470,7 +470,7 @@ else if (window.location.pathname == "/compte/edit") {
         })
         .then(text => {
 
-          //window.location.replace("/compte");
+          window.location.replace("/compte");
         })
 
     } catch (e) {
@@ -550,7 +550,7 @@ function create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, passwor
       })
       .then(text => {
 
-        //window.location.replace("/Projet_/Projet-dev-web/rechercher_compte.php");
+        window.location.href = "/compte";
       })
 
   } catch (e) {
@@ -577,10 +577,10 @@ function supprimer() {
         if (!response.ok) {
           throw new Error(`Erreur: ${response.status}`);
         }
-        //window.location.href = "/Projet_/Projet-dev-web/rechercher_compte.php";
         return response.text(); // Retourne la promesse du texte de la réponse
       })
       .then(text => {
+        window.location.href = "/compte";
         //console.log(text); // Affiche le texte reçu de la réponse
 
       });
