@@ -34,6 +34,7 @@ function annuler() {
 function modifOffre(mode, id) { // modes : edit | add
   if (mode == "add") {
     console.log("Entering creator mod");
+    AddOffre();
 
   }
   else if (mode == "edit") {
@@ -42,6 +43,7 @@ function modifOffre(mode, id) { // modes : edit | add
   }
   else {
     console.log("Error : No mode selected");
+
   }
 }
 
@@ -123,9 +125,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-function sendModif() {
-
-}
 
 function sendModif(id_stage, nomOffre, description, salaire, idPromo) {
 
@@ -162,8 +161,6 @@ function sendModif(id_stage, nomOffre, description, salaire, idPromo) {
 }
 
 
-
-
 async function selectIdPromo(promo) {
   try {
     const response = await fetch(`https://bojob.fr/api/promos/read?promo=${encodeURIComponent(promo)}`);
@@ -186,32 +183,6 @@ async function selectIdPromo(promo) {
 
 
 
-/*
-function postuleJob(id) {
-  apiUrl = apiUrl + id;
-  console.log('https://bojob.fr/api/candidatures/read?ID_stage='+id)
-  fetch('https://bojob.fr/api/candidatures/read?ID_stage='+id)
-    .then((response) => {
-      return response.json();
-    })
-    .then((data) => {
-      try {
-        jobID = data[id].ID_stage;
-        console.log(id);
-        console.log(jobID);
-        document.getElementById("nomstage").textContent = data[id].nom_stage;
-        document.getElementById("nomentreprise").textContent = data[id].nom_entreprise;
-        document.getElementById("description").textContent = data[id].description_;
-      } catch (error) {
-        return;
-      }
-    });
-}*/
-
-
-
-
-
 // ajout 
 
 
@@ -219,7 +190,7 @@ function postuleJob(id) {
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.querySelector("form");
 
-  if (localStorage.getItem("editOffreMode") == "add") {
+  if (mode == "add") {
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();

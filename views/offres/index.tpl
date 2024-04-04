@@ -14,7 +14,7 @@
       </div>
     </form>
     <div class="add-job">
-      <button id="Ajouter" onclick="" class="bodybtn">Ajouter une offre</button>
+      <button id="Ajouter" onclick="AjouterOffre()" class="bodybtn">Ajouter une offre</button>
       <button id="Stats" class="bodybtn">Voir les statistiques</button>
     </div>
     <div id="cadre"></div>
