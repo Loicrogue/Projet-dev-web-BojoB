@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Mar 20, 2024 at 10:19 PM
--- Server version: 5.7.37-log
--- PHP Version: 8.2.16
+-- Hôte : 127.0.0.1
+-- Généré le : ven. 05 avr. 2024 à 00:03
+-- Version du serveur : 10.4.32-MariaDB
+-- Version de PHP : 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,27 +18,27 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `bojob`
+-- Base de données : `bojob`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `candidature`
+-- Structure de la table `candidature`
 --
 
 CREATE TABLE `candidature` (
   `ID_candidature` int(11) NOT NULL,
-  `CV` text,
-  `lettre_motivation` text,
+  `CV` text DEFAULT NULL,
+  `lettre_motivation` text DEFAULT NULL,
   `date_candidature` date DEFAULT NULL,
   `etat` int(11) DEFAULT NULL,
   `ID_stage` int(11) NOT NULL,
   `ID_utilisateur` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `candidature`
+-- Déchargement des données de la table `candidature`
 --
 
 INSERT INTO `candidature` (`ID_candidature`, `CV`, `lettre_motivation`, `date_candidature`, `etat`, `ID_stage`, `ID_utilisateur`) VALUES
@@ -56,16 +56,16 @@ INSERT INTO `candidature` (`ID_candidature`, `CV`, `lettre_motivation`, `date_ca
 -- --------------------------------------------------------
 
 --
--- Table structure for table `competence`
+-- Structure de la table `competence`
 --
 
 CREATE TABLE `competence` (
   `ID_competence` int(11) NOT NULL,
   `competence` varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `competence`
+-- Déchargement des données de la table `competence`
 --
 
 INSERT INTO `competence` (`ID_competence`, `competence`) VALUES
@@ -83,37 +83,37 @@ INSERT INTO `competence` (`ID_competence`, `competence`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `demande`
+-- Structure de la table `demande`
 --
 
 CREATE TABLE `demande` (
   `ID_stage` int(11) NOT NULL,
   `ID_competence` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `demande`
+-- Déchargement des données de la table `demande`
 --
 
 INSERT INTO `demande` (`ID_stage`, `ID_competence`) VALUES
 (1, 1),
-(4, 1),
-(10, 1),
 (2, 2),
+(2, 9),
 (3, 3),
+(4, 1),
 (4, 4),
-(10, 5),
+(5, 8),
+(6, 9),
+(7, 10),
 (8, 6),
 (9, 7),
-(5, 8),
-(2, 9),
-(6, 9),
-(7, 10);
+(10, 1),
+(10, 5);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `entreprise`
+-- Structure de la table `entreprise`
 --
 
 CREATE TABLE `entreprise` (
@@ -129,14 +129,14 @@ CREATE TABLE `entreprise` (
   `description_` varchar(200) DEFAULT NULL,
   `chemin_logo` varchar(100) DEFAULT NULL,
   `chemin_banniere` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `entreprise`
+-- Déchargement des données de la table `entreprise`
 --
 
 INSERT INTO `entreprise` (`ID_entreprise`, `nom_entreprise`, `mail`, `Web`, `nb_collab`, `date_creation`, `age_moyen`, `CA`, `etat`, `description_`, `chemin_logo`, `chemin_banniere`) VALUES
-(1, 'Acme Corp', 'acme@mail.com', 'www.acmecorp.com', 200, '2000-10-15', 35.20, 5000000.00, 1, 'Une entreprise innovante dans le domaine de la technologie.', 'cesi', 'cesi_lyon'),
+(1, 'Acme Corp', 'acme@mail.com', 'www.acmecorp.com', 200, '0000-00-00', 35.20, 5000000.00, 1, 'Une entreprise innovante dans le domaine de la technologie.', 'cesi', 'cesi_lyon'),
 (2, 'Finance Pro', 'financepro@mail.com', 'www.financepro.com', 120, '2010-05-20', 28.70, 3000000.00, 1, 'Une entreprise leader dans le secteur financier.', 'logo_financepro.png', 'banniere_financepro.png'),
 (3, 'Eco Green Solutions', 'ecogreen@mail.com', 'www.ecogreensolutions.com', 50, '2015-08-12', 22.50, 800000.00, 1, 'Spécialisée dans les solutions écologiques et durables.', 'logo_ecogreen.png', 'banniere_ecogreen.png'),
 (4, 'Global Motors', 'globalmotors@mail.com', 'www.globalmotors.com', 300, '1995-03-03', 40.00, 10000000.00, 1, 'Fabricant mondial de véhicules de haute qualité.', 'logo_globalmotors.png', 'banniere_globalmotors.png'),
@@ -150,7 +150,7 @@ INSERT INTO `entreprise` (`ID_entreprise`, `nom_entreprise`, `mail`, `Web`, `nb_
 -- --------------------------------------------------------
 
 --
--- Table structure for table `evaluation`
+-- Structure de la table `evaluation`
 --
 
 CREATE TABLE `evaluation` (
@@ -158,10 +158,10 @@ CREATE TABLE `evaluation` (
   `note` decimal(15,2) DEFAULT NULL,
   `ID_entreprise` int(11) NOT NULL,
   `ID_utilisateur` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `evaluation`
+-- Déchargement des données de la table `evaluation`
 --
 
 INSERT INTO `evaluation` (`ID_evaluation`, `note`, `ID_entreprise`, `ID_utilisateur`) VALUES
@@ -179,17 +179,17 @@ INSERT INTO `evaluation` (`ID_evaluation`, `note`, `ID_entreprise`, `ID_utilisat
 -- --------------------------------------------------------
 
 --
--- Table structure for table `favori`
+-- Structure de la table `favori`
 --
 
 CREATE TABLE `favori` (
   `ID_favori` int(11) NOT NULL,
   `ID_stage` int(11) NOT NULL,
   `ID_utilisateur` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `favori`
+-- Déchargement des données de la table `favori`
 --
 
 INSERT INTO `favori` (`ID_favori`, `ID_stage`, `ID_utilisateur`) VALUES
@@ -209,91 +209,91 @@ INSERT INTO `favori` (`ID_favori`, `ID_stage`, `ID_utilisateur`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `gere`
+-- Structure de la table `gere`
 --
 
 CREATE TABLE `gere` (
   `ID_utilisateur` int(11) NOT NULL,
   `ID_promo` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `gere`
+-- Déchargement des données de la table `gere`
 --
 
 INSERT INTO `gere` (`ID_utilisateur`, `ID_promo`) VALUES
 (2, 1),
-(11, 1),
 (3, 2),
-(12, 2),
 (5, 3),
-(14, 3),
 (6, 4),
-(17, 4),
 (9, 5),
+(11, 1),
+(12, 2),
+(14, 3),
+(17, 4),
 (18, 5);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `lieu`
+-- Structure de la table `lieu`
 --
 
 CREATE TABLE `lieu` (
   `ID_ville` int(11) NOT NULL,
   `ID_stage` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `lieu`
+-- Déchargement des données de la table `lieu`
 --
 
 INSERT INTO `lieu` (`ID_ville`, `ID_stage`) VALUES
-(13, 1),
-(14, 1),
-(13, 2),
-(15, 3),
-(25, 4),
-(3, 5),
 (1, 6),
 (1, 7),
+(3, 5),
 (4, 8),
-(21, 8),
 (9, 9),
+(13, 1),
+(13, 2),
+(14, 1),
+(15, 3),
+(21, 8),
+(25, 4),
 (28, 10),
 (30, 10);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `localise`
+-- Structure de la table `localise`
 --
 
 CREATE TABLE `localise` (
   `ID_entreprise` int(11) NOT NULL,
   `ID_ville` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `localise`
+-- Déchargement des données de la table `localise`
 --
 
 INSERT INTO `localise` (`ID_entreprise`, `ID_ville`) VALUES
 (1, 1),
 (2, 2),
-(9, 3),
-(6, 5),
-(10, 6),
-(7, 10),
-(4, 12),
 (3, 17),
+(4, 12),
+(5, 29),
+(6, 5),
+(7, 10),
 (8, 22),
-(5, 29);
+(9, 3),
+(10, 6);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `offre_stage`
+-- Structure de la table `offre_stage`
 --
 
 CREATE TABLE `offre_stage` (
@@ -306,10 +306,10 @@ CREATE TABLE `offre_stage` (
   `description_` varchar(200) DEFAULT NULL,
   `cehmin_banniere` varchar(100) DEFAULT NULL,
   `ID_entreprise` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `offre_stage`
+-- Déchargement des données de la table `offre_stage`
 --
 
 INSERT INTO `offre_stage` (`ID_stage`, `nom_stage`, `place_etudiant`, `date_debut`, `date_fin`, `salaire`, `description_`, `cehmin_banniere`, `ID_entreprise`) VALUES
@@ -327,76 +327,76 @@ INSERT INTO `offre_stage` (`ID_stage`, `nom_stage`, `place_etudiant`, `date_debu
 -- --------------------------------------------------------
 
 --
--- Table structure for table `possede`
+-- Structure de la table `possede`
 --
 
 CREATE TABLE `possede` (
   `ID_entreprise` int(11) NOT NULL,
   `ID_secteur` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `possede`
+-- Déchargement des données de la table `possede`
 --
 
 INSERT INTO `possede` (`ID_entreprise`, `ID_secteur`) VALUES
 (1, 1),
-(10, 1),
 (1, 2),
 (2, 2),
 (3, 3),
 (4, 4),
-(9, 4),
+(4, 8),
 (5, 5),
-(9, 5),
 (6, 6),
 (7, 7),
-(4, 8),
-(8, 8);
+(8, 8),
+(9, 4),
+(9, 5),
+(10, 1);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `prend`
+-- Structure de la table `prend`
 --
 
 CREATE TABLE `prend` (
   `ID_stage` int(11) NOT NULL,
-  `ID_competence` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `ID_promo` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `prend`
+-- Déchargement des données de la table `prend`
 --
 
-INSERT INTO `prend` (`ID_stage`, `ID_competence`) VALUES
+INSERT INTO `prend` (`ID_stage`, `ID_promo`) VALUES
 (1, 1),
-(7, 1),
-(8, 1),
 (2, 2),
-(5, 2),
 (2, 3),
-(5, 3),
 (3, 4),
-(6, 4),
-(10, 4),
 (4, 5),
+(5, 2),
+(5, 3),
+(6, 4),
+(7, 1),
 (7, 5),
-(9, 5);
+(8, 1),
+(9, 5),
+(10, 4);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `promo`
+-- Structure de la table `promo`
 --
 
 CREATE TABLE `promo` (
   `ID_promo` int(11) NOT NULL,
   `promo` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `promo`
+-- Déchargement des données de la table `promo`
 --
 
 INSERT INTO `promo` (`ID_promo`, `promo`) VALUES
@@ -409,16 +409,16 @@ INSERT INTO `promo` (`ID_promo`, `promo`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `secteur`
+-- Structure de la table `secteur`
 --
 
 CREATE TABLE `secteur` (
   `ID_secteur` int(11) NOT NULL,
   `activite` varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `secteur`
+-- Déchargement des données de la table `secteur`
 --
 
 INSERT INTO `secteur` (`ID_secteur`, `activite`) VALUES
@@ -434,16 +434,16 @@ INSERT INTO `secteur` (`ID_secteur`, `activite`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `situe`
+-- Structure de la table `situe`
 --
 
 CREATE TABLE `situe` (
   `ID_ville` int(11) NOT NULL,
   `ID_promo` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `situe`
+-- Déchargement des données de la table `situe`
 --
 
 INSERT INTO `situe` (`ID_ville`, `ID_promo`) VALUES
@@ -456,12 +456,12 @@ INSERT INTO `situe` (`ID_ville`, `ID_promo`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `utilisateur`
+-- Structure de la table `utilisateur`
 --
 
 CREATE TABLE `utilisateur` (
   `ID_utilisateur` int(11) NOT NULL,
-  `login` varchar(50) DEFAULT NULL,
+  `login_` varchar(50) DEFAULT NULL,
   `Mot_de_passe` varchar(50) DEFAULT NULL,
   `prenom` varchar(50) DEFAULT NULL,
   `nom` varchar(50) DEFAULT NULL,
@@ -470,13 +470,13 @@ CREATE TABLE `utilisateur` (
   `chemin_img` varchar(100) DEFAULT NULL,
   `type_utilisateur` int(11) DEFAULT NULL,
   `ID_promo` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `utilisateur`
+-- Déchargement des données de la table `utilisateur`
 --
 
-INSERT INTO `utilisateur` (`ID_utilisateur`, `login`, `Mot_de_passe`, `prenom`, `nom`, `mail`, `description_`, `chemin_img`, `type_utilisateur`, `ID_promo`) VALUES
+INSERT INTO `utilisateur` (`ID_utilisateur`, `login_`, `Mot_de_passe`, `prenom`, `nom`, `mail`, `description_`, `chemin_img`, `type_utilisateur`, `ID_promo`) VALUES
 (1, 'john_doe', 'password123', 'John', 'Doe', 'john.doe@mail.com', 'Passionné par la programmation.', 'john_img.png', 0, 1),
 (2, 'jane_smith', 'pass123', 'Jane', 'Smith', 'jane.smith@mail.com', 'Étudiante en finance avec une passion pour l analyse des marchés.', 'jane_img.png', 1, NULL),
 (3, 'tech_guru', 'techpass', 'Tech', 'Guru', 'tech.guru@mail.com', 'Expert en technologies émergentes et innovation.', 'tech_img.png', 2, NULL),
@@ -501,17 +501,17 @@ INSERT INTO `utilisateur` (`ID_utilisateur`, `login`, `Mot_de_passe`, `prenom`, 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ville`
+-- Structure de la table `ville`
 --
 
 CREATE TABLE `ville` (
   `ID_ville` int(11) NOT NULL,
   `nom_ville` varchar(50) DEFAULT NULL,
   `adresse` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Dumping data for table `ville`
+-- Déchargement des données de la table `ville`
 --
 
 INSERT INTO `ville` (`ID_ville`, `nom_ville`, `adresse`) VALUES
@@ -547,11 +547,11 @@ INSERT INTO `ville` (`ID_ville`, `nom_ville`, `adresse`) VALUES
 (30, 'Mulhouse', '30 Avenue des Tissus');
 
 --
--- Indexes for dumped tables
+-- Index pour les tables déchargées
 --
 
 --
--- Indexes for table `candidature`
+-- Index pour la table `candidature`
 --
 ALTER TABLE `candidature`
   ADD PRIMARY KEY (`ID_candidature`),
@@ -559,26 +559,26 @@ ALTER TABLE `candidature`
   ADD KEY `ID_utilisateur` (`ID_utilisateur`);
 
 --
--- Indexes for table `competence`
+-- Index pour la table `competence`
 --
 ALTER TABLE `competence`
   ADD PRIMARY KEY (`ID_competence`);
 
 --
--- Indexes for table `demande`
+-- Index pour la table `demande`
 --
 ALTER TABLE `demande`
   ADD PRIMARY KEY (`ID_stage`,`ID_competence`),
   ADD KEY `ID_competence` (`ID_competence`);
 
 --
--- Indexes for table `entreprise`
+-- Index pour la table `entreprise`
 --
 ALTER TABLE `entreprise`
   ADD PRIMARY KEY (`ID_entreprise`);
 
 --
--- Indexes for table `evaluation`
+-- Index pour la table `evaluation`
 --
 ALTER TABLE `evaluation`
   ADD PRIMARY KEY (`ID_evaluation`),
@@ -586,7 +586,7 @@ ALTER TABLE `evaluation`
   ADD KEY `ID_utilisateur` (`ID_utilisateur`);
 
 --
--- Indexes for table `favori`
+-- Index pour la table `favori`
 --
 ALTER TABLE `favori`
   ADD PRIMARY KEY (`ID_favori`),
@@ -594,231 +594,231 @@ ALTER TABLE `favori`
   ADD KEY `ID_utilisateur` (`ID_utilisateur`);
 
 --
--- Indexes for table `gere`
+-- Index pour la table `gere`
 --
 ALTER TABLE `gere`
   ADD PRIMARY KEY (`ID_utilisateur`,`ID_promo`),
   ADD KEY `ID_promo` (`ID_promo`);
 
 --
--- Indexes for table `lieu`
+-- Index pour la table `lieu`
 --
 ALTER TABLE `lieu`
   ADD PRIMARY KEY (`ID_ville`,`ID_stage`),
   ADD KEY `ID_stage` (`ID_stage`);
 
 --
--- Indexes for table `localise`
+-- Index pour la table `localise`
 --
 ALTER TABLE `localise`
   ADD PRIMARY KEY (`ID_entreprise`,`ID_ville`),
   ADD KEY `ID_ville` (`ID_ville`);
 
 --
--- Indexes for table `offre_stage`
+-- Index pour la table `offre_stage`
 --
 ALTER TABLE `offre_stage`
   ADD PRIMARY KEY (`ID_stage`),
   ADD KEY `ID_entreprise` (`ID_entreprise`);
 
 --
--- Indexes for table `possede`
+-- Index pour la table `possede`
 --
 ALTER TABLE `possede`
   ADD PRIMARY KEY (`ID_entreprise`,`ID_secteur`),
   ADD KEY `ID_secteur` (`ID_secteur`);
 
 --
--- Indexes for table `prend`
+-- Index pour la table `prend`
 --
 ALTER TABLE `prend`
-  ADD PRIMARY KEY (`ID_stage`,`ID_competence`),
-  ADD KEY `ID_competence` (`ID_competence`);
+  ADD PRIMARY KEY (`ID_stage`,`ID_promo`),
+  ADD KEY `ID_competence` (`ID_promo`);
 
 --
--- Indexes for table `promo`
+-- Index pour la table `promo`
 --
 ALTER TABLE `promo`
   ADD PRIMARY KEY (`ID_promo`);
 
 --
--- Indexes for table `secteur`
+-- Index pour la table `secteur`
 --
 ALTER TABLE `secteur`
   ADD PRIMARY KEY (`ID_secteur`);
 
 --
--- Indexes for table `situe`
+-- Index pour la table `situe`
 --
 ALTER TABLE `situe`
   ADD PRIMARY KEY (`ID_ville`,`ID_promo`),
   ADD KEY `ID_promo` (`ID_promo`);
 
 --
--- Indexes for table `utilisateur`
+-- Index pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   ADD PRIMARY KEY (`ID_utilisateur`),
   ADD KEY `ID_promo` (`ID_promo`);
 
 --
--- Indexes for table `ville`
+-- Index pour la table `ville`
 --
 ALTER TABLE `ville`
   ADD PRIMARY KEY (`ID_ville`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT pour les tables déchargées
 --
 
 --
--- AUTO_INCREMENT for table `candidature`
+-- AUTO_INCREMENT pour la table `candidature`
 --
 ALTER TABLE `candidature`
   MODIFY `ID_candidature` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `competence`
+-- AUTO_INCREMENT pour la table `competence`
 --
 ALTER TABLE `competence`
   MODIFY `ID_competence` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `demande`
+-- AUTO_INCREMENT pour la table `demande`
 --
 ALTER TABLE `demande`
   MODIFY `ID_stage` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `entreprise`
+-- AUTO_INCREMENT pour la table `entreprise`
 --
 ALTER TABLE `entreprise`
   MODIFY `ID_entreprise` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `evaluation`
+-- AUTO_INCREMENT pour la table `evaluation`
 --
 ALTER TABLE `evaluation`
   MODIFY `ID_evaluation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `favori`
+-- AUTO_INCREMENT pour la table `favori`
 --
 ALTER TABLE `favori`
   MODIFY `ID_favori` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT for table `offre_stage`
+-- AUTO_INCREMENT pour la table `offre_stage`
 --
 ALTER TABLE `offre_stage`
   MODIFY `ID_stage` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
--- AUTO_INCREMENT for table `promo`
+-- AUTO_INCREMENT pour la table `promo`
 --
 ALTER TABLE `promo`
   MODIFY `ID_promo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT for table `secteur`
+-- AUTO_INCREMENT pour la table `secteur`
 --
 ALTER TABLE `secteur`
   MODIFY `ID_secteur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `utilisateur`
+-- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   MODIFY `ID_utilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
--- AUTO_INCREMENT for table `ville`
+-- AUTO_INCREMENT pour la table `ville`
 --
 ALTER TABLE `ville`
   MODIFY `ID_ville` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
--- Constraints for dumped tables
+-- Contraintes pour les tables déchargées
 --
 
 --
--- Constraints for table `candidature`
+-- Contraintes pour la table `candidature`
 --
 ALTER TABLE `candidature`
   ADD CONSTRAINT `candidature_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
   ADD CONSTRAINT `candidature_ibfk_2` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE;
 
 --
--- Constraints for table `demande`
+-- Contraintes pour la table `demande`
 --
 ALTER TABLE `demande`
   ADD CONSTRAINT `demande_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
   ADD CONSTRAINT `demande_ibfk_2` FOREIGN KEY (`ID_competence`) REFERENCES `competence` (`ID_competence`) ON DELETE CASCADE;
 
 --
--- Constraints for table `evaluation`
+-- Contraintes pour la table `evaluation`
 --
 ALTER TABLE `evaluation`
   ADD CONSTRAINT `evaluation_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE,
   ADD CONSTRAINT `evaluation_ibfk_2` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE;
 
 --
--- Constraints for table `favori`
+-- Contraintes pour la table `favori`
 --
 ALTER TABLE `favori`
   ADD CONSTRAINT `favori_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
   ADD CONSTRAINT `favori_ibfk_2` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE;
 
 --
--- Constraints for table `gere`
+-- Contraintes pour la table `gere`
 --
 ALTER TABLE `gere`
   ADD CONSTRAINT `gere_ibfk_1` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE,
   ADD CONSTRAINT `gere_ibfk_2` FOREIGN KEY (`ID_promo`) REFERENCES `promo` (`ID_promo`) ON DELETE CASCADE;
 
 --
--- Constraints for table `lieu`
+-- Contraintes pour la table `lieu`
 --
 ALTER TABLE `lieu`
   ADD CONSTRAINT `lieu_ibfk_1` FOREIGN KEY (`ID_ville`) REFERENCES `ville` (`ID_ville`) ON DELETE CASCADE,
   ADD CONSTRAINT `lieu_ibfk_2` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE;
 
 --
--- Constraints for table `localise`
+-- Contraintes pour la table `localise`
 --
 ALTER TABLE `localise`
   ADD CONSTRAINT `localise_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE,
   ADD CONSTRAINT `localise_ibfk_2` FOREIGN KEY (`ID_ville`) REFERENCES `ville` (`ID_ville`) ON DELETE CASCADE;
 
 --
--- Constraints for table `offre_stage`
+-- Contraintes pour la table `offre_stage`
 --
 ALTER TABLE `offre_stage`
   ADD CONSTRAINT `offre_stage_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE;
 
 --
--- Constraints for table `possede`
+-- Contraintes pour la table `possede`
 --
 ALTER TABLE `possede`
   ADD CONSTRAINT `possede_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE,
   ADD CONSTRAINT `possede_ibfk_2` FOREIGN KEY (`ID_secteur`) REFERENCES `secteur` (`ID_secteur`) ON DELETE CASCADE;
 
 --
--- Constraints for table `prend`
+-- Contraintes pour la table `prend`
 --
 ALTER TABLE `prend`
   ADD CONSTRAINT `prend_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
-  ADD CONSTRAINT `prend_ibfk_2` FOREIGN KEY (`ID_competence`) REFERENCES `competence` (`ID_competence`) ON DELETE CASCADE;
+  ADD CONSTRAINT `prend_ibfk_2` FOREIGN KEY (`ID_promo`) REFERENCES `competence` (`ID_competence`) ON DELETE CASCADE;
 
 --
--- Constraints for table `situe`
+-- Contraintes pour la table `situe`
 --
 ALTER TABLE `situe`
   ADD CONSTRAINT `situe_ibfk_1` FOREIGN KEY (`ID_ville`) REFERENCES `ville` (`ID_ville`) ON DELETE CASCADE,
   ADD CONSTRAINT `situe_ibfk_2` FOREIGN KEY (`ID_promo`) REFERENCES `promo` (`ID_promo`) ON DELETE CASCADE;
 
 --
--- Constraints for table `utilisateur`
+-- Contraintes pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
   ADD CONSTRAINT `utilisateur_ibfk_1` FOREIGN KEY (`ID_promo`) REFERENCES `promo` (`ID_promo`) ON DELETE CASCADE;
