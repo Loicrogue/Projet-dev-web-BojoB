@@ -71,7 +71,7 @@
 
       <div class="btn">
         <button type="submit" class="confirm">Confirmer</button>
-        <button class="cancel">Annuler</button>
+        <button id="cancel" class="cancel">Annuler</button>
       </div>
 
     </div>

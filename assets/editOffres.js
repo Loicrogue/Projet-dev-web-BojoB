@@ -243,3 +243,8 @@ function createOffre(nomOffre, idEntreprise, description, salaire, idPromo) {
     console.error(e);
   }
 }
+
+let retour = document.getElementById("cancel");
+retour.addEventListener('click', function () {
+  window.location.href = "/offres";
+})
