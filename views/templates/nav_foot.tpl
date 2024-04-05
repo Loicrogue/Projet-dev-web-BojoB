@@ -39,12 +39,12 @@
       <a href="/entreprise" class="pc">Trouver une entreprise</a>
       <a href="/offres" class="pc">Trouver un job</a>
       <a href="/compte" class="pc">Gérer un profil</a>
-      <a href="#" class="pc">Offres enregistrés</a>
+      <a href="/wishlist" class="pc">Offres enregistrés</a>
 
       <a href="/entreprise" class="tablette">🔎 Entreprise</a>
       <a href="/offres" class="tablette">🔎 Job</a>
       <a href="/compte" class="tablette">🔎 Profil</a>
-      <a href="#" class="tablette">💾 Offres</a>
+      <a href="/wishlist" class="tablette">💾 Offres</a>
 
       <a href="#"><img src="/images/icons/settings.webp" id="tet" alt="Settings"
           class="rotating-image settings-button"></a>
@@ -54,7 +54,7 @@
       <a href="/entreprise">🔎Entreprise</a>
       <a href="/offres">🔎Job</a>
       <a href="/compte">🔎Profil</a>
-      <a href="#">💾Offres</a>
+      <a href="/wishlist">💾Offres</a>
     </div>
 
     <!-- debut du test -->

@@ -1,16 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
+{extends file="views/templates/nav_foot.tpl"}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="assets/wish.css">
-  <!-- <script src="assets/wish.js"></script> -->
-  <title>Offres enregistrées</title>
+{block name="css"}wish{/block}
 
-</head>
+{block name="script"}wish{/block}
 
-<body>
+{block name="title"}Offres enregistrées{/block}
+
+{block name="content"}
 <main>
   <h1 class="titre"><strong>Offres enregistrées</strong></h1>
    
@@ -67,6 +63,4 @@
     <a href = "Postuler.html"><button type="submit">Redestination pour postuler</button></a>
 </main>
 
-</body>
-
-</html>
+{/block}
