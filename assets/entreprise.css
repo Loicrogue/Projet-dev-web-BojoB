@@ -634,7 +634,7 @@ body {
     main {
         margin-top: 0vw;
         margin-bottom: 5vw;
-        min-height: 310%;
+        /* min-height: 310%; */
     }
 
     main h1 {

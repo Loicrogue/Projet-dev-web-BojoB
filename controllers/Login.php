@@ -7,4 +7,10 @@ class Login extends Controller
         // session_start();
         $this->render("index");
     }
+    public function mdpoublie()
+    {
+        header("Access-Control-Allow-Origin: *"); // ressource accessible par n'importe quelle origine.
+        // session_start();
+        $this->render("mdpoublie");
+    }
 }

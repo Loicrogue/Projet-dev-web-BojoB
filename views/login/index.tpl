@@ -11,7 +11,7 @@
 
         <input type="login" placeholder="Adresse e-mail">
         <input type="password" placeholder="Mot de passe">
-        <a href="/password_help.html">Mot de passe oublié ?</a>
+        <a href="/login/mdpoublie">Mot de passe oublié ?</a>
         <button>Se connecter</button>
     </form>
 
