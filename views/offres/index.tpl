@@ -8,11 +8,11 @@
 {block name="content"}
   <main>
     <h1>Chercher une offre</h1>
-    <form>
+    <form id="form">
       <div class="search-container">
         <img src="images/icons/loupe.webp" alt="Loupe" id="searchButton">
         <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un job">
-        <img src="images/icons/close.webp" alt="Close" id="resetButton" type="reset">
+        <img src="images/icons/close.webp" alt="Close" id="resetButton" onclick="document.getElementById('form').reset()">
       </div>
     </form>
     <div class="add-job">

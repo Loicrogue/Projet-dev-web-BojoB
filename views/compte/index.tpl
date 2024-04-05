@@ -13,7 +13,7 @@
             <div class="search-container">
                 <img src="images/icons/loupe.webp" alt="Loupe" width="18" height="18" id="searchButton">
                 <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
-                <img src="images/icons/close.webp" alt="Close" width="12" height="12" id="resetButton">
+                <img src="images/icons/close.webp" alt="Close" width="12" height="12" id="resetButton" onclick="document.getElementById('form_recherche').reset()">
             </div>
             <div id="filters" class="filters">
                 <div class="filter">
@@ -22,7 +22,7 @@
                     </select>
                 </div>
                 <div class="filter">
-                    <label for="promo" id="promolabel" class="">Promotion</label>
+                    <label for="promos" id="promolabel" class="">Promotion</label>
                     <select name="promo" id="promos" class="combobox">
                     </select>
                 </div>
@@ -47,5 +47,5 @@
         </div>
 
     </main>
-    </div> <!-- Fin -->
+     <!-- Fin -->
 {/block}
