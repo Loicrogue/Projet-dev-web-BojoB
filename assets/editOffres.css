@@ -1,14 +1,10 @@
-
 /* Intérieur */
-
-
-
-h1{
+h1 {
     font-size: 9vw;
 }
 
 
-.cont{
+.cont {
     background: #ffffff;
     border-radius: 1em;
     border: solid #000000 0.1em;
@@ -18,7 +14,7 @@ h1{
 
     margin-left: auto;
     margin-right: auto;
-    margin-top: 6em;
+    margin-top: 4em;
     margin-bottom: 5em;
     font-size: 6vw;
 
@@ -28,76 +24,76 @@ h1{
 
 }
 
-.haut{
+.haut {
     text-align: left;
     display: flex;
     flex-direction: column;
 }
 
 
-.haut input{
+.haut input {
     font-size: 6vw;
     border: none;
     outline: none;
 
 }
 
-.haut input:hover{
+.haut input:hover {
     outline: none;
 }
 
-.haut input:last-child{
+.haut input:last-child {
     margin-bottom: 10%;
     font-size: 4vw;
 }
 
-label{
+label {
     font-size: 5vw;
-    margin:5%;
+    margin: 5%;
 }
 
-textarea{
-    padding:1% 2% 1% 2%;
+textarea {
+    padding: 1% 2% 1% 2%;
     width: 95%;
     margin: 2% 0%;
-    
+
     border-radius: 0.8em;
     border: solid #818181 0.1%;
     font-size: 3.5vw;
-    resize:none;
+    resize: none;
 }
 
-textarea:focus{
+textarea:focus {
     outline-color: #6296ff;
     background: #EEF6FF;
 }
 
-#salaire{
+#salaire {
     margin-bottom: 10%;
 }
 
-#flag{
+#flag {
     padding: 1% 2% 3% 2%;
     width: 95%;
     margin: 2% 0% 3%;
 }
 
-.confirm{
+.confirm {
     border-radius: 0.8em;
     border: solid #4adc43 0.1em;
     background: #ebffea;
-    color:#4adc43;
+    color: #4adc43;
     font-weight: bold;
     font-size: 5vw;
     padding: 2% 5% 2% 5%;
 }
 
-.confirm:hover{
+.confirm:hover {
     background: #4adc43;
-    color:#ebffea;
+    color: #ebffea;
 }
 
-.cancel{
+.cancel {
     border-radius: 0.8em;
     border: solid rgb(167, 167, 167) 0.1em;
     background: #e8e8e8;
@@ -107,37 +103,175 @@ textarea:focus{
     margin-left: 10%;
 }
 
-.cancel:hover{
+.cancel:hover {
     background: rgb(167, 167, 167);
 }
 
-#prom{
+#prom {
     display: flex;
     margin-top: 3vw;
 }
 
-.prom-col{
+.prom-col {
     display: flex;
     flex-direction: column;
     width: 50%;
-    margin:auto;
+    margin: auto;
 }
 
-label{
-    margin:1%;
+label {
+    margin: 1%;
 }
 
-select{
+select {
     margin: 3% auto;
     font-size: 3vw;
     width: 30%;
 }
 
-#salaire{
+#salaire {
     width: 30%;
     margin: auto;
     margin-bottom: 5%;
 }
 
-  /* Media queries */
+/* Media queries */
 
+@media screen and (min-width:769px) {
+    /* mode PC */
+
+
+    h1 {
+        font-size: 25px;
+    }
+    
+    
+    .cont {
+        background: #ffffff;
+        border-radius: 20px;
+        border: solid #000000 0.1em;
+    
+        width: 45%;
+        padding: 2%;
+        margin-top: 20px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 5em;
+        font-size: 6vw;
+    
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+    
+    }
+    
+    .haut {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    
+    .haut input {
+        font-size: 24px;
+        border: none;
+        outline: none;
+    }
+    
+    .haut input:hover {
+        outline: none;
+    }
+    
+    .haut input:last-child {
+        margin-bottom: 1%;
+        font-size: 17px;
+    }
+    
+    label {
+        font-size: 20px;
+        margin: 5%;
+    }
+    
+    textarea {
+        padding: 1% 2% 1% 2%;
+        width: 75%;
+        margin: 2% auto;
+    
+        border-radius: 0.8em;
+        border: solid #818181 0.1%;
+        font-size: 17px;
+        resize: none;
+    }
+    
+    textarea:focus {
+        outline-color: #6296ff;
+        background: #EEF6FF;
+    }
+    
+    #salaire {
+        margin-bottom: 10%;
+    }
+    
+    #flag {
+        padding: 1% 2% 3% 2%;
+        width: 95%;
+        margin: 2% 0% 3%;
+    }
+    
+    .confirm {
+        border-radius: 0.8em;
+        border: solid #4adc43 0.1em;
+        background: #ebffea;
+        color: #4adc43;
+        font-weight: bold;
+        font-size: 20px;
+        padding: 2% 5% 2% 5%;
+    }
+    
+    .confirm:hover {
+        background: #4adc43;
+        color: #ebffea;
+    }
+    
+    .cancel {
+        border-radius: 0.8em;
+        border: solid rgb(167, 167, 167) 0.1em;
+        background: #e8e8e8;
+        font-weight: bold;
+        font-size: 20px;
+        padding: 2% 5% 2% 5%;
+        margin-left: 10%;
+    }
+    
+    .cancel:hover {
+        background: rgb(167, 167, 167);
+    }
+    
+    #prom {
+        display: flex;
+        margin-top: 5px;
+    }
+    
+    .prom-col {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+        margin: auto;
+    }
+    
+    label {
+        margin: 1%;
+    }
+    
+    select {
+        margin: 0% auto 2% auto;
+        font-size: 15px;
+        width: 30%;
+    }
+    
+    #salaire {
+        width: 30%;
+        margin: auto;
+        margin-bottom: 2%;
+    }
+}
