@@ -46,6 +46,12 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
     `;
   }
 
+  window.onclick = e => {
+    if (e.target.id == "Stats") {
+      window.location.href = "offres/stats"
+    }
+  }
+
 
   function AddMoreJob(nb) {
     for (let i = 0; i < nb; i++) {
