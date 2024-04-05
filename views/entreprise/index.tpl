@@ -19,17 +19,17 @@
     </div>
     <div id="filters" class="filters">
       <div class="filter">
-        <label name="secteur">Secteur</label>
+        <label for="secteur">Secteur</label>
         <select name="secteur" id="secteur" class="combobox">
         </select>
       </div>
       <div class="filter">
-        <label name="localite">Localité</label>
+        <label for="ville">Localité</label>
         <select name="localite" id="ville" class="combobox">
         </select>
       </div>
       <div class="filter">
-        <label name="note">Note</label>
+        <label for="note">Note</label>
         <select name="note" id="note" class="combobox">
         </select>
       </div>
