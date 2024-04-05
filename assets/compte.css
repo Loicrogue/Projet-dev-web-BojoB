@@ -13,7 +13,7 @@ main h1 {
     border-radius: 20px;
     font-size: 15px;
     width: 30%;
-    height:10vw;
+    height:15vw;
     min-width: 10px;
     margin-left: auto;
     margin-right: auto;
@@ -108,7 +108,7 @@ label {
         border-radius: 20px;
         font-size: 15px;
         width: 30%;
-        height:10vw;
+        height:15vw;
         min-width: 10px;
         margin-left: auto;
         margin-right: auto;
@@ -130,6 +130,7 @@ label {
     height: fit-content;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .sous_part1_rechercher:first-child {
@@ -489,6 +490,10 @@ input:not([type="file"]) {
 
 /*--Format PC--*/
 @media only screen and (min-width:769px) {
+
+    .sous_part1_rechercher {
+        flex-wrap: nowrap;
+    }
 
     main {
         margin-top: 0vw;

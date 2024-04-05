@@ -713,12 +713,14 @@ body {
     #searchButton {
         margin-left: 10px;
         width: 1.5vw;
+        height:1.5vw;
 
     }
 
     #resetButton {
         margin-right: 12px;
         width: 1.5vw;
+        height:1.5vw;
     }
 
     /* BODY */
@@ -731,6 +733,7 @@ body {
         padding-bottom: 0.5%;
         flex: 1 0 auto;
         height: fit-content;
+        min-height: 210vw;;
     }
 
     section {
