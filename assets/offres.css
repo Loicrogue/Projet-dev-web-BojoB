@@ -251,66 +251,6 @@ label{
         margin-top: 0vw;
     }
     
-    #menu {
-        display: none;
-    }
-    
-    .phone, .tablette{
-        display: none;
-    }
-
-    .info, .info2{
-        
-        font-size: 2vw;
-    }
-
-    .pc{
-        display: block;
-    }
-
-    nav {
-        position:relative;
-        background: #ffffff;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 0.08em solid #000000;
-    }
-    
-    nav a{
-        font-size: 18px;
-        font-weight: bold;
-        color: #000000;
-        text-decoration: none;
-        transition: border-bottom-color 0.3s ease;
-        display: flex;
-
-        padding: 0.3em 0.3em 0.3em 0.3em;
-        padding-top:auto;
-        text-align: center;
-        width: fit-content;
-        height: fit-content;
-    }
-    
-    nav a:hover:not(:first-child, :last-child) {
-        border-bottom-color: #6296ff;
-    }
-
-    .menu-button{
-        height: 2em;
-        width: 2em;
-    }
-    
-    .settings-button{
-        height: 2em;
-        width: 2em;
-    }
-    
-    nav a:first-child, nav a:last-child{
-        padding: 1em 1em 1em 1em;
-    }
-
     .sectioncontainer{
         margin-top:0px;
     }

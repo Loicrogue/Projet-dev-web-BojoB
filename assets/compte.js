@@ -149,7 +149,12 @@ function AddMoreCompte(nb) {
 
 function AddFilter(name, table) {
   if (name != "note" && name != "nbpostul") {
-    const url = "https://bojob.fr/api/" + name;
+    let url = "https://bojob.fr/api/" + name;
+
+    if(name == "promos")
+      url = "https://bojob.fr/api/" + name + "/read";
+    console.log(url);
+
 
     fetch(url)
       .then((response) => {
@@ -160,14 +165,15 @@ function AddFilter(name, table) {
           if (name == "centre") {
             table.push(data[i].nom_ville);
           }
-          else if (name == "promo") {
+          else if (name == "promos") {
             table.push([data[i].promo, data[i].ID_promo]);
+           
           }
           else if (name == "comptes/getTypes") {
             table.push(data[i].type_utilisateur);
           }
         }
-        console.log(table);
+        
 
         let s = ""
         if (name == "centre") {
@@ -176,7 +182,7 @@ function AddFilter(name, table) {
           }
           document.getElementById(name).innerHTML = s;
         }
-        else if (name == "promo") {
+        else if (name == "promos") {
           s += `<option value="` + table[0] + `">` + table[0] + `</option>`;
           for (let i = 1; i < table.length; i++) {
             s += `<option value="` + table[i][1] + `">` + table[i][0] + `</option>`;
@@ -312,13 +318,13 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
   localStorage.setItem("apiUrlComptes", apiUrl);
   console.log("reset to default : " + apiUrl)
   AddFilter("centre", centres);
-  AddFilter("promo", promos);
+  AddFilter("promos", promos);
   AddFilter("comptes/getTypes", user_type);
   AddMoreCompte(5);
 
   // cache par défaut tout les filtres sauf le type de compte
   document.getElementById("centre").className = "hidden";
-  document.getElementById("promo").className = "hidden";
+  document.getElementById("promos").className = "hidden";
   document.getElementById("centrelabel").style.display = "none";
   document.getElementById("promolabel").style.display = "none";
 
@@ -328,26 +334,26 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
     document.getElementById("sectioncontainer2").innerHTML = "";
     CompteID = 0;
     document.getElementById("centre").className = "hidden";
-    document.getElementById("promo").className = "hidden";
+    document.getElementById("promos").className = "hidden";
     document.getElementById("centrelabel").style.display = "none";
     document.getElementById("promolabel").style.display = "none";
 
     apiUrl = 'https://bojob.fr/api/comptes/read?'
 
     centreFilter = document.getElementById("centre").value;
-    promotionFilter = document.getElementById("promo").value;
+    promotionFilter = document.getElementById("promos").value;
     searchFilter = document.getElementById("searchInput").value;
     typeuserFilter = document.getElementById("typeuser").value;
 
-    // Afficher les autres filtres si le type de compte est sélectionné
-    if (typeuserFilter != "Tous") {
-      document.getElementById("centre").className = "combobox";
-      document.getElementById("promo").className = "combobox";
-      document.getElementById("centrelabel").style.display = "flex";
-      document.getElementById("promolabel").style.display = "flex";
-    }
+   
     // Application des filtres à l'URL de la requête d'API
     if (typeuserFilter != "Tous") {
+       // Afficher les autres filtres si le type de compte est sélectionné
+      document.getElementById("centre").className = "combobox";
+      document.getElementById("promos").className = "combobox";
+      document.getElementById("centrelabel").style.display = "flex";
+      document.getElementById("promolabel").style.display = "flex";
+
       apiUrl += ("type_utilisateur=" + typeuserFilter + "&");
     }
     if (centreFilter != "Tous") {
@@ -364,7 +370,7 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
     }
     // Stocke l'URL de la requête API pour le transmettre à la page d'édition 
     localStorage.setItem("apiUrlComptes", apiUrl);
-    // console.log("changed with filters : " + apiUrl);
+    console.log("changed with filters : " + apiUrl);
     AddMoreCompte(5);
 
 

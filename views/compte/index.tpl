@@ -11,23 +11,23 @@
         <h1>Chercher un compte</h1>
         <form id="form_recherche">
             <div class="search-container">
-                <img src="images/icons/loupe.webp" alt="Loupe" width="18px" height="18px" id="searchButton">
+                <img src="images/icons/loupe.webp" alt="Loupe" width="18" height="18" id="searchButton">
                 <input type="text" id="searchInput" autocomplete="off" placeholder="Chercher un étudiant">
-                <img src="images/icons/close.webp" alt="Close" width="12px" height="12px" id="resetButton">
+                <img src="images/icons/close.webp" alt="Close" width="12" height="12" id="resetButton">
             </div>
             <div id="filters" class="filters">
                 <div class="filter">
-                    <label name="centre" id="centrelabel" class="">Centre</label>
+                    <label for="centre" id="centrelabel" class="">Centre</label>
                     <select name="centre" id="centre" class="combobox">
                     </select>
                 </div>
                 <div class="filter">
-                    <label name="promo" id="promolabel" class="">Promotion</label>
-                    <select name="promo" id="promo" class="combobox">
+                    <label for="promo" id="promolabel" class="">Promotion</label>
+                    <select name="promo" id="promos" class="combobox">
                     </select>
                 </div>
                 <div class="filter">
-                    <label name="typeuser">Type d'utilisateur</label>
+                    <label for="typeuser">Type d'utilisateur</label>
                     <select name="typeuser" id="typeuser" class="combobox">
                     </select>
                 </div>

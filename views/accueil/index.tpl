@@ -8,6 +8,7 @@
 {block name="title"}Accueil{/block}
 {block name="content"}
 
+
     <section class="header">
         <h1>Accueil</h1>
         <h2>Bonjour et bienvenue sur notre site</h2>
@@ -26,9 +27,7 @@
             <header class="popup__header">
                 <kbd>esc</kbd><a href="#" id="popup__close" class="popup__close"></a>
             </header>
-            <!--
 
--->
             <section>
 
                 <h2 class="profile__name">Bart Veneman</h2>
@@ -39,13 +38,9 @@
 
     <!-- fin du test -->
 
-    </header>
-
-    </article>
-
     <main>
         <article class="article-accueil">
-            <header class="article-title"> Top 3 Entreprise </header>
+            <h3 class="article-title"> Top 3 Entreprise </h3>
 
 
 
@@ -73,7 +68,7 @@
 
 
         <article class="article-accueil">
-            <header class="article-title"> Top 3 Offres </header>
+            <h3 class="article-title"> Top 3 Offres </h3>
 
             <div class="article-content">
                 <section>

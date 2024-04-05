@@ -9,7 +9,7 @@
         <h2>Bienvenue sur Bojob,
             Connectez-vous afin de continuer.</h2>
 
-        <input type="login" placeholder="Adresse e-mail">
+        <input type="text" placeholder="Adresse e-mail">
         <input type="password" placeholder="Mot de passe">
         <a href="/login/mdpoublie">Mot de passe oublié ?</a>
         <button>Se connecter</button>

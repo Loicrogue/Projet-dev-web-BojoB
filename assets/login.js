@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function() {
     form.addEventListener("submit", function(event) {
         event.preventDefault(); // Empêche l'envoi du formulaire par défaut
 
-        const login = form.querySelector("input[type='login']").value;
+        const login = form.querySelector("input[type='text']").value;
         const password = form.querySelector("input[type='password']").value;
 
         // Vous pouvez maintenant utiliser les valeurs d'email et de mot de passe pour effectuer des actions, comme l'envoi à un serveur via une requête AJAX, par exemple

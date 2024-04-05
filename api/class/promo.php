@@ -26,8 +26,8 @@ class Promo extends BdBase {
 // méthode de requete
     public function Read() {
 
-        $this->req = "SELECT ID_promo from promo
-        where promo = :promo;";
+        $this->req = "SELECT ID_promo, promo from promo
+        where  IF (:promo <=> NULL, true, promo.ID_promo = :promo);";
 
         $stmt = $this->conn->prepare($this->req);
 
