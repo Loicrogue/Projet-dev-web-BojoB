@@ -92,14 +92,37 @@ class Offre extends BdBase
         return $this->data;
     }
 
-
-
     public function create()
     {
-
-        $this->req = '';
+        $this->req = "INSERT INTO Offre_Stage (
+            nom_stage, salaire, description_, ID_entreprise
+        ) VALUES (
+           :nom_stage, :salaire, :description_, :ID_entreprise
+        );";
 
         $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':nom_stage', $this->nom_stage);
+        $stmt->bindParam(':salaire', $this->salaire);
+        $stmt->bindParam(':description_', $this->description_);
+        $stmt->bindParam(':ID_entreprise', $this->ID_entreprise);
+    
+        $this->prepaRequete($stmt);
+
+        $this->update1();
+        return $this->data;
+    }
+
+
+    public function create1()
+    {
+
+        $this->req = "INSERT INTO prend VALUES
+        ((SELECT max(offre_stage.ID_stage) from offre_stage), :ID_promo);";
+
+        $stmt = $this->conn->prepare($this->req);
+
+        $stmt->bindParam(':ID_promo', $this->ID_promo);
 
         $this->prepaRequete($stmt);
         return $this->data;
