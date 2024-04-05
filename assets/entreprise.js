@@ -136,10 +136,10 @@ async function AddFilter(name, table) {
     s += `<option value="` + table[0] + `">` + table[0] + `</option>`;
     for (let i = 0; i < data.length; i++) {
       if (name == "secteur") {
-        s += `<option value="` + data[i].activite + `">` + data[i].activite + `</option>`;
+        s += `<option value="` + data[i].ID_secteur + `">` + data[i].activite + `</option>`;
       }
       else if (name == "ville") {
-        s += `<option value="` + data[i].nom_ville + `">` + data[i].nom_ville + `</option>`;
+        s += `<option value="` + data[i].ID_ville + `">` + data[i].nom_ville + `</option>`;
       }
     }
     
@@ -233,7 +233,7 @@ function FillInputsEntreprise(id) {
         document.getElementById("ville").value = data[j].ID_ville;
 
         document.getElementById("secteur").value = data[j].ID_secteur;
-      }, 30);
+      }, 10);
     });
 }
 

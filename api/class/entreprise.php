@@ -92,8 +92,8 @@ class Entreprise extends BdBase
         LEFT JOIN candidature ON candidature.ID_stage = offre_stage.ID_stage
         WHERE
         (:nom IS NULL OR entreprise.nom_entreprise LIKE CONCAT('%',:nom,'%')) AND
-        (:secteur IS NULL OR secteur.activite = :secteur) AND
-        (:ville IS NULL OR ville.nom_ville = :ville) AND
+        (:secteur IS NULL OR secteur.ID_secteur = :secteur) AND
+        (:ville IS NULL OR ville.ID_ville = :ville) AND
         (:offre IS NULL OR offre_stage.nom_stage = :offre) AND
         (:place_offre IS NULL OR offre_stage.place_etudiant = :place_offre) AND
         (:salaire IS NULL OR offre_stage.salaire = :salaire) AND

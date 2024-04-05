@@ -19,6 +19,11 @@ main {
 
 @media screen and (min-width: 769px) {
 
+    main {
+        margin-top: 0vw;
+        margin-bottom: 5.9vw;
+    }
+
     /* mode PC */
     canvas {
         width: 100%;
