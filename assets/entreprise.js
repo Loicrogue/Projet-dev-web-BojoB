@@ -271,7 +271,7 @@ if (window.location.pathname == "/entreprise/index" || window.location.pathname 
       apiUrl += ("secteur=" + secteurFilter + "&");
     }
     if (villeFilter != "Toutes") {
-      apiUrl += ("villes=" + villeFilter + "&");
+      apiUrl += ("ville=" + villeFilter + "&");
     }
     if (searchFilter != "") {
       apiUrl += ("nom=" + searchFilter + "&");

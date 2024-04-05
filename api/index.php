@@ -78,28 +78,27 @@ try {
                 sendResponse($response);
                 break;
 
-            case "secteurs":
-                require_once ("./controllerSecteur.php");
-                $reqSecteur = new ControllerSecteur($parametreGet, $url);
-                $response = $reqSecteur->controller();
+            case "secteur":
+                require_once ("./class/secteur.php");
+                $reqSecteur = new Secteur();
+                $response = $reqSecteur->Read();
                 sendResponse($response);
                 break;
 
-            case "villes":
+
+            case "ville":
                 require_once ("./class/ville.php");
                 $reqVille = new Ville();
                 $response = $reqVille->Read();
                 sendResponse($response);
+                break;
 
-            
             case "centre":
                 require_once ("./class/centre.php");
                 $reqCentre = new Centre();
                 $response = $reqCentre->Read();
                 sendResponse($response);
-
                 break;
-
 
 
             default:
