@@ -65,10 +65,6 @@
                 <label for="revenue">Chiffre d'affaires</label>
                 <input type="text" name="CA" id="revenue" class="editinput">
               </div>
-              <div class="wrap">
-                <label for="eval" id="evallabel">Note initiale</label>
-                <input type="number" name="note" id="eval" class="editinput" min="0" max="5">
-              </div>
             </div>
           </div>
           <div class="part2">
