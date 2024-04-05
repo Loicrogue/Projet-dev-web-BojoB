@@ -357,7 +357,7 @@ if (window.location.pathname == "/compte/index" || window.location.pathname == "
       apiUrl += ("type_utilisateur=" + typeuserFilter + "&");
     }
     if (centreFilter != "Tous") {
-      apiUrl += ("ville=" + centreFilter + "&");
+      apiUrl += ("villes=" + centreFilter + "&");
     }
     if (promotionFilter != "Toutes") {
       apiUrl += ("ID_promo=" + promotionFilter + "&");

@@ -78,59 +78,28 @@ try {
                 sendResponse($response);
                 break;
 
-            case "secteur":
-                if (empty($url[1])) {
-
-                    require_once ("./class/secteur.php");
-
-                    $reqSecteur = new Secteur();
-                    $response = $reqSecteur->Read();
-                    sendResponse($response);
-
-                } else {
-                    throw new Exception("Vous n'avez pas renseigné le numéro de secteur");
-                }
+            case "secteurs":
+                require_once ("./controllerSecteur.php");
+                $reqSecteur = new ControllerSecteur($parametreGet, $url);
+                $response = $reqSecteur->controller();
+                sendResponse($response);
                 break;
 
-            case "ville":
-                if (empty($url[1])) {
+            case "villes":
+                require_once ("./class/ville.php");
+                $reqVille = new Ville();
+                $response = $reqVille->Read();
+                sendResponse($response);
 
-                    require_once ("./class/ville.php");
-
-                    $reqVille = new Ville();
-                    $response = $reqVille->Read();
-                    sendResponse($response);
-
-                } else {
-                    throw new Exception("Vous n'avez pas renseigné le numéro de ville");
-                }
-                break;
+            
             case "centre":
-                if (empty($url[1])) {
+                require_once ("./class/centre.php");
+                $reqCentre = new Centre();
+                $response = $reqCentre->Read();
+                sendResponse($response);
 
-                    require_once ("./class/centre.php");
-
-                    $reqCentre = new Centre();
-                    $response = $reqCentre->Read();
-                    sendResponse($response);
-
-                } else {
-                    throw new Exception("Vous n'avez pas renseigné le numéro de centre");
-                }
                 break;
-            case "promo":
-                if (empty($url[1])) {
 
-                    require_once ("./class/promo.php");
-
-                    $reqPromo = new Promo();
-                    $response = $reqPromo->Read();
-                    sendResponse($response);
-
-                } else {
-                    throw new Exception("Vous n'avez pas renseigné le numéro de promo");
-                }
-                break;
 
 
             default:
