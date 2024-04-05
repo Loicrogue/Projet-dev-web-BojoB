@@ -1,5 +1,4 @@
-
-main h1{
+main h1 {
     text-align: center;
     font-size: 7vw;
     margin-top: 1vw;
@@ -13,7 +12,7 @@ main {
 /* Intérieur */
 
 
-.cont{
+.cont {
     background: #ffffff;
     border-radius: 1em;
     border: solid #000000 0.1em;
@@ -31,121 +30,125 @@ main {
     flex-direction: column;
 }
 
-.haut{
+.haut {
     text-align: left;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between
 }
 
+.crayon {
+    align-items: right;
+}
 
-.intitule{
+.intitule {
     font-size: 6vw;
     border: none;
     outline: none;
-    margin:0%;
+    margin: 0%;
 }
 
-.intitule:last-child{
+.intitule:last-child {
     margin-bottom: 10%;
     font-size: 4vw;
 }
 
-label{
+label {
     font-size: 5vw;
-    margin:5%;
+    margin: 5%;
 }
 
-.description {
+#description {
     background-color: white;
     width: 88%;
     height: 40%;
     border: 1px solid black;
     border-radius: 8px;
     flex-grow: 1;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 3%;
+    margin: 5% auto;
     text-align: left;
     font-size: 14px;
     padding-left: 5px;
-    overflow: scroll;
-  }
+    -webkit-user-drag: none;
+    resize: none;
+}
 
-.info, .info2{
-    margin:1vw 0vw;
+.info, .info2 {
+    margin: 1vw 0vw;
     font-size: 4vw;
 }
 
-.info2{
+.info2 {
     background: #e3f0ff;
 }
 
-.postuler{
+.postuler {
     margin-top: 2vw;
     border-radius: 0.8em;
     border: solid #4adc43 0.1em;
     background: #ebffea;
-    color:#4adc43;
+    color: #4adc43;
     font-weight: bold;
     font-size: 5vw;
     padding: 2% 5% 2% 5%;
 }
 
-.postuler:hover{
+.postuler:hover {
     background: #4adc43;
-    color:#ebffea;
+    color: #ebffea;
 }
 
 
 .search-container {
     background: #FFFFFF;
     padding: 8px;
-  
+
     outline: 2px solid #000000;
     border-radius: 20px;
     max-width: 800px;
     width: 75vw;
     align-items: center;
     display: flex;
-  }
-  
-  #searchInput {
+}
+
+#searchInput {
     border: none;
     outline: none;
     font-size: 5vw;
     padding-left: 20px;
     padding-right: 20px;
     width: 100%;
-  }
-  
-  .search-container:focus-within {
+}
+
+.search-container:focus-within {
     outline: 3px solid #6296ff;
-  }
-  
-  form {
+}
+
+form {
     display: flex;
     justify-content: center;
-  }
-  
-  #searchButton {
+}
+
+#searchButton {
     margin-left: 10px;
     width: 6vw;
-  
-  }
-  
-  #resetButton {
+
+}
+
+#resetButton {
     margin-right: 12px;
     width: 6vw;
-  }
+}
 
-  .add-job{ /*Bouton ajouter*/
+.add-job {
+    /*Bouton ajouter*/
     display: flex;
     width: 100%;
     justify-content: center;
     margin-right: 10px;
 }
 
-.bodybtn{
+.bodybtn {
     background-color: white;
     border-radius: 20px;
     font-size: 15px;
@@ -153,55 +156,40 @@ label{
     min-width: 10px;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom:3vw;
-    margin-top:3vw;
+    margin-bottom: 3vw;
+    margin-top: 3vw;
     box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
 }
 
+/* Media queries */
 
-/* #Ajouter{
-    margin:  20px 10px;
-    height: 35px;
-    border-radius: 20px;
-    font-size: 3.5vw;
-    font-weight: bold; 
-    background-color: #FFFFFF;
-    border: none;
-    outline: 2px solid #000000;
-    padding: 0px 20px;
-} */
+@media screen and (min-width: 426px) and (max-width: 768px) {
+    /* mode Tablette */
 
-  /* Media queries */
-
-@media screen and (min-width: 426px) and (max-width: 768px) {              /* mode Tablette */
- 
-
-
-    h1{
+    h1 {
         font-size: 6vw;
     }
-    
-    .cont{
+
+    .cont {
         font-size: 4vw;
         width: 70%;
     }
-      
-    .haut input{
+
+    .haut input {
         font-size: 4.5vw;
     }
-    
-    .haut input:last-child{
-        font-size: 3.5vw;
-    }
-    
-    label{
+
+    .haut input:last-child {
         font-size: 3.5vw;
     }
 
-    .postuler{
+    label {
+        font-size: 3.5vw;
+    }
+
+    .postuler {
         font-size: 3vw;
     }
-    
 
     #searchInput {
         border: none;
@@ -232,72 +220,70 @@ label{
         width: 6vw;
     }
 
-    /* #Ajouter{
-        font-size: 2.2vw;
-    } */
-
+    .info, .info2 {
+        margin: 1vw 0vw;
+        font-size: 3vw;
+    }
+    
 }
 
-@media screen and (min-width: 769px) {              /* mode PC */
-    
-    main h1{
+@media screen and (min-width: 769px) {
+    /* mode PC */
+
+    main h1 {
         text-align: center;
         font-size: 4vw;
         margin-top: 1vw;
         margin-bottom: 1vw;
     }
-    
+
     main {
         margin-top: 0vw;
     }
-    
-    .sectioncontainer{
-        margin-top:0px;
+
+    .sectioncontainer {
+        margin-top: 0px;
     }
-    
-    h1{
+
+    h1 {
         font-size: 35px;
     }
-    
-    .cont{
+
+    .cont {
         font-size: 20px;
-        text-align:left;
+        text-align: left;
         padding: 1.5em;
         width: 70%;
-        margin-top:5%;
+        margin-top: 5%;
         box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
     }
-      
-    .haut{
-        display: flex;
-        flex-direction: column;
-    }
-    
-    .haut input{
+
+
+    .haut input {
         font-size: 24px;
     }
 
-    .haut input:last-child{
+    .haut input:last-child {
         font-size: 20px;
         margin-bottom: 5%;
     }
-    
-    label{
+
+    label {
         font-size: 20px;
-        margin-top:0%;
-        margin-bottom:1%;
+        margin-top: 0%;
+        margin-bottom: 1%;
     }
 
-    .intitule{
+    .intitule {
         font-size: 20px;
     }
 
-    .intitule:last-child{
+    .intitule:last-child {
         font-size: 18px;
         margin-bottom: 3%;
     }
 
-    .postuler{
+    .postuler {
         font-size: 20px;
         padding: 1% 2%;
     }
@@ -305,7 +291,7 @@ label{
     .search-container {
         background: #FFFFFF;
         padding: 8px;
-  
+
         outline: 2px solid #000000;
         border-radius: 20px;
         max-width: 800px;
@@ -314,7 +300,7 @@ label{
         display: flex;
         margin-top: 0vw;
     }
-  
+
     #searchInput {
         border: none;
         outline: none;
@@ -323,31 +309,26 @@ label{
         padding-right: 20px;
         width: 100%;
     }
-  
+
     .search-container:focus-within {
         outline: 3px solid #6296ff;
     }
-  
+
     form {
         display: flex;
         justify-content: center;
     }
-  
+
     #searchButton {
         margin-left: 10px;
         width: 1.5vw;
-  
+
     }
-  
+
     #resetButton {
         margin-right: 12px;
         width: 1.5vw;
     }
-
-    
-    /* #Ajouter {
-        font-size: 1.3vw;
-    } */
 
     .bodybtn {
         background-color: white;
@@ -357,8 +338,19 @@ label{
         min-width: 10px;
         margin-left: auto;
         margin-right: auto;
-        margin-top:1.5vw;
+        margin-top: 1.5vw;
         margin-bottom: 3vw;
         box-shadow: 0em 0.25em 0.5em rgba(95, 150, 250, 0.8);
+    }
+
+    section{
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .info, .info2 {
+        margin: 5px;
+        font-size: 16px;
+        width:fit-content;
     }
 }

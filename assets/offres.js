@@ -11,9 +11,9 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
     return `
   <div class="haut">
     <p class="intitule">`+ intitule +`</p>
+    <img src="images/icons/pencil.webp" onclick="modifierOffre(${id})" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
   </div>
 
-  <label for="description">Description du poste</label>
   <textarea rows="6" type="text" id="description" readonly>`+ description +`</textarea>
 
   <section>
@@ -40,9 +40,7 @@ function templateJob(id, intitule, description, mail, adresse, ville, site, prom
   <button class="postuler" id="postule${id}" onclick="postuler(${id})">Postuler</button>
   </div>
 
-  <div class="part3_rechercher">
-        <img src="images/icons/pencil.webp" onclick="modifierOffre(${id})" name=modif class="crayon" alt="Crayon" width="25px" height="25px" id="edit${id}">
-  </div>
+
     `;
   }
 

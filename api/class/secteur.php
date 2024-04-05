@@ -10,9 +10,15 @@ class Secteur extends BdBase {
 
 
 // constructeur
-    public function __construct()
+    public function __construct($param)
     {
         parent::__construct();
+
+        foreach ($param as $key => $value) {
+            // Assigner la valeur de $param à la propriété de l'objet
+            $this->$key = $value;
+
+        }
     }
 
 // méthode de requete
