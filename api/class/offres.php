@@ -259,7 +259,8 @@ class Offre extends BdBase
             SUM(CASE WHEN TIMESTAMPDIFF(DAY, date_debut, date_fin) < 30 THEN 1 ELSE 0 END) as moins_un,
             SUM(CASE WHEN TIMESTAMPDIFF(DAY, date_debut, date_fin) >= 30 AND TIMESTAMPDIFF(DAY, date_debut, date_fin) < 60 THEN 1 ELSE 0 END) as un_a_deux,
             SUM(CASE WHEN TIMESTAMPDIFF(DAY, date_debut, date_fin) >= 60 AND TIMESTAMPDIFF(DAY, date_debut, date_fin) < 90 THEN 1 ELSE 0 END) as deux_a_trois,
-            SUM(CASE WHEN TIMESTAMPDIFF(DAY, date_debut, date_fin) >= 90 THEN 1 ELSE 0 END) as plus_trois
+            SUM(CASE WHEN TIMESTAMPDIFF(DAY, date_debut, date_fin) >= 90 AND TIMESTAMPDIFF(DAY, date_debut, date_fin) < 120 THEN 1 ELSE 0 END) as trois_a_quatre,
+            SUM(CASE WHEN TIMESTAMPDIFF(DAY, date_debut, date_fin) >= 120 THEN 1 ELSE 0 END) as plus_quatre
             FROM offre_stage
         ';
 
