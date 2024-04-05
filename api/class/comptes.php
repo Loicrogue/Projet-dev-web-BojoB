@@ -75,7 +75,8 @@ class Compte extends BdBase
             IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
             IF (:promo <=> NULL, true, promo.ID_promo = :promo) and
             IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
-            utilisateur.type_utilisateur != 2;
+            utilisateur.type_utilisateur != 2
+            ORDER BY utilisateur.ID_utilisateur;
             ";
         } else if ($this->type_utilisateur == 1) {
             $this->req = "SELECT utilisateur.prenom, utilisateur.nom, utilisateur.type_utilisateur, utilisateur.mail, 
@@ -92,7 +93,8 @@ class Compte extends BdBase
             IF (:ville <=> NULL, true, ville.nom_ville = :ville) and
             IF (:promo <=> NULL, true, promo.ID_promo = :promo) and
             IF (:type_utilisateur <=> NULL, true, utilisateur.type_utilisateur = :type_utilisateur) and
-            utilisateur.type_utilisateur != 2;
+            utilisateur.type_utilisateur != 2
+            ORDER BY utilisateur.ID_utilisateur;
             ";
         }
 
