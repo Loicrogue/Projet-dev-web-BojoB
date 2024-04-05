@@ -37,7 +37,7 @@
       <a href="offres.html">💾Offres</a>
     </div>
   </header>
-  <h1><strong>Offres enregistrées</strong></h1>
+  <h1 class="strong"><strong>Offres enregistrées</strong></h1>
   <br>
  <!-- <button aria-expanded="false" type="button" onclick="RemoveOffres()" class="addbtn">
       Supprimer offres
