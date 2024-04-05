@@ -11,8 +11,6 @@ body {
     flex-direction: column;
 }
 
-
-
 main {
     margin: auto;
 }
@@ -35,7 +33,7 @@ main {
 }
 
 .article-logo {
-    
+
     width: 22%;
     height: 80%;
     margin-top: 2.5%;
@@ -65,7 +63,7 @@ main {
 .article-offre {
     margin-top: -7%;
     /* margin-left: -65%; */
-    width:100%;
+    width: 100%;
 }
 
 .article-text {
@@ -92,5 +90,3 @@ footer {
     flex-shrink: 0;
     text-align: center;
 }
-
-
