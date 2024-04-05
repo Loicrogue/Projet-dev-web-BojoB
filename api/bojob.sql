@@ -51,9 +51,26 @@ INSERT INTO `candidature` (`ID_candidature`, `CV`, `lettre_motivation`, `date_ca
 (8, 'CV_RobertHarrison.pdf', 'Lettre_Motivation_RobertHarrison.pdf', '2023-01-01', 1, 8, 8),
 (9, 'CV_AliceJohnson.pdf', 'Lettre_Motivation_AliceJohnson.pdf', '2023-02-01', 2, 9, 9),
 (10, 'CV_CharlieBaker.pdf', 'Lettre_Motivation_CharlieBaker.pdf', '2023-03-15', 0, 10, 10),
-(11, 'CV_test.pdf', '', NULL, 0, 8, 1),
-(12, 'CV_test.pdf', '', NULL, 0, 8, 1),
-(13, 'CV_test.pdf', '', NULL, 0, 8, 1);
+(11, 'CV_LauraBrown.pdf', 'Lettre_Motivation_LauraBrown.pdf', '2023-04-15', 1, 11, 11),
+(12, 'CV_AlexClark.pdf', 'Lettre_Motivation_AlexClark.pdf', '2023-05-01', 2, 12, 12),
+(13, 'CV_MiaRobinson.pdf', 'Lettre_Motivation_MiaRobinson.pdf', '2023-06-01', 3, 13, 13),
+(14, 'CV_NathanMartinez.pdf', 'Lettre_Motivation_NathanMartinez.pdf', '2023-07-15', 0, 14, 14),
+(15, 'CV_SophieYoung.pdf', 'Lettre_Motivation_SophieYoung.pdf', '2023-08-01', 1, 15, 15),
+(16, 'CV_LucasTaylor.pdf', 'Lettre_Motivation_LucasTaylor.pdf', '2023-09-01', 2, 16, 16),
+(17, 'CV_EllaScott.pdf', 'Lettre_Motivation_EllaScott.pdf', '2023-10-15', 0, 17, 17),
+(18, 'CV_JacobEvans.pdf', 'Lettre_Motivation_JacobEvans.pdf', '2023-11-01', 1, 18, 18),
+(19, 'CV_ChloeKing.pdf', 'Lettre_Motivation_ChloeKing.pdf', '2023-12-01', 3, 19, 19),
+(20, 'CV_LiamWright.pdf', 'Lettre_Motivation_LiamWright.pdf', '2024-01-15', 0, 20, 20),
+(21, 'CV_EmilyParker.pdf', 'Lettre_Motivation_EmilyParker.pdf', '2024-02-01', 2, 21, 21),
+(22, 'CV_LoganAdams.pdf', 'Lettre_Motivation_LoganAdams.pdf', '2024-03-01', 1, 22, 22),
+(23, 'CV_LilyHall.pdf', 'Lettre_Motivation_LilyHall.pdf', '2024-04-15', 3, 23, 23),
+(24, 'CV_OscarAllen.pdf', 'Lettre_Motivation_OscarAllen.pdf', '2024-05-01', 0, 24, 24),
+(25, 'CV_HannahMorris.pdf', 'Lettre_Motivation_HannahMorris.pdf', '2024-06-01', 1, 25, 25),
+(26, 'CV_MasonBaker.pdf', 'Lettre_Motivation_MasonBaker.pdf', '2024-07-15', 0, 26, 26),
+(27, 'CV_AvaCarter.pdf', 'Lettre_Motivation_AvaCarter.pdf', '2024-08-01', 2, 27, 27),
+(28, 'CV_EthanRivera.pdf', 'Lettre_Motivation_EthanRivera.pdf', '2024-09-01', 1, 28, 28),
+(29, 'CV_ScarlettGarcia.pdf', 'Lettre_Motivation_ScarlettGarcia.pdf', '2024-10-15', 3, 29, 29),
+(30, 'CV_AidenLong.pdf', 'Lettre_Motivation_AidenLong.pdf', '2024-11-01', 0, 30, 30);
 
 -- --------------------------------------------------------
 
@@ -76,11 +93,11 @@ INSERT INTO `competence` (`ID_competence`, `competence`) VALUES
 (3, 'Gestion de Projet'),
 (4, 'Conception Mécanique'),
 (5, 'Programmation Mobile'),
-(6, 'Écologie et Environnement'),
-(7, 'Ressources Humaines'),
-(8, 'Intelligence Artificielle'),
-(9, 'Cuisine Culinaire'),
-(10, 'Service Client');
+(6, 'Génie Civil'),
+(7, 'Architecture Réseau'),
+(8, 'Électricité Bâtiment'),
+(9, 'Systèmes d exploitation'),
+(10, 'Maçonnerie');
 
 -- --------------------------------------------------------
 
@@ -148,7 +165,16 @@ INSERT INTO `entreprise` (`ID_entreprise`, `nom_entreprise`, `mail`, `Web`, `nb_
 (8, 'InnoTech Labs', 'innotech@mail.com', 'www.innotechlabs.com', 40, '2018-03-02', 25.30, 1200000.00, 1, 'Centre de recherche et développement pour l innovation technologique.', NULL, NULL),
 (9, 'Food Delights', 'fooddelights@mail.com', 'www.fooddelights.com', 69, '0000-00-00', 32.90, 1800000.00, 1, 'Cuisine de qualité supérieure avec des ingrédients locaux.', NULL, NULL),
 (10, 'Sky High Airlines', 'skyhigh@mail.com', 'www.skyhighairlines.com', 200, '2007-07-07', 37.60, 6000000.00, 1, 'Compagnie aérienne offrant des vols internationaux.', NULL, NULL);
-
+(11, 'FashionStyle', 'fashionstyle@mail.com', 'www.fashionstyle.com', 150, '2010-04-15', 30.20, 4500000.00, 1, 'Une entreprise de mode offrant des vêtements et des accessoires tendance pour hommes et femmes.', NULL, NULL),
+(12, 'RealEstate Group', 'realestate@mail.com', 'www.realestategroup.com', 80, '2006-09-28', 35.70, 3800000.00, 1, 'Une entreprise spécialisée dans l achat, la vente et la gestion de biens immobiliers résidentiels et commerciaux.', NULL, NULL),
+(13, 'Consulting Experts', 'consultingexperts@mail.com', 'www.consultingexperts.com', 50, '2015-11-10', 28.90, 1500000.00, 1, 'Une entreprise de conseil offrant des services de consultation stratégique et opérationnelle aux entreprises.', NULL, NULL),
+(14, 'Tech Innovators', 'techinnovators@mail.com', 'www.techinnovators.com', 100, '2012-07-22', 31.40, 2800000.00, 1, 'Une entreprise axée sur la fourniture de solutions technologiques innovantes pour les entreprises.', NULL, NULL),
+(15, 'Healthy Living Co.', 'healthyliving@mail.com', 'www.healthylivingco.com', 70, '2018-01-05', 33.20, 2000000.00, 1, 'Une entreprise qui se spécialise dans la préparation et la livraison de repas sains et équilibrés, adaptés à différents régimes alimentaires et styles de vie.', NULL, NULL),
+(16, 'Green Technologies', 'greentechnologies@mail.com', 'www.greentechnologies.com', 45, '2016-05-12', 26.80, 1300000.00, 1, 'Une entreprise axée sur le développement et la promotion de technologies respectueuses de l environnement pour réduire l empreinte carbone et favoriser la durabilité.', NULL, NULL),
+(17, 'Artisan Creations', 'artisancreations@mail.com', 'www.artisancreations.com', 60, '2013-08-30', 42.10, 1700000.00, 1, 'Une entreprise dédiée à la préservation et à la promotion des métiers d art traditionnels, proposant des produits uniques fabriqués à la main par des artisans talentueux.', NULL, NULL),
+(18, 'Financial Solutions Ltd.', 'financialsolutions@mail.com', 'www.financialsolutionsltd.com', 90, '2009-11-17', 37.20, 5000000.00, 1, 'Une entreprise de services financiers offrant des conseils en investissement, des services de planification financière et des solutions d assurance pour aider les clients à atteindre leurs objectifs financiers.', NULL, NULL),
+(19, 'Education Excellence', 'educationexcellence@mail.com', 'www.educationexcellence.com', 110, '2011-03-25', 34.50, 4200000.00, 1, 'Une entreprise qui fournit des ressources éducatives en ligne, des programmes de formation et des cours spécialisés pour soutenir l apprentissage tout au long de la vie.', NULL, NULL),
+(20, 'Adventure Seekers', 'adventureseekers@mail.com', 'www.adventureseekers.com', 40, '2019-06-18', 29.80, 800000.00, 1, 'Une entreprise spécialisée dans la planification et la réservation de voyages d aventure sur mesure, offrant des expériences uniques dans des destinations exotiques à travers le monde.', NULL, NULL);
 -- --------------------------------------------------------
 
 --
@@ -175,7 +201,17 @@ INSERT INTO `evaluation` (`ID_evaluation`, `note`, `ID_entreprise`, `ID_utilisat
 (6, 4.00, 6, 5),
 (8, 2.00, 8, 3),
 (9, 0.00, 9, 2),
-(10, 3.00, 10, 1);
+(10, 3.00, 10, 1),
+(11, 4.20, 11, 20),
+(12, 3.80, 12, 19),
+(13, 4.10, 13, 18),
+(14, 3.90, 14, 17),
+(15, 4.50, 15, 16),
+(16, 3.70, 16, 15),
+(17, 4.30, 17, 14),
+(18, 3.60, 18, 13),
+(19, 4.00, 19, 12),
+(20, 3.50, 20, 11);
 
 -- --------------------------------------------------------
 
@@ -197,14 +233,23 @@ INSERT INTO `favori` (`ID_favori`, `ID_stage`, `ID_utilisateur`) VALUES
 (1, 1, 1),
 (2, 2, 2),
 (3, 3, 3),
+(4, 4, 4),
 (5, 5, 5),
 (6, 6, 6),
 (7, 7, 7),
 (8, 8, 8),
 (9, 9, 9),
-(10, 10, 2),
-(11, 4, 3),
-(12, 6, 8);
+(10, 10, 10),
+(11, 11, 11),
+(12, 12, 12),
+(13, 13, 13),
+(14, 14, 14),
+(15, 15, 15),
+(16, 16, 16),
+(17, 17, 17),
+(18, 18, 18),
+(19, 19, 19),
+(20, 20, 20);
 
 -- --------------------------------------------------------
 
@@ -221,17 +266,18 @@ CREATE TABLE `gere` (
 -- Déchargement des données de la table `gere`
 --
 
-INSERT INTO `gere` (`ID_utilisateur`, `ID_promo`) VALUES
-(2, 1),
-(3, 2),
-(5, 3),
-(6, 4),
-(9, 5),
-(11, 1),
-(12, 2),
-(14, 3),
-(17, 4),
-(18, 5);
+INSERT INTO `gere` (`ID_utilisateur`, `ID_promo`)
+VALUES
+(1, 2),
+(7, 3),
+(8, 4),
+(10, 5),
+(13, 1),
+(15, 2),
+(16, 3),
+(19, 4),
+(20, 5),
+(37, 3);
 
 -- --------------------------------------------------------
 
@@ -261,7 +307,14 @@ INSERT INTO `lieu` (`ID_ville`, `ID_stage`) VALUES
 (21, 8),
 (25, 4),
 (28, 10),
-(30, 10);
+(30, 10),
+(2, 11),
+(5, 12),
+(6, 13),
+(7, 14),
+(8, 15),
+(10, 16),
+(11, 17);
 
 -- --------------------------------------------------------
 
@@ -288,7 +341,18 @@ INSERT INTO `localise` (`ID_entreprise`, `ID_ville`) VALUES
 (7, 10),
 (8, 22),
 (9, 1),
-(10, 6);
+(10, 6),
+(11, 15),
+(12, 25),
+(13, 8),
+(14, 14),
+(15, 30),
+(16, 3),
+(17, 20),
+(18, 27),
+(19, 9),
+(20, 4);
+
 
 -- --------------------------------------------------------
 
@@ -322,7 +386,18 @@ INSERT INTO `offre_stage` (`ID_stage`, `nom_stage`, `place_etudiant`, `date_debu
 (7, 'Ingénieur en Énergie Renouvelable', 2, '2022-09-01', '2023-03-01', 2400.00, 'Stage axé sur les technologies d énergie renouvelable et le développement durable.', 'banniere_stage_energie.png', 7),
 (8, 'Chercheur en Intelligence Artificielle', 1, '2022-10-01', '2023-04-01', 2600.00, 'Stage de recherche en intelligence artificielle pour les esprits innovants.', 'banniere_stage_ai.png', 8),
 (9, 'Chef de Cuisine', 1, '2022-11-01', '2023-05-01', 1900.00, 'Stage dans une cuisine professionnelle pour les passionnés de gastronomie.', 'banniere_stage_chefcuisine.png', 9),
-(10, 'Agent de Bord', 2, '2023-01-01', '2023-06-01', 2300.00, 'Stage pour découvrir les aspects opérationnels du secteur de l aviation.', 'banniere_stage_agentbord.png', 10);
+(10, 'Agent de Bord', 2, '2023-01-01', '2023-06-01', 2300.00, 'Stage pour découvrir les aspects opérationnels du secteur de l aviation.', 'banniere_stage_agentbord.png', 10),
+(11, 'Designer Graphique', 1, '2023-02-01', '2023-07-01', 2000.00, 'Stage de conception graphique pour les créatifs passionnés par le design.', 'banniere_stage_designer.png', 11),
+(12, 'Consultant Marketing', 2, '2023-03-01', '2023-08-01', 2500.00, 'Stage en marketing pour développer des stratégies innovantes.', 'banniere_stage_consultantmarketing.png', 12),
+(13, 'Développeur de Jeux Vidéo', 1, '2023-04-01', '2023-09-01', 1800.00, 'Opportunité de stage pour concevoir et développer des jeux vidéo.', 'banniere_stage_developpeurjeux.png', 13),
+(14, 'Analyste de Données', 1, '2023-05-01', '2023-10-01', 2200.00, 'Stage en analyse de données pour les passionnés de statistiques.', 'banniere_stage_analystedonnees.png', 14),
+(15, 'Architecte du Cloud', 2, '2023-06-01', '2023-11-01', 2800.00, 'Stage de conception et d architecture pour les solutions cloud.', 'banniere_stage_architectecloud.png', 15),
+(16, 'Ingénieur en Robotique', 1, '2023-07-01', '2023-12-01', 2100.00, 'Opportunité de stage pour concevoir et programmer des robots innovants.', 'banniere_stage_ingenieurrobotique.png', 16),
+(17, 'Spécialiste en Sécurité Informatique', 2, '2023-08-01', '2024-01-01', 2400.00, 'Stage axé sur la protection des systèmes informatiques contre les cybermenaces.', 'banniere_stage_securiteinformatique.png', 17),
+(18, 'Assistant de Production Audiovisuelle', 1, '2023-09-01', '2024-02-01', 2600.00, 'Stage dans la production audiovisuelle pour les amateurs de cinéma et de télévision.', 'banniere_stage_productionaudiovisuelle.png', 18),
+(19, 'Assistant Juridique', 1, '2023-10-01', '2024-03-01', 1900.00, 'Stage pour acquérir une expérience pratique dans le domaine juridique.', 'banniere_stage_assistantjuridique.png', 19),
+(20, 'Assistant de Recherche Médicale', 2, '2023-11-01', '2024-04-01', 2300.00, 'Stage de recherche médicale pour contribuer à l avancement de la science.', 'banniere_stage_assistantrecherchemedicale.png', 20);
+
 
 -- --------------------------------------------------------
 
@@ -348,8 +423,18 @@ INSERT INTO `possede` (`ID_entreprise`, `ID_secteur`) VALUES
 (6, 6),
 (7, 7),
 (8, 8),
-(9, 3),
-(10, 1);
+(9, 9),
+(10, 10),
+(11, 1),
+(12, 2),
+(13, 3),
+(14, 4),
+(15, 5),
+(16, 6),
+(17, 7),
+(18, 8),
+(19, 9),
+(20, 10);
 
 -- --------------------------------------------------------
 
@@ -369,17 +454,24 @@ CREATE TABLE `prend` (
 INSERT INTO `prend` (`ID_stage`, `ID_promo`) VALUES
 (1, 1),
 (2, 2),
-(2, 3),
-(3, 4),
-(4, 5),
-(5, 2),
-(5, 3),
-(6, 4),
-(7, 1),
-(7, 5),
-(8, 1),
-(9, 5),
-(10, 4);
+(3, 3),
+(4, 4),
+(5, 5),
+(6, 1),
+(7, 2),
+(8, 3),
+(9, 4),
+(10, 5),
+(11, 1),
+(12, 2),
+(13, 3),
+(14, 4),
+(15, 5),
+(16, 1),
+(17, 2),
+(18, 3),
+(19, 4),
+(20, 5);
 
 -- --------------------------------------------------------
 
@@ -419,14 +511,16 @@ CREATE TABLE `secteur` (
 --
 
 INSERT INTO `secteur` (`ID_secteur`, `activite`) VALUES
-(1, 'Technologie'),
-(2, 'Finance'),
-(3, 'Cuisine'),
-(4, 'Energie'),
-(5, 'Mécanique'),
-(6, 'Environnement'),
-(7, 'Management'),
-(8, 'Intelligence artificielle');
+(1, 'Développement logiciel'),
+(2, 'Analyse de données'),
+(3, 'Cybersécurité'),
+(4, 'Intelligence artificielle'),
+(5, 'Réseaux informatiques'),
+(6, 'Construction de bâtiments résidentiels'),
+(7, 'Construction de routes et dinfrastructures'),
+(8, 'Génie civil'),
+(9, 'Travaux de démolition'),
+(10, 'Aménagement paysager');
 
 -- --------------------------------------------------------
 
@@ -484,7 +578,7 @@ INSERT INTO `utilisateur` (`ID_utilisateur`, `login_`, `Mot_de_passe`, `prenom`,
 (8, 'hr_expert', 'hr567', 'Robert', 'Harrison', 'robert.harrison@mail.com', 'Professionnel des ressources humaines avec une expérience approfondie.', 'robert_img.png', 0, 4, NULL),
 (9, 'ai_researcher', 'aiResearch123', 'Alice', 'Johnson', 'alice.johnson@mail.com', 'Chercheuse en intelligence artificielle avec un intérêt pour l éthique dans l IA.', 'alice_img.png', 2, NULL, NULL),
 (10, 'culinary_artist', 'foodiePass', 'Charlie', 'Baker', 'charlie.baker@mail.com', 'Chef culinaire créatif passionné par l innovation gastronomique.', 'charlie_img.png', 0, 5, NULL),
-(11, 'aviation_enthusiast', 'flyHigh', 'Pilot', 'Skyler', 'pilot.skyler@mail.com', 'Amateur d aviation rêvant de voler dans les cieux.', 'skyler_img.png', 1, NULL, NULL),
+(11, 'aviation_enthusiast', 'flyHigh', 'Pilot', 'Skyler', 'pilot.skyler@mail.com', 'Amateur d aviation rêvant de voler dans les cieux.', 'skyler_img.png', 1, NULL, NULL), 
 (12, 'lisa_anderson', 'passLisa', 'Lisa', 'Anderson', 'lisa.anderson@mail.com', 'Étudiante en sciences informatiques passionnée par l apprentissage automatique.', 'lisa_img.png', 2, NULL, NULL),
 (13, 'mark_innovator', 'innovate123', 'Mark', 'Innovator', 'mark.innovator@mail.com', 'Entrepreneur innovant dans le domaine des technologies émergentes.', 'mark_img.png', 0, 1, NULL),
 (14, 'eco_warrior', 'ecoWarrior22', 'Eva', 'Williams', 'eva.williams@mail.com', 'Défenseur de l environnement engagé dans des actions pour un monde plus vert.', 'eva_img.png', 1, NULL, NULL),
@@ -494,9 +588,27 @@ INSERT INTO `utilisateur` (`ID_utilisateur`, `login_`, `Mot_de_passe`, `prenom`,
 (18, 'marketing_maven', 'maven456', 'Mia', 'Miller', 'mia.miller@mail.com', 'Experte en stratégies marketing créatives et efficaces.', 'mia_img.png', 2, NULL, NULL),
 (19, 'cyber_security_pro', 'secureTech', 'Connor', 'Barnes', 'connor.barnes@mail.com', 'Professionnel de la sécurité informatique avec une expertise en cyberdéfense.', 'connor_img.png', 0, 4, NULL),
 (20, 'creative_designer', 'designGenius', 'Grace', 'Cooper', 'grace.cooper@mail.com', 'Designer créatif avec une passion pour l innovation visuelle', 'grace_img.png', 0, 5, NULL),
-(21, 'admin', 'admin', 'admin', 'admin', 'admin@admin.fr', 'admin', NULL, 2, NULL, NULL),
-(22, 'random ta capte', 'test', 'test', 'test', 'test', 'test', 'test', 0, 2, 15),
-(24, 'random ta capte', 'undefined', 'd', 'd', 'd@jeej.fr', 'd', 'random', 0, 2, 2);
+(21, 'louis_lefebvre', 'louis123', 'Louis', 'Lefebvre', 'louis.lefebvre@mail.com', 'Étudiant en informatique passionné par la programmation.', 'louis_img.png', 1, NULL, 24),
+(22, 'amelie_petit', 'amelie456', 'Amélie', 'Petit', 'amelie.petit@mail.com', 'Étudiante en finance avec un intérêt pour les marchés internationaux.', 'amelie_img.png', 2, NULL, 22),
+(23, 'sophie_martin', 'sophie789', 'Sophie', 'Martin', 'sophie.martin@mail.com', 'Passionnée par les technologies émergentes et leur impact sur la société.', 'sophie_img.png', 2, NULL, 23),
+(24, 'paul_durand', 'paulpass', 'Paul', 'Durand', 'paul.durand@mail.com', 'Développeur expérimenté spécialisé dans le développement web.', 'paul_img.png', 1, NULL, 28),
+(25, 'emma_dubois', 'emma123', 'Emma', 'Dubois', 'emma.dubois@mail.com', 'Spécialiste en gestion environnementale avec un engagement pour le développement durable.', 'emma_img.png', 2, NULL, 26),
+(26, 'antoine_garcia', 'antoine456', 'Antoine', 'Garcia', 'antoine.garcia@mail.com', 'Passionné par la conception de véhicules et l industrie automobile.', 'antoine_img.png', 1, NULL, 25),
+(27, 'julie_robert', 'julie789', 'Julie', 'Robert', 'julie.robert@mail.com', 'Étudiante en management avec une forte orientation vers le leadership.', 'julie_img.png', 2, NULL, 24),
+(28, 'lucas_leroy', 'lucaspass', 'Lucas', 'Leroy', 'lucas.leroy@mail.com', 'Chercheur en intelligence artificielle passionné par l apprentissage automatique.', 'lucas_img.png', 1, NULL, 27),
+(29, 'clara_moreau', 'clara123', 'Clara', 'Moreau', 'clara.moreau@mail.com', 'Chef cuisinier spécialisé dans la cuisine fusion et les techniques modernes.', 'clara_img.png', 2, NULL, 29),
+(30, 'leo_guerin', 'leo456', 'Léo', 'Guerin', 'leo.guerin@mail.com', 'Passionné par l aviation et rêvant de devenir pilote professionnel.', 'leo_img.png', 1, NULL, 23),
+(31, 'jade_fournier', 'jade789', 'Jade', 'Fournier', 'jade.fournier@mail.com', 'Étudiante en sciences informatiques avec un intérêt pour la cybersécurité.', 'jade_img.png', 2, NULL, 22),
+(32, 'adam_martin', 'adam123', 'Adam', 'Martin', 'adam.martin@mail.com', 'Entrepreneur technologique innovant avec une passion pour les startups.', 'adam_img.png', 1, NULL, 27),
+(33, 'eva_brun', 'eva456', 'Eva', 'Brun', 'eva.brun@mail.com', 'Militante écologiste engagée dans la sensibilisation aux problèmes environnementaux.', 'eva_img.png', 2, NULL, 28),
+(34, 'louis_petit', 'louispass', 'Louis', 'Petit', 'louis.petit@mail.com', 'Consultant financier expérimenté spécialisé dans les marchés émergents.', 'louis_img.png', 1, NULL, 25),
+(35, 'camille_rodriguez', 'camille123', 'Camille', 'Rodriguez', 'camille.rodriguez@mail.com', 'Ingénieure en mécanique avec une passion pour l innovation dans l industrie automobile.', 'camille_img.png', 2, NULL, 26),
+(36, 'mathis_garcia', 'mathis456', 'Mathis', 'Garcia', 'mathis.garcia@mail.com', 'Expert en management des opérations avec une expérience internationale.', 'mathis_img.png', 1, NULL, 29),
+(37, 'julia_moreau', 'julia789', 'Julia', 'Moreau', 'julia.moreau@mail.com', 'Designer graphique créatif spécialisé dans les interfaces utilisateur.', 'julia_img.png', 0, 3, NULL),
+(38, 'louis_dubois', 'louispass', 'Louis', 'Dubois', 'louis.dubois@mail.com', 'Ingénieur énergétique passionné par les énergies renouvelables.', 'louis_img.png', 1, NULL, 27),
+(39, 'emma_guerin', 'emma123', 'Emma', 'Guerin', 'emma.guerin@mail.com', 'Spécialiste en santé publique engagée dans l amélioration des soins de santé.', 'emma_img.png', 2, NULL, 25),
+(40, 'antoine_fournier', 'antoine456', 'Antoine', 'Fournier', 'antoine.fournier@mail.com', 'Expert en marketing digital avec une expérience dans le commerce électronique.', 'antoine_img.png', 1, NULL, 22);
+
 
 -- --------------------------------------------------------
 
