@@ -1,31 +1,22 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Hôte : 127.0.0.1
--- Généré le : ven. 05 avr. 2024 à 09:26
--- Version du serveur : 10.4.32-MariaDB
--- Version de PHP : 8.2.12
+DROP TABLE IF EXISTS Demande;
+DROP TABLE IF EXISTS situe;
+DROP TABLE IF EXISTS lieu;
+DROP TABLE IF EXISTS prend;
+DROP TABLE IF EXISTS possede;
+DROP TABLE IF EXISTS gere;
+DROP TABLE IF EXISTS localise;
+DROP TABLE IF EXISTS Evaluation;
+DROP TABLE IF EXISTS favori;
+DROP TABLE IF EXISTS Candidature;
+DROP TABLE IF EXISTS Utilisateur;
+DROP TABLE IF EXISTS Competence;
+DROP TABLE IF EXISTS Secteur;
+DROP TABLE IF EXISTS Promo;
+DROP TABLE IF EXISTS Offre_Stage;
+DROP TABLE IF EXISTS Ville;
+DROP TABLE IF EXISTS Entreprise;
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Base de données : `bojob`
---
-
--- --------------------------------------------------------
-
---
--- Structure de la table `candidature`
---
 
 CREATE TABLE `candidature` (
   `ID_candidature` int(11) NOT NULL,
@@ -164,7 +155,7 @@ INSERT INTO `entreprise` (`ID_entreprise`, `nom_entreprise`, `mail`, `Web`, `nb_
 (7, 'Green Energy Ltd.', 'greenenergy@mail.com', 'www.greenenergy.com', 120, '2005-06-14', 30.50, 3500000.00, 1, 'Leader dans la production d énergie renouvelable.', NULL, NULL),
 (8, 'InnoTech Labs', 'innotech@mail.com', 'www.innotechlabs.com', 40, '2018-03-02', 25.30, 1200000.00, 1, 'Centre de recherche et développement pour l innovation technologique.', NULL, NULL),
 (9, 'Food Delights', 'fooddelights@mail.com', 'www.fooddelights.com', 69, '0000-00-00', 32.90, 1800000.00, 1, 'Cuisine de qualité supérieure avec des ingrédients locaux.', NULL, NULL),
-(10, 'Sky High Airlines', 'skyhigh@mail.com', 'www.skyhighairlines.com', 200, '2007-07-07', 37.60, 6000000.00, 1, 'Compagnie aérienne offrant des vols internationaux.', NULL, NULL);
+(10, 'Sky High Airlines', 'skyhigh@mail.com', 'www.skyhighairlines.com', 200, '2007-07-07', 37.60, 6000000.00, 1, 'Compagnie aérienne offrant des vols internationaux.', NULL, NULL),
 (11, 'FashionStyle', 'fashionstyle@mail.com', 'www.fashionstyle.com', 150, '2010-04-15', 30.20, 4500000.00, 1, 'Une entreprise de mode offrant des vêtements et des accessoires tendance pour hommes et femmes.', NULL, NULL),
 (12, 'RealEstate Group', 'realestate@mail.com', 'www.realestategroup.com', 80, '2006-09-28', 35.70, 3800000.00, 1, 'Une entreprise spécialisée dans l achat, la vente et la gestion de biens immobiliers résidentiels et commerciaux.', NULL, NULL),
 (13, 'Consulting Experts', 'consultingexperts@mail.com', 'www.consultingexperts.com', 50, '2015-11-10', 28.90, 1500000.00, 1, 'Une entreprise de conseil offrant des services de consultation stratégique et opérationnelle aux entreprises.', NULL, NULL),
@@ -368,7 +359,7 @@ CREATE TABLE `offre_stage` (
   `date_fin` date DEFAULT NULL,
   `salaire` decimal(15,2) DEFAULT NULL,
   `description_` varchar(200) DEFAULT NULL,
-  `cehmin_banniere` varchar(100) DEFAULT NULL,
+  `chemin_banniere` varchar(100) DEFAULT NULL,
   `ID_entreprise` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
@@ -376,27 +367,28 @@ CREATE TABLE `offre_stage` (
 -- Déchargement des données de la table `offre_stage`
 --
 
-INSERT INTO `offre_stage` (`ID_stage`, `nom_stage`, `place_etudiant`, `date_debut`, `date_fin`, `salaire`, `description_`, `cehmin_banniere`, `ID_entreprise`) VALUES
-(1, 'Développeur Web', 1, '2022-03-01', '2022-08-01', 2000.00, 'Opportunité de stage pour développer des applications web.', 'banniere_stage_devweb.png', 1),
+INSERT INTO `offre_stage` (`ID_stage`, `nom_stage`, `place_etudiant`, `date_debut`, `date_fin`, `salaire`, `description_`, `chemin_banniere`, `ID_entreprise`) VALUES
+(1, 'Développeur Web', 1, '2022-03-01', '2022-06-15', 2000.00, 'Opportunité de stage pour développer des applications web.', 'banniere_stage_devweb.png', 1),
 (2, 'Analyste Financier', 2, '2022-04-15', '2022-09-15', 2500.00, 'Stage en analyse financière pour les étudiants en finance.', 'banniere_stage_analyste.png', 2),
 (3, 'Ingénieur en Environnement', 1, '2022-05-01', '2022-10-01', 1800.00, 'Opportunité de stage pour travailler sur des projets environnementaux.', 'banniere_stage_environnement.png', 3),
 (4, 'Responsable des Ressources Humaines', 1, '2022-06-01', '2022-11-01', 2200.00, 'Stage en gestion des ressources humaines pour les futurs professionnels.', 'banniere_stage_rrh.png', 4),
-(5, 'Concepteur de Véhicules', 2, '2022-07-01', '2023-01-01', 2800.00, 'Stage de conception de véhicules pour les passionnés d automobile.', 'banniere_stage_concepteur.png', 5),
-(6, 'Développeur d Applications Mobiles', 1, '2022-08-01', '2023-02-01', 2100.00, 'Opportunité de stage pour développer des applications mobiles innovantes.', 'banniere_stage_devmobile.png', 6),
+(5, 'Concepteur de Véhicules', 2, '2022-07-10', '2022-08-01', 2800.00, 'Stage de conception de véhicules pour les passionnés d automobile.', 'banniere_stage_concepteur.png', 5),
+(6, 'Développeur d Applications Mobiles', 1, '2022-08-01', '2023-08-18', 2100.00, 'Opportunité de stage pour développer des applications mobiles innovantes.', 'banniere_stage_devmobile.png', 6),
 (7, 'Ingénieur en Énergie Renouvelable', 2, '2022-09-01', '2023-03-01', 2400.00, 'Stage axé sur les technologies d énergie renouvelable et le développement durable.', 'banniere_stage_energie.png', 7),
-(8, 'Chercheur en Intelligence Artificielle', 1, '2022-10-01', '2023-04-01', 2600.00, 'Stage de recherche en intelligence artificielle pour les esprits innovants.', 'banniere_stage_ai.png', 8),
-(9, 'Chef de Cuisine', 1, '2022-11-01', '2023-05-01', 1900.00, 'Stage dans une cuisine professionnelle pour les passionnés de gastronomie.', 'banniere_stage_chefcuisine.png', 9),
-(10, 'Agent de Bord', 2, '2023-01-01', '2023-06-01', 2300.00, 'Stage pour découvrir les aspects opérationnels du secteur de l aviation.', 'banniere_stage_agentbord.png', 10),
-(11, 'Designer Graphique', 1, '2023-02-01', '2023-07-01', 2000.00, 'Stage de conception graphique pour les créatifs passionnés par le design.', 'banniere_stage_designer.png', 11),
-(12, 'Consultant Marketing', 2, '2023-03-01', '2023-08-01', 2500.00, 'Stage en marketing pour développer des stratégies innovantes.', 'banniere_stage_consultantmarketing.png', 12),
-(13, 'Développeur de Jeux Vidéo', 1, '2023-04-01', '2023-09-01', 1800.00, 'Opportunité de stage pour concevoir et développer des jeux vidéo.', 'banniere_stage_developpeurjeux.png', 13),
-(14, 'Analyste de Données', 1, '2023-05-01', '2023-10-01', 2200.00, 'Stage en analyse de données pour les passionnés de statistiques.', 'banniere_stage_analystedonnees.png', 14),
-(15, 'Architecte du Cloud', 2, '2023-06-01', '2023-11-01', 2800.00, 'Stage de conception et d architecture pour les solutions cloud.', 'banniere_stage_architectecloud.png', 15),
-(16, 'Ingénieur en Robotique', 1, '2023-07-01', '2023-12-01', 2100.00, 'Opportunité de stage pour concevoir et programmer des robots innovants.', 'banniere_stage_ingenieurrobotique.png', 16),
-(17, 'Spécialiste en Sécurité Informatique', 2, '2023-08-01', '2024-01-01', 2400.00, 'Stage axé sur la protection des systèmes informatiques contre les cybermenaces.', 'banniere_stage_securiteinformatique.png', 17),
-(18, 'Assistant de Production Audiovisuelle', 1, '2023-09-01', '2024-02-01', 2600.00, 'Stage dans la production audiovisuelle pour les amateurs de cinéma et de télévision.', 'banniere_stage_productionaudiovisuelle.png', 18),
-(19, 'Assistant Juridique', 1, '2023-10-01', '2024-03-01', 1900.00, 'Stage pour acquérir une expérience pratique dans le domaine juridique.', 'banniere_stage_assistantjuridique.png', 19),
-(20, 'Assistant de Recherche Médicale', 2, '2023-11-01', '2024-04-01', 2300.00, 'Stage de recherche médicale pour contribuer à l avancement de la science.', 'banniere_stage_assistantrecherchemedicale.png', 20);
+(8, 'Chercheur en Intelligence Artificielle', 1, '2022-10-18', '2022-11-01', 2600.00, 'Stage de recherche en intelligence artificielle pour les esprits innovants.', 'banniere_stage_ai.png', 8),
+(9, 'Chef de Cuisine', 1, '2022-09-01', '2022-12-01', 1900.00, 'Stage dans une cuisine professionnelle pour les passionnés de gastronomie.', 'banniere_stage_chefcuisine.png', 9),
+(10, 'Agent de Bord', 2, '2023-01-01', '2023-03-01', 2300.00, 'Stage pour découvrir les aspects opérationnels du secteur de l aviation.', 'banniere_stage_agentbord.png', 10),
+(11, 'Développeur de Logiciels', 1, '2023-02-01', '2023-03-05', 2000.00, 'Opportunité de stage pour développer des logiciels innovants.', 'banniere_stage_devlogiciels.png', 11),
+(12, 'Analyste en Sécurité Informatique', 2, '2023-03-01', '2023-04-08', 2500.00, 'Stage axé sur l analyse et la protection des systèmes informatiques.', 'banniere_stage_analystesecurite.png', 12),
+(13, 'Gestionnaire de Base de Données', 1, '2023-04-08', '2023-05-01', 1800.00, 'Opportunité de stage pour gérer et administrer des bases de données.', 'banniere_stage_gestionnairebdd.png', 13),
+(14, 'Développeur de Jeux Vidéo', 1, '2023-8-01', '2023-10-15', 2200.00, 'Stage pour concevoir et développer des jeux vidéo interactifs.', 'banniere_stage_developpeurjeux.png', 14),
+(15, 'Administrateur Réseau', 2, '2023-08-01', '2023-11-08', 2800.00, 'Stage pour administrer et maintenir les réseaux informatiques.', 'banniere_stage_adminreseaux.png', 15),
+(16, 'Ingénieur Civil', 1, '2023-07-01', '2023-9-05', 2100.00, 'Opportunité de stage pour concevoir et superviser des projets de construction civile.', 'banniere_stage_ingenieurecivil.png', 16),
+(17, 'Technicien en Électricité', 2, '2023-08-01', '2023-10-12', 2400.00, 'Stage pour installer, entretenir et réparer des systèmes électriques.', 'banniere_stage_technicienelectricite.png', 17),
+(18, 'Architecte du Paysage', 1, '2023-12-01', '2024-01-01', 2600.00, 'Stage pour concevoir et aménager des espaces paysagers.', 'banniere_stage_architectepaysage.png', 18),
+(19, 'Technicien en Génie Civil', 1, '2023-10-01', '2023-11-08', 1900.00, 'Stage pour assister les ingénieurs civils dans leurs tâches techniques.', 'banniere_stage_techniciengeniecivil.png', 19),
+(20, 'Opérateur de Grue', 2, '2023-11-01', '2024-01-15', 2300.00, 'Stage pour manipuler et contrôler les grues sur les chantiers de construction.', 'banniere_stage_operateurgrue.png', 20);
+
 
 
 -- --------------------------------------------------------
@@ -657,285 +649,3 @@ INSERT INTO `ville` (`ID_ville`, `nom_ville`, `adresse`) VALUES
 (28, 'Besançon', '28 Place du Marché'),
 (29, 'Orléans', '29 Rue de la République'),
 (30, 'Mulhouse', '30 Avenue des Tissus');
-
---
--- Index pour les tables déchargées
---
-
---
--- Index pour la table `candidature`
---
-ALTER TABLE `candidature`
-  ADD PRIMARY KEY (`ID_candidature`),
-  ADD KEY `ID_stage` (`ID_stage`),
-  ADD KEY `ID_utilisateur` (`ID_utilisateur`);
-
---
--- Index pour la table `competence`
---
-ALTER TABLE `competence`
-  ADD PRIMARY KEY (`ID_competence`);
-
---
--- Index pour la table `demande`
---
-ALTER TABLE `demande`
-  ADD PRIMARY KEY (`ID_stage`,`ID_competence`),
-  ADD KEY `ID_competence` (`ID_competence`);
-
---
--- Index pour la table `entreprise`
---
-ALTER TABLE `entreprise`
-  ADD PRIMARY KEY (`ID_entreprise`);
-
---
--- Index pour la table `evaluation`
---
-ALTER TABLE `evaluation`
-  ADD PRIMARY KEY (`ID_evaluation`),
-  ADD KEY `ID_entreprise` (`ID_entreprise`),
-  ADD KEY `ID_utilisateur` (`ID_utilisateur`);
-
---
--- Index pour la table `favori`
---
-ALTER TABLE `favori`
-  ADD PRIMARY KEY (`ID_favori`),
-  ADD KEY `ID_stage` (`ID_stage`),
-  ADD KEY `ID_utilisateur` (`ID_utilisateur`);
-
---
--- Index pour la table `gere`
---
-ALTER TABLE `gere`
-  ADD PRIMARY KEY (`ID_utilisateur`,`ID_promo`),
-  ADD KEY `ID_promo` (`ID_promo`);
-
---
--- Index pour la table `lieu`
---
-ALTER TABLE `lieu`
-  ADD PRIMARY KEY (`ID_ville`,`ID_stage`),
-  ADD KEY `ID_stage` (`ID_stage`);
-
---
--- Index pour la table `localise`
---
-ALTER TABLE `localise`
-  ADD PRIMARY KEY (`ID_entreprise`,`ID_ville`),
-  ADD KEY `ID_ville` (`ID_ville`);
-
---
--- Index pour la table `offre_stage`
---
-ALTER TABLE `offre_stage`
-  ADD PRIMARY KEY (`ID_stage`),
-  ADD KEY `ID_entreprise` (`ID_entreprise`);
-
---
--- Index pour la table `possede`
---
-ALTER TABLE `possede`
-  ADD PRIMARY KEY (`ID_entreprise`,`ID_secteur`),
-  ADD KEY `ID_secteur` (`ID_secteur`);
-
---
--- Index pour la table `prend`
---
-ALTER TABLE `prend`
-  ADD PRIMARY KEY (`ID_stage`,`ID_promo`),
-  ADD KEY `ID_competence` (`ID_promo`);
-
---
--- Index pour la table `promo`
---
-ALTER TABLE `promo`
-  ADD PRIMARY KEY (`ID_promo`);
-
---
--- Index pour la table `secteur`
---
-ALTER TABLE `secteur`
-  ADD PRIMARY KEY (`ID_secteur`);
-
---
--- Index pour la table `situe`
---
-ALTER TABLE `situe`
-  ADD PRIMARY KEY (`ID_ville`,`ID_promo`),
-  ADD KEY `ID_promo` (`ID_promo`);
-
---
--- Index pour la table `utilisateur`
---
-ALTER TABLE `utilisateur`
-  ADD PRIMARY KEY (`ID_utilisateur`),
-  ADD KEY `ID_promo` (`ID_promo`);
-
---
--- Index pour la table `ville`
---
-ALTER TABLE `ville`
-  ADD PRIMARY KEY (`ID_ville`);
-
---
--- AUTO_INCREMENT pour les tables déchargées
---
-
---
--- AUTO_INCREMENT pour la table `candidature`
---
-ALTER TABLE `candidature`
-  MODIFY `ID_candidature` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
-
---
--- AUTO_INCREMENT pour la table `competence`
---
-ALTER TABLE `competence`
-  MODIFY `ID_competence` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-
---
--- AUTO_INCREMENT pour la table `demande`
---
-ALTER TABLE `demande`
-  MODIFY `ID_stage` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-
---
--- AUTO_INCREMENT pour la table `entreprise`
---
-ALTER TABLE `entreprise`
-  MODIFY `ID_entreprise` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
-
---
--- AUTO_INCREMENT pour la table `evaluation`
---
-ALTER TABLE `evaluation`
-  MODIFY `ID_evaluation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
-
---
--- AUTO_INCREMENT pour la table `favori`
---
-ALTER TABLE `favori`
-  MODIFY `ID_favori` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
-
---
--- AUTO_INCREMENT pour la table `offre_stage`
---
-ALTER TABLE `offre_stage`
-  MODIFY `ID_stage` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-
---
--- AUTO_INCREMENT pour la table `promo`
---
-ALTER TABLE `promo`
-  MODIFY `ID_promo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
--- AUTO_INCREMENT pour la table `secteur`
---
-ALTER TABLE `secteur`
-  MODIFY `ID_secteur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- AUTO_INCREMENT pour la table `utilisateur`
---
-ALTER TABLE `utilisateur`
-  MODIFY `ID_utilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
-
---
--- AUTO_INCREMENT pour la table `ville`
---
-ALTER TABLE `ville`
-  MODIFY `ID_ville` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
-
---
--- Contraintes pour les tables déchargées
---
-
---
--- Contraintes pour la table `candidature`
---
-ALTER TABLE `candidature`
-  ADD CONSTRAINT `candidature_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
-  ADD CONSTRAINT `candidature_ibfk_2` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `demande`
---
-ALTER TABLE `demande`
-  ADD CONSTRAINT `demande_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
-  ADD CONSTRAINT `demande_ibfk_2` FOREIGN KEY (`ID_competence`) REFERENCES `competence` (`ID_competence`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `evaluation`
---
-ALTER TABLE `evaluation`
-  ADD CONSTRAINT `evaluation_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE,
-  ADD CONSTRAINT `evaluation_ibfk_2` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `favori`
---
-ALTER TABLE `favori`
-  ADD CONSTRAINT `favori_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
-  ADD CONSTRAINT `favori_ibfk_2` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `gere`
---
-ALTER TABLE `gere`
-  ADD CONSTRAINT `gere_ibfk_1` FOREIGN KEY (`ID_utilisateur`) REFERENCES `utilisateur` (`ID_utilisateur`) ON DELETE CASCADE,
-  ADD CONSTRAINT `gere_ibfk_2` FOREIGN KEY (`ID_promo`) REFERENCES `promo` (`ID_promo`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `lieu`
---
-ALTER TABLE `lieu`
-  ADD CONSTRAINT `lieu_ibfk_1` FOREIGN KEY (`ID_ville`) REFERENCES `ville` (`ID_ville`) ON DELETE CASCADE,
-  ADD CONSTRAINT `lieu_ibfk_2` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `localise`
---
-ALTER TABLE `localise`
-  ADD CONSTRAINT `localise_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE,
-  ADD CONSTRAINT `localise_ibfk_2` FOREIGN KEY (`ID_ville`) REFERENCES `ville` (`ID_ville`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `offre_stage`
---
-ALTER TABLE `offre_stage`
-  ADD CONSTRAINT `offre_stage_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `possede`
---
-ALTER TABLE `possede`
-  ADD CONSTRAINT `possede_ibfk_1` FOREIGN KEY (`ID_entreprise`) REFERENCES `entreprise` (`ID_entreprise`) ON DELETE CASCADE,
-  ADD CONSTRAINT `possede_ibfk_2` FOREIGN KEY (`ID_secteur`) REFERENCES `secteur` (`ID_secteur`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `prend`
---
-ALTER TABLE `prend`
-  ADD CONSTRAINT `prend_ibfk_1` FOREIGN KEY (`ID_stage`) REFERENCES `offre_stage` (`ID_stage`) ON DELETE CASCADE,
-  ADD CONSTRAINT `prend_ibfk_2` FOREIGN KEY (`ID_promo`) REFERENCES `competence` (`ID_competence`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `situe`
---
-ALTER TABLE `situe`
-  ADD CONSTRAINT `situe_ibfk_1` FOREIGN KEY (`ID_ville`) REFERENCES `ville` (`ID_ville`) ON DELETE CASCADE,
-  ADD CONSTRAINT `situe_ibfk_2` FOREIGN KEY (`ID_promo`) REFERENCES `promo` (`ID_promo`) ON DELETE CASCADE;
-
---
--- Contraintes pour la table `utilisateur`
---
-ALTER TABLE `utilisateur`
-  ADD CONSTRAINT `utilisateur_ibfk_1` FOREIGN KEY (`ID_promo`) REFERENCES `promo` (`ID_promo`) ON DELETE CASCADE;
-COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

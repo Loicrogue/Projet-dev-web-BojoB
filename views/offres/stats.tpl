@@ -2,11 +2,10 @@
 
 {block name="css"}statOffres{/block}
 
-{block name="script"}statOffres{/block}
-
 {block name="title"}Statistiques des offres{/block}
 {block name="content"}
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="/assets/statOffres.js" defer></script>
    <div class="sectioncontainer">                <!-- Début -->
       <h1>Statistiques</h1>
       <h2>Les offres les plus appréciées</h2>

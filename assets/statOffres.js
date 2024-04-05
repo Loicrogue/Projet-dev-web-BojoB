@@ -154,12 +154,14 @@ function statDuration() {
         nom[3].push(['Moins d\'un mois']);
         nom[3].push(['Entre 1 et 2 mois']);
         nom[3].push(['Entre 2 et 3 mois']);
-        nom[3].push(['Plus de 3 mois']);
+        nom[3].push(['Entre 3 et 4 mois']);
+        nom[3].push(['Plus de 4 mois']);
 
         dataStat[3].push(data[0]["moins_un"]);
         dataStat[3].push(data[0]["un_a_deux"]);
         dataStat[3].push(data[0]["deux_a_trois"]);
-        dataStat[3].push(data[0]["plus_trois"]);
+        dataStat[3].push(data[0]["trois_a_quatre"]);
+        dataStat[3].push(data[0]["plus_quatre"]);
         graph(3);
       })
 
