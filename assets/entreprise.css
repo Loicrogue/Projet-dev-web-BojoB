@@ -160,7 +160,6 @@ a {
 }
 
 .stars {
-    margin-top: px;
     justify-content: center;
     align-items: flex-start;
 }
@@ -372,7 +371,7 @@ main {
 
     html,
     body {
-        background-color: (0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%);
+        /* background-color: (0deg, rgba(207, 223, 255, 1) 0%, rgba(232, 243, 255, 1) 55%, rgba(255, 255, 255, 1) 100%); */
         margin: 0;
         font-family: "Century Gothic";
         height: 100%;
@@ -383,7 +382,7 @@ main {
 
     h1 {
         font-size: 60px;
-        width: 700px;
+        width: 100%;
         margin: auto;
     }
 
@@ -567,7 +566,6 @@ main {
     }
 
     .stars {
-        margin-top: px;
         justify-content: center;
         align-items: flex-start;
     }

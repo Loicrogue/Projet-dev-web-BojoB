@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 05 avr. 2024 à 00:03
+-- Généré le : ven. 05 avr. 2024 à 09:26
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -45,13 +45,15 @@ INSERT INTO `candidature` (`ID_candidature`, `CV`, `lettre_motivation`, `date_ca
 (1, 'CV_JohnDoe.pdf', 'Lettre_Motivation_JohnDoe.pdf', '2022-05-15', 0, 1, 1),
 (2, 'CV_JaneSmith.pdf', 'Lettre_Motivation_JaneSmith.pdf', '2022-06-01', 1, 2, 2),
 (3, 'CV_TechGuru.pdf', 'Lettre_Motivation_TechGuru.pdf', '2022-07-01', 3, 2, 3),
-(4, 'CV_AlexGreen.pdf', 'Lettre_Motivation_AlexGreen.pdf', '2022-08-15', 0, 4, 4),
 (5, 'CV_OliviaWhite.pdf', 'Lettre_Motivation_OliviaWhite.pdf', '2022-09-01', 1, 5, 5),
 (6, 'CV_SamJohnson.pdf', 'Lettre_Motivation_SamJohnson.pdf', '2022-10-01', 2, 6, 6),
 (7, 'CV_EmmaGreenwood.pdf', 'Lettre_Motivation_EmmaGreenwood.pdf', '2022-11-15', 0, 7, 7),
 (8, 'CV_RobertHarrison.pdf', 'Lettre_Motivation_RobertHarrison.pdf', '2023-01-01', 1, 8, 8),
 (9, 'CV_AliceJohnson.pdf', 'Lettre_Motivation_AliceJohnson.pdf', '2023-02-01', 2, 9, 9),
-(10, 'CV_CharlieBaker.pdf', 'Lettre_Motivation_CharlieBaker.pdf', '2023-03-15', 0, 10, 10);
+(10, 'CV_CharlieBaker.pdf', 'Lettre_Motivation_CharlieBaker.pdf', '2023-03-15', 0, 10, 10),
+(11, 'CV_test.pdf', '', NULL, 0, 8, 1),
+(12, 'CV_test.pdf', '', NULL, 0, 8, 1),
+(13, 'CV_test.pdf', '', NULL, 0, 8, 1);
 
 -- --------------------------------------------------------
 
@@ -127,8 +129,8 @@ CREATE TABLE `entreprise` (
   `CA` decimal(15,2) DEFAULT NULL,
   `etat` int(11) DEFAULT NULL,
   `description_` varchar(200) DEFAULT NULL,
-  `chemin_logo` varchar(100) DEFAULT NULL,
-  `chemin_banniere` varchar(100) DEFAULT NULL
+  `chemin_logo` varchar(1000) DEFAULT NULL,
+  `chemin_banniere` varchar(1000) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
@@ -136,16 +138,16 @@ CREATE TABLE `entreprise` (
 --
 
 INSERT INTO `entreprise` (`ID_entreprise`, `nom_entreprise`, `mail`, `Web`, `nb_collab`, `date_creation`, `age_moyen`, `CA`, `etat`, `description_`, `chemin_logo`, `chemin_banniere`) VALUES
-(1, 'Acme Corp', 'acme@mail.com', 'www.acmecorp.com', 200, '0000-00-00', 35.20, 5000000.00, 1, 'Une entreprise innovante dans le domaine de la technologie.', 'cesi', 'cesi_lyon'),
-(2, 'Finance Pro', 'financepro@mail.com', 'www.financepro.com', 120, '2010-05-20', 28.70, 3000000.00, 1, 'Une entreprise leader dans le secteur financier.', 'logo_financepro.png', 'banniere_financepro.png'),
-(3, 'Eco Green Solutions', 'ecogreen@mail.com', 'www.ecogreensolutions.com', 50, '2015-08-12', 22.50, 800000.00, 1, 'Spécialisée dans les solutions écologiques et durables.', 'logo_ecogreen.png', 'banniere_ecogreen.png'),
-(4, 'Global Motors', 'globalmotors@mail.com', 'www.globalmotors.com', 300, '1995-03-03', 40.00, 10000000.00, 1, 'Fabricant mondial de véhicules de haute qualité.', 'logo_globalmotors.png', 'banniere_globalmotors.png'),
-(5, 'Health Innovations', 'healthinnovations@mail.com', 'www.healthinnovations.com', 150, '2008-12-08', 32.10, 4000000.00, 1, 'Pionnier dans les technologies médicales avancées.', 'logo_healthinnovations.png', 'banniere_healthinnovations.png'),
-(6, 'Tech Solutions Co.', 'techsolutions@mail.com', 'www.techsolutions.com', 80, '2013-09-25', 27.80, 2500000.00, 1, 'Fournisseur de solutions technologiques pour les entreprises.', 'logo_techsolutions.png', 'banniere_techsolutions.png'),
-(7, 'Green Energy Ltd.', 'greenenergy@mail.com', 'www.greenenergy.com', 120, '2005-06-14', 30.50, 3500000.00, 1, 'Leader dans la production d énergie renouvelable.', 'logo_greenenergy.png', 'banniere_greenenergy.png'),
-(8, 'InnoTech Labs', 'innotech@mail.com', 'www.innotechlabs.com', 40, '2018-03-02', 25.30, 1200000.00, 1, 'Centre de recherche et développement pour l innovation technologique.', 'logo_innotechlabs.png', 'banniere_innotechlabs.png'),
-(9, 'Food Delights', 'fooddelights@mail.com', 'www.fooddelights.com', 90, '2012-11-18', 32.90, 1800000.00, 1, 'Cuisine de qualité supérieure avec des ingrédients locaux.', 'logo_fooddelights.png', 'banniere_fooddelights.png'),
-(10, 'Sky High Airlines', 'skyhigh@mail.com', 'www.skyhighairlines.com', 200, '2007-07-07', 37.60, 6000000.00, 1, 'Compagnie aérienne offrant des vols internationaux.', 'logo_skyhigh.png', 'banniere_skyhigh.png');
+(1, 'Acme Corp', 'acme@mail.com', 'www.acmecorp.com', 200, '0000-00-00', 35.20, 5000000.00, 1, 'Une entreprise innovante dans le domaine de la technologie.', 'https://ih1.redbubble.net/image.4682657530.4264/st,small,507x507-pad,600x600,f8f8f8.jpg', 'https://media.wired.com/photos/59327085a312645844994df3/191:100/w_1280,c_limit/ACME-Logo.png'),
+(2, 'Finance Pro', 'financepro@mail.com', 'www.financepro.com', 120, '2010-05-20', 28.70, 3000000.00, 1, 'Une entreprise leader dans le secteur financier.', 'https://financepro.co.il/wp-content/uploads/2020/12/Finance-logo-1-1.png', 'https://img.squadhelp.com/story_images/visual_images/1698035052-FinancePro.png?class=show'),
+(3, 'Eco Green Solutions', 'ecogreen@mail.com', 'www.ecogreensolutions.com', 50, '2015-08-12', 22.50, 800000.00, 1, 'Spécialisée dans les solutions écologiques et durables.', 'https://images-platform.99static.com/HOqllVnsYLFQyKC74CqwPTVVLK4=/500x500/top/smart/99designs-contests-attachments/12/12534/attachment_12534178', 'https://calevip.org/sites/default/files/2020-01/ECO%20Green%20Solutions_%20Logo.jpg'),
+(4, 'Global Motors', 'globalmotors@mail.com', 'www.globalmotors.com', 300, '1995-03-03', 40.00, 10000000.00, 1, 'Fabricant mondial de véhicules de haute qualité.', NULL, NULL),
+(5, 'Health Innovations', 'healthinnovations@mail.com', 'www.healthinnovations.com', 150, '2008-12-08', 32.10, 4000000.00, 1, 'Pionnier dans les technologies médicales avancées.', NULL, NULL),
+(6, 'Tech Solutions Co.', 'techsolutions@mail.com', 'www.techsolutions.com', 80, '2013-09-25', 27.80, 2500000.00, 1, 'Fournisseur de solutions technologiques pour les entreprises.', NULL, NULL),
+(7, 'Green Energy Ltd.', 'greenenergy@mail.com', 'www.greenenergy.com', 120, '2005-06-14', 30.50, 3500000.00, 1, 'Leader dans la production d énergie renouvelable.', NULL, NULL),
+(8, 'InnoTech Labs', 'innotech@mail.com', 'www.innotechlabs.com', 40, '2018-03-02', 25.30, 1200000.00, 1, 'Centre de recherche et développement pour l innovation technologique.', NULL, NULL),
+(9, 'Food Delights', 'fooddelights@mail.com', 'www.fooddelights.com', 69, '0000-00-00', 32.90, 1800000.00, 1, 'Cuisine de qualité supérieure avec des ingrédients locaux.', NULL, NULL),
+(10, 'Sky High Airlines', 'skyhigh@mail.com', 'www.skyhighairlines.com', 200, '2007-07-07', 37.60, 6000000.00, 1, 'Compagnie aérienne offrant des vols internationaux.', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -171,9 +173,8 @@ INSERT INTO `evaluation` (`ID_evaluation`, `note`, `ID_entreprise`, `ID_utilisat
 (4, 4.50, 4, 7),
 (5, 5.00, 5, 6),
 (6, 4.00, 6, 5),
-(7, 3.10, 7, 4),
 (8, 2.00, 8, 3),
-(9, 1.50, 9, 2),
+(9, 0.00, 9, 2),
 (10, 3.00, 10, 1);
 
 -- --------------------------------------------------------
@@ -196,7 +197,6 @@ INSERT INTO `favori` (`ID_favori`, `ID_stage`, `ID_utilisateur`) VALUES
 (1, 1, 1),
 (2, 2, 2),
 (3, 3, 3),
-(4, 4, 4),
 (5, 5, 5),
 (6, 6, 6),
 (7, 7, 7),
@@ -287,7 +287,7 @@ INSERT INTO `localise` (`ID_entreprise`, `ID_ville`) VALUES
 (6, 5),
 (7, 10),
 (8, 22),
-(9, 3),
+(9, 1),
 (10, 6);
 
 -- --------------------------------------------------------
@@ -341,17 +341,14 @@ CREATE TABLE `possede` (
 
 INSERT INTO `possede` (`ID_entreprise`, `ID_secteur`) VALUES
 (1, 1),
-(1, 2),
 (2, 2),
 (3, 3),
 (4, 4),
-(4, 8),
 (5, 5),
 (6, 6),
 (7, 7),
 (8, 8),
-(9, 4),
-(9, 5),
+(9, 3),
 (10, 1);
 
 -- --------------------------------------------------------
@@ -469,34 +466,37 @@ CREATE TABLE `utilisateur` (
   `description_` varchar(200) DEFAULT NULL,
   `chemin_img` varchar(100) DEFAULT NULL,
   `type_utilisateur` int(11) DEFAULT NULL,
-  `ID_promo` int(11) DEFAULT NULL
+  `ID_promo` int(11) DEFAULT NULL,
+  `age` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Déchargement des données de la table `utilisateur`
 --
 
-INSERT INTO `utilisateur` (`ID_utilisateur`, `login_`, `Mot_de_passe`, `prenom`, `nom`, `mail`, `description_`, `chemin_img`, `type_utilisateur`, `ID_promo`) VALUES
-(1, 'john_doe', 'password123', 'John', 'Doe', 'john.doe@mail.com', 'Passionné par la programmation.', 'john_img.png', 0, 1),
-(2, 'jane_smith', 'pass123', 'Jane', 'Smith', 'jane.smith@mail.com', 'Étudiante en finance avec une passion pour l analyse des marchés.', 'jane_img.png', 1, NULL),
-(3, 'tech_guru', 'techpass', 'Tech', 'Guru', 'tech.guru@mail.com', 'Expert en technologies émergentes et innovation.', 'tech_img.png', 2, NULL),
-(4, 'green_activist', 'green123', 'Alex', 'Green', 'alex.green@mail.com', 'Militant pour la protection de l environnement et les énergies renouvelables.', 'green_img.png', 0, 2),
-(5, 'finance_whiz', 'finance456', 'Olivia', 'White', 'olivia.white@mail.com', 'Spécialiste en finance d entreprise et analyse financière.', 'olivia_img.png', 1, NULL),
-(6, 'dev_ninja', 'ninjaPass', 'Sam', 'Johnson', 'sam.johnson@mail.com', 'Développeur passionné avec une expertise dans divers langages de programmation.', 'sam_img.png', 2, NULL),
-(7, 'eco_enthusiast', 'ecoPass', 'Emma', 'Greenwood', 'emma.greenwood@mail.com', 'Adoratrice de la nature et des pratiques écologiques.', 'emma_img.png', 0, 3),
-(8, 'hr_expert', 'hr567', 'Robert', 'Harrison', 'robert.harrison@mail.com', 'Professionnel des ressources humaines avec une expérience approfondie.', 'robert_img.png', 0, 4),
-(9, 'ai_researcher', 'aiResearch123', 'Alice', 'Johnson', 'alice.johnson@mail.com', 'Chercheuse en intelligence artificielle avec un intérêt pour l éthique dans l IA.', 'alice_img.png', 2, NULL),
-(10, 'culinary_artist', 'foodiePass', 'Charlie', 'Baker', 'charlie.baker@mail.com', 'Chef culinaire créatif passionné par l innovation gastronomique.', 'charlie_img.png', 0, 5),
-(11, 'aviation_enthusiast', 'flyHigh', 'Pilot', 'Skyler', 'pilot.skyler@mail.com', 'Amateur d aviation rêvant de voler dans les cieux.', 'skyler_img.png', 1, NULL),
-(12, 'lisa_anderson', 'passLisa', 'Lisa', 'Anderson', 'lisa.anderson@mail.com', 'Étudiante en sciences informatiques passionnée par l apprentissage automatique.', 'lisa_img.png', 2, NULL),
-(13, 'mark_innovator', 'innovate123', 'Mark', 'Innovator', 'mark.innovator@mail.com', 'Entrepreneur innovant dans le domaine des technologies émergentes.', 'mark_img.png', 0, 1),
-(14, 'eco_warrior', 'ecoWarrior22', 'Eva', 'Williams', 'eva.williams@mail.com', 'Défenseur de l environnement engagé dans des actions pour un monde plus vert.', 'eva_img.png', 1, NULL),
-(15, 'finance_expert', 'financeExpert', 'Frank', 'Robinson', 'frank.robinson@mail.com', 'Expert en gestion financière et stratégies d investissement.', 'frank_img.png', 0, 2),
-(16, 'dev_prodigy', 'codeMaster', 'Lucas', 'Parker', 'lucas.parker@mail.com', 'Prodige du développement logiciel depuis un jeune âge.', 'lucas_img.png', 0, 3),
-(17, 'healthcare_innovator', 'healthInnovate', 'Hannah', 'Taylor', 'hannah.taylor@mail.com', 'Innovatrice dans le domaine des technologies de la santé.', 'hannah_img.png', 1, NULL),
-(18, 'marketing_maven', 'maven456', 'Mia', 'Miller', 'mia.miller@mail.com', 'Experte en stratégies marketing créatives et efficaces.', 'mia_img.png', 2, NULL),
-(19, 'cyber_security_pro', 'secureTech', 'Connor', 'Barnes', 'connor.barnes@mail.com', 'Professionnel de la sécurité informatique avec une expertise en cyberdéfense.', 'connor_img.png', 0, 4),
-(20, 'creative_designer', 'designGenius', 'Grace', 'Cooper', 'grace.cooper@mail.com', 'Designer créatif avec une passion pour l innovation visuelle', 'grace_img.png', 0, 5);
+INSERT INTO `utilisateur` (`ID_utilisateur`, `login_`, `Mot_de_passe`, `prenom`, `nom`, `mail`, `description_`, `chemin_img`, `type_utilisateur`, `ID_promo`, `age`) VALUES
+(1, 'john_doe', 'undefined', 'Doe', 'John', 'john.doe@mail.com', 'JOHN DOE', 'random', 0, 2, 25),
+(2, 'jane_smith', 'pass123', 'Jane', 'Smith', 'jane.smith@mail.com', 'Étudiante en finance avec une passion pour l analyse des marchés.', 'jane_img.png', 1, NULL, 6),
+(3, 'tech_guru', 'techpass', 'Tech', 'Guru', 'tech.guru@mail.com', 'Expert en technologies émergentes et innovation.', 'tech_img.png', 2, NULL, 753),
+(5, 'finance_whiz', 'finance456', 'Olivia', 'White', 'olivia.white@mail.com', 'Spécialiste en finance d entreprise et analyse financière.', 'olivia_img.png', 1, NULL, 52),
+(6, 'dev_ninja', 'ninjaPass', 'Sam', 'Johnson', 'sam.johnson@mail.com', 'Développeur passionné avec une expertise dans divers langages de programmation.', 'sam_img.png', 2, NULL, 64),
+(7, 'eco_enthusiast', 'ecoPass', 'Emma', 'Greenwood', 'emma.greenwood@mail.com', 'Adoratrice de la nature et des pratiques écologiques.', 'emma_img.png', 0, 3, 78),
+(8, 'hr_expert', 'hr567', 'Robert', 'Harrison', 'robert.harrison@mail.com', 'Professionnel des ressources humaines avec une expérience approfondie.', 'robert_img.png', 0, 4, NULL),
+(9, 'ai_researcher', 'aiResearch123', 'Alice', 'Johnson', 'alice.johnson@mail.com', 'Chercheuse en intelligence artificielle avec un intérêt pour l éthique dans l IA.', 'alice_img.png', 2, NULL, NULL),
+(10, 'culinary_artist', 'foodiePass', 'Charlie', 'Baker', 'charlie.baker@mail.com', 'Chef culinaire créatif passionné par l innovation gastronomique.', 'charlie_img.png', 0, 5, NULL),
+(11, 'aviation_enthusiast', 'flyHigh', 'Pilot', 'Skyler', 'pilot.skyler@mail.com', 'Amateur d aviation rêvant de voler dans les cieux.', 'skyler_img.png', 1, NULL, NULL),
+(12, 'lisa_anderson', 'passLisa', 'Lisa', 'Anderson', 'lisa.anderson@mail.com', 'Étudiante en sciences informatiques passionnée par l apprentissage automatique.', 'lisa_img.png', 2, NULL, NULL),
+(13, 'mark_innovator', 'innovate123', 'Mark', 'Innovator', 'mark.innovator@mail.com', 'Entrepreneur innovant dans le domaine des technologies émergentes.', 'mark_img.png', 0, 1, NULL),
+(14, 'eco_warrior', 'ecoWarrior22', 'Eva', 'Williams', 'eva.williams@mail.com', 'Défenseur de l environnement engagé dans des actions pour un monde plus vert.', 'eva_img.png', 1, NULL, NULL),
+(15, 'finance_expert', 'financeExpert', 'Frank', 'Robinson', 'frank.robinson@mail.com', 'Expert en gestion financière et stratégies d investissement.', 'frank_img.png', 0, 2, NULL),
+(16, 'dev_prodigy', 'codeMaster', 'Lucas', 'Parker', 'lucas.parker@mail.com', 'Prodige du développement logiciel depuis un jeune âge.', 'lucas_img.png', 0, 3, NULL),
+(17, 'healthcare_innovator', 'healthInnovate', 'Hannah', 'Taylor', 'hannah.taylor@mail.com', 'Innovatrice dans le domaine des technologies de la santé.', 'hannah_img.png', 1, NULL, NULL),
+(18, 'marketing_maven', 'maven456', 'Mia', 'Miller', 'mia.miller@mail.com', 'Experte en stratégies marketing créatives et efficaces.', 'mia_img.png', 2, NULL, NULL),
+(19, 'cyber_security_pro', 'secureTech', 'Connor', 'Barnes', 'connor.barnes@mail.com', 'Professionnel de la sécurité informatique avec une expertise en cyberdéfense.', 'connor_img.png', 0, 4, NULL),
+(20, 'creative_designer', 'designGenius', 'Grace', 'Cooper', 'grace.cooper@mail.com', 'Designer créatif avec une passion pour l innovation visuelle', 'grace_img.png', 0, 5, NULL),
+(21, 'admin', 'admin', 'admin', 'admin', 'admin@admin.fr', 'admin', NULL, 2, NULL, NULL),
+(22, 'random ta capte', 'test', 'test', 'test', 'test', 'test', 'test', 0, 2, 15),
+(24, 'random ta capte', 'undefined', 'd', 'd', 'd@jeej.fr', 'd', 'random', 0, 2, 2);
 
 -- --------------------------------------------------------
 
@@ -675,7 +675,7 @@ ALTER TABLE `ville`
 -- AUTO_INCREMENT pour la table `candidature`
 --
 ALTER TABLE `candidature`
-  MODIFY `ID_candidature` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `ID_candidature` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT pour la table `competence`
@@ -693,13 +693,13 @@ ALTER TABLE `demande`
 -- AUTO_INCREMENT pour la table `entreprise`
 --
 ALTER TABLE `entreprise`
-  MODIFY `ID_entreprise` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `ID_entreprise` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT pour la table `evaluation`
 --
 ALTER TABLE `evaluation`
-  MODIFY `ID_evaluation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `ID_evaluation` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT pour la table `favori`
@@ -729,7 +729,7 @@ ALTER TABLE `secteur`
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `ID_utilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `ID_utilisateur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT pour la table `ville`
