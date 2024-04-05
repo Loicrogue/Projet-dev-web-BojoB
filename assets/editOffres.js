@@ -24,8 +24,6 @@ function annuler() {
 function modifOffre(mode, id) { // modes : edit | add
   if (mode == "add") {
     console.log("Entering creator mod");
-    AddOffre();
-
   }
   else if (mode == "edit") {
     console.log("Entering editor mod " + id);
@@ -38,7 +36,7 @@ function modifOffre(mode, id) { // modes : edit | add
 }
 
 
-
+///////////////////////////////////////////
 
 
 function FillInputsOffre(id) {
@@ -105,7 +103,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       try {
         const IdPromo = await selectIdPromo(promo);
-        console.log(jobID, nomOffre, description, salaire, IdPromo);
         sendModif(jobID, nomOffre, description, salaire, IdPromo);
         
       } catch (error) {
@@ -182,32 +179,72 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (mode == "add") {
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
 
-      const type_utilisateur = form.querySelector("select[name='type_utilisateur']").value;
-      const nom = form.querySelector("input[name='nom']").value;
-      const prenom = form.querySelector("input[name='prenom']").value;
-      const age = form.querySelector("input[name='age']").value;
-      const mail = form.querySelector("input[type='email']").value;
-      const password = form.querySelector("input[type='password']").value;
-      const description_ = form.querySelector("textarea[name='description_']").value;
-      const cheminImg = "testrandom.jpg";
-      const login = "random ta capte";
-      const ID_promo = form.querySelector("input[name='promotion']").value;
+      const nomOffre = form.querySelector("#nomOffre").value;
+      const idEntreprise = form.querySelector("#nomEntreprise").value;
+      const description = form.querySelector("#description").value;
+      const salaire = form.querySelector("#salaire").value;
 
-      let apiUrlCreate;
-
-      if (type_utilisateur == 0) {
-        apiUrlCreate = "https://bojob.fr/api/Offres/createEtudiant"
-      }
-      else if (type_utilisateur == 1) {
-        apiUrlCreate = "https://bojob.fr/api/Offres/createPilote"
+      let promo;
+      if (form.querySelector("#A1I").checked) {
+        promo = "A1 informatique";
+      } else if (form.querySelector("#A2I").checked) {
+        promo = "A2 informatique";
+      } else if (form.querySelector("#A1B").checked) {
+        promo = "A1 BTP";
+      } else if (form.querySelector("#A2B").checked) {
+        promo = "A2 BTP";
+      } else if (form.querySelector("#A3B").checked) {
+        promo = "A3 BTP";
       }
 
-      create(apiUrlCreate, login, type_utilisateur, nom, prenom, age, password, mail, description_, cheminImg, ID_promo);
+      try {
+        const idPromo = await selectIdPromo(promo);
+        createOffre(nomOffre, idEntreprise, description, salaire, idPromo);
+        
+      } catch (error) {
+        console.error('Erreur lors de la récupération de l\'ID de l\'entreprise:', error);
+      }
     });
   }
 });
 
+function createOffre(nomOffre, idEntreprise, description, salaire, idPromo) {
 
+  try {
+
+    fetch('https://bojob.fr/api/offres/create', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ID_entreprise: idEntreprise,
+        nom_stage: nomOffre,
+        ID_promo: idPromo,
+        salaire: salaire,
+        description_: description,
+      }),
+    })
+      .then(response => {
+        console.log(response);
+        if (!response.ok) {
+          throw new Error(`Erreur: ${response.status}`);
+        }
+        return response.text(); // Retourne la promesse du texte de la réponse
+      })
+      .then(text => {
+        //window.location.href = "/offres";
+      })
+
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+let retour = document.getElementById("cancel");
+retour.addEventListener('click', function () {
+  window.location.href = "/offres";
+})
