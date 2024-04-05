@@ -14,7 +14,7 @@ let nom = [
 ];
 
 let title = [
-    'Secteurs dactivités des entreprises',
+    'Secteurs d\'activités des entreprises',
     'Présence des entreprises par ville'
 ];
 
