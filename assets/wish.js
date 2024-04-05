@@ -1,5 +1,3 @@
-//http://localhost/projet/maj/Projet-dev-web-main/api/favori/read
-
 // URL de l'API
 const apiUrl = 'http://http://localhost/projet/maj/Projet-dev-web-main/api/favori/read';
 
