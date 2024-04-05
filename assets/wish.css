@@ -96,16 +96,10 @@ nav span a {
     /* 4s pour une rotation complète en 4 secondes, ajustez selon vos préférences */
 }
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-}
-
-.titre {
+h1 strong {
     text-align: center;
+    float: right;
+    margin-right: -30%;
 }
 
 @media only screen and (min-width: 700px) {
@@ -479,6 +473,7 @@ button[type="submit"] {
         font-size: 30px;
         width: 350px;
         margin: auto;
+        text-align: center;
     }
 
     .starrr {
@@ -662,6 +657,7 @@ button[type="submit"] {
         font-size: 30px;
         width: 350px;
         margin: auto;
+        text-align: center;
     }
 
     .starrr {
@@ -824,6 +820,8 @@ button[type="submit"] {
         flex-shrink: 0;
         text-align: center;
     }
+
+
 }
 
 @media screen and (min-width:1024px) and (max-width:1439px) {
@@ -843,6 +841,7 @@ button[type="submit"] {
         font-size: 60px;
         width: 700px;
         margin: auto;
+        text-align: center;
     }
 
     .starrr {
@@ -862,6 +861,8 @@ button[type="submit"] {
         height: auto;
         justify-content: center;
         background-color: #FFFFFF;
+
+
     }
 
     .stats {
@@ -917,6 +918,7 @@ button[type="submit"] {
         border: 1px solid;
         border-radius: 10px;
     }
+
 
     .prout {
         margin-left: 3%;
@@ -980,6 +982,8 @@ button[type="submit"] {
         flex-shrink: 0;
         text-align: center;
     }
+
+
 }
 
 @media screen and (min-width:768px) and (max-width:1023px) {
@@ -995,10 +999,12 @@ button[type="submit"] {
         background-attachment: fixed;
     }
 
-    h1 {
+    .titre {
         font-size: 60px;
         width: 700px;
-        margin: auto;
+        margin-left: -15%;
+        text-align: center;
+        float: right;
     }
 
     .starrr {
@@ -1140,6 +1146,8 @@ button[type="submit"] {
         flex-shrink: 0;
         text-align: center;
     }
+
+
 }
 
 
@@ -1157,10 +1165,12 @@ button[type="submit"] {
         background-attachment: fixed;
     }
 
-    h1 {
+    .titre {
         font-size: 60px;
         width: 700px;
-        margin: auto;
+        margin-left: -35%;
+        text-align: center;
+
     }
 
     .starrr {
@@ -1183,7 +1193,10 @@ button[type="submit"] {
         flex-grow: 1;
         margin-left: auto;
         margin-right: auto;
+
     }
+
+
 
     button[type="submit"] {
         background-color: blue;
@@ -1211,9 +1224,23 @@ button[type="submit"] {
     .e4 {
         margin-bottom: 20px;
     }
+
+
+
 }
 
+
+
 @media screen and (max-width:426px) {
+
+    .titre {
+        font-size: 60px;
+        width: 700px;
+        text-align: center;
+        margin-left: -133%;
+
+    }
+
     section {
         background-color: white;
         width: 80%;
@@ -1233,6 +1260,7 @@ button[type="submit"] {
         width: 10%;
         height: 7%;
         float: right;
+
     }
 
     footer {
@@ -1243,6 +1271,7 @@ button[type="submit"] {
         text-align: center;
         margin-top: -2%;
     }
+
 
     .e1 {
         margin-top: -10%;
@@ -1260,4 +1289,7 @@ button[type="submit"] {
     .e4 {
         margin-bottom: 15px;
     }
+
+
+
 }
